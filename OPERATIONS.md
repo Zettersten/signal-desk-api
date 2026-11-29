@@ -79,6 +79,8 @@ Recurring source configuration is in `data/collection-sources.json`. Apply it wi
 
 Spire uses source-scoped search: its public feed contains malformed XML in extension fields. Publisher-owned subdomains (including investor relations) are accepted, with the same HTTPS, DNS and redirect checks. Syndicated reporting remains attributed to its publisher.
 
+BAE Systems is also discovery-only after its site rejected direct retrieval; BAE signals can still come from accessible government and industry reporting. The 2026-11-29 rollout enabled 14 recurring sources and a 17-company watchlist. The full corrected source sweep completed, including bounded article quarantine; verified live reporting includes Spire GNSS interference, Unseenlabs RF payloads, Airbus military space systems, BlackSky acquisitions, ICEYE Gen5 and Vyoma/LeoLabs space-domain developments. Inspect current endpoint counts rather than treating this rollout snapshot as current coverage.
+
 Set `WEBSITE_RUN_FROM_PACKAGE=1` so deployments mount a complete read-only application package. Live verification identified transient `BadImageFormatException: Bad IL range` errors while in-place deployment replaced loaded assemblies. Package deployment avoids mixed application binaries during rollout; runtime data remains in PostgreSQL.
 
 GOV.UK text contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source URL, explicit publication date/precision, immutable paragraphs, and the source approval rationale are stored. Primary-company announcements remain attributed company claims.
