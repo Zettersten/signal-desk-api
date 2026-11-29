@@ -1,6 +1,6 @@
 # Azure readiness checklist
 
-Application baseline reviewed **2026-11-29** at [`c0721ab`](https://github.com/Zettersten/signal-desk-api/commit/c0721abbbe7f269682028bb6eae059731ac81733). Updated the same day after inspecting Fly Managed Postgres and deploying its public connection proxy.
+Application baseline reviewed **2026-11-29** at [`c0721ab`](https://github.com/Zettersten/signal-desk-api/commit/c0721abbbe7f269682028bb6eae059731ac81733). Fly Managed Postgres, its public proxy, and the Azure App Service portal configuration were inspected the same day.
 
 Goal: run the catalog, collection/review workflow, and evidence-grounded briefs on Azure with persistent data and recoverable background work.
 
@@ -25,21 +25,52 @@ Base URL: <https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net>
 
 **Main blocker:** [`Program.cs`](src/SignalDesk.Api/Program.cs) registers SQLite only, rejects hosted live flags, blocks every hosted `/v1` request, returns an unconditional hosted readiness failure, and starts initialization/job processing only locally. Azure application settings alone cannot enable the service.
 
-Azure CLI is installed but not signed in. Subscription/resource group, App Service OS/SKU/runtime, scaling, identity, networking, and runtime settings have not been inspected. Fly CLI is authenticated and the database/proxy resources have been verified.
+### Azure configuration verified in the portal
 
-## Recommended initial target
+| Setting | Observed value |
+| --- | --- |
+| Web app / slot | `he-ai-poc-test` / Production; running |
+| Subscription | `AI-POCs` (`16d94bd4-fce2-47b4-a63f-5c4d943b72c9`) |
+| Resource group | `rg-mbm-dev` |
+| Azure region | West US 3 |
+| OS / publishing model | Linux / Code |
+| Runtime | .NET 11 (STS), platform release channel `Latest` |
+| Startup command | Empty; platform default startup |
+| App Service plan | `ASP-rgmbmdev-8095`, PremiumV3 `P0v3` |
+| Instances | `1`, manual scaling |
+| Always On / HTTPS Only | Both enabled (`httpsOnly: true` in Resource JSON) |
+| Network | Public access open to all; no private endpoints or VNet integration |
+| Health Check | Not configured |
+| Application Insights / Log Analytics | Neither configured |
+| Platform CORS | No allowed origins configured; the API has its own CORS middleware |
+| Deployed revision | `c0721ab`, successful GitHub deployment from `main` |
 
-Use the existing **Azure App Service + Fly Managed Postgres**, connected through the public TCP proxy with TLS and PostgreSQL credentials stored in Azure runtime settings or Key Vault. Run **one active API application process** initially, on a plan with **Always On**. AI requests use the existing Perplexity, TypeSafe, and OpenAI APIs.
+The App settings tab contains `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `TYPESAFE_API_KEY`, and `SIGNAL_DESK_CONNECTION`. Their values were masked; presence is verified, credential validity and the connection destination/format are still unverified. The separate Connection strings tab is empty. No `Desk__*` or `AiServices__*` overrides were listed, so the checked-in defaults still specify sample mode, disabled live features, empty OpenAI model names, and zero budget/reservations.
 
-Fly PostgreSQL is the selected database target; the application's hosted EF integration is pending. The API contract currently has anonymous endpoints and publicly available Scalar/OpenAPI.
+Azure CLI sign-in is still needed for later scripted Azure operations; the portal review establishes the configuration above. Fly CLI is authenticated.
+
+## Confirmed hosting architecture
+
+```text
+Desktop / browser
+  -> Azure App Service: he-ai-poc-test (West US 3)
+     -> Fly TCP proxy: signal-desk-db-proxy.fly.dev:5432
+        -> Fly Managed Postgres: he-ai-poc-test / fly-db (iad)
+```
+
+**Azure hosts the API and its background collection worker. Fly.io hosts the managed database and its public TCP proxy.** Use the existing `SIGNAL_DESK_CONNECTION` app setting for PostgreSQL credentials. The API still needs code to read that setting and configure Npgsql with full TLS verification. The initial deployment uses one active API process with Always On. AI requests use the existing Perplexity, TypeSafe, and OpenAI APIs.
+
+The API contract currently has anonymous endpoints and publicly available Scalar/OpenAPI.
 
 ## 1. Confirm the Azure target
 
-- [ ] Sign in with `az login` and identify the subscription, resource group, region, App Service plan, and resource owner for `he-ai-poc-test`.
+- [x] Identify the Azure subscription, resource group, region, and App Service plan through the portal.
+- [x] Verify Linux, .NET 11, Code deployment, default startup, and one manually scaled instance.
+- [x] Verify Always On, HTTPS Only, and current public network access.
 - [x] Select the existing Fly Managed Postgres cluster as the database target.
-- [ ] Confirm the Developer plan's capacity and backup retention fit the workload; measure Azure-to-`iad` latency and include the proxy Machine, dedicated IPv4, and cross-cloud traffic in the operating budget.
-- [ ] Inspect the existing OS, architecture, runtime, and startup command. Match the published `net11.0` application and the SDK pinned in [`global.json`](global.json); the current publish is framework-dependent.
-- [ ] Enable Always On and HTTPS Only, and record the configured API ingress/network access. Confirm a single instance and a single active app/worker process for the initial release.
+- [ ] Sign in with `az login` and select subscription `16d94bd4-fce2-47b4-a63f-5c4d943b72c9` for scripted deployment/configuration work.
+- [ ] Confirm the Developer plan's capacity and backup retention fit the workload; measure West US 3-to-`iad` latency and include the proxy Machine, dedicated IPv4, and cross-cloud traffic in the operating budget.
+- [ ] Verify the running process architecture and a single active API/worker process during the Azure smoke test. The configured instance count does not establish process count during a recycle or deployment.
 
 **Done when:** hosting and database targets are recorded, and their runtime, capacity, and connectivity requirements are known.
 
@@ -48,7 +79,7 @@ Fly PostgreSQL is the selected database target; the application's hosted EF inte
 Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`DeskOptions.cs`](src/SignalDesk.Api/Configuration/DeskOptions.cs), [`DeskDb.cs`](src/SignalDesk.Api/Data/DeskDb.cs), [`DesignDbFactory.cs`](src/SignalDesk.Api/Data/DesignDbFactory.cs), [`SeedData.cs`](src/SignalDesk.Api/Data/SeedData.cs), and [`SignalDesk.Api.csproj`](src/SignalDesk.Api/SignalDesk.Api.csproj).
 
 - [ ] Add `Npgsql.EntityFrameworkCore.PostgreSQL`, aligned with the project's EF Core version, and update package lock files.
-- [ ] Add explicit provider selection and a hosted connection string. Proposed settings: `Desk__DatabaseProvider=Postgres`, `ConnectionStrings__DeskDb`, and `Desk__DatabaseTlsServerName`. Require valid hosted configuration in Production; keep SQLite file setup and locks local to the SQLite path.
+- [ ] Add explicit provider selection and read the existing `SIGNAL_DESK_CONNECTION` app setting. Validate its format and normalize a PostgreSQL URI if that is how the value is stored. Proposed additional settings: `Desk__DatabaseProvider=Postgres` and `Desk__DatabaseTlsServerName`. Require valid hosted configuration in Production; keep SQLite file setup and locks local to the SQLite path.
 - [ ] Configure Npgsql `SSL Mode=VerifyFull` and the TLS target hostname `direct.zp2wjrem315odn4q.flympg.net` when connecting through `signal-desk-db-proxy.fly.dev`. Use the verified data-source callback in the [proxy connection guide](infra/fly-postgres-proxy/README.md).
 - [ ] Create a PostgreSQL migration set and provider-aware design-time tooling. Existing [`Data/Migrations`](src/SignalDesk.Api/Data/Migrations) contain SQLite column types and annotations and cannot be reused as the PostgreSQL migration set.
 - [ ] Make schema mappings work on PostgreSQL: define decimal precision, UTC `timestamp with time zone` handling, JSON/text storage, collation/ID behavior, and the importance check constraint. Check index sizes for long source/document URLs and composite fact keys.
@@ -65,9 +96,10 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`DeskOptions.cs`]
 ## 3. Connect the deployed API to the database
 
 - [x] Verify the existing database and public proxy path from an external Npgsql client.
+- [x] Confirm `SIGNAL_DESK_CONNECTION` exists in Azure App settings; its value has not been validated and the current API does not consume it.
 - [ ] Set up the runtime PostgreSQL role and migration role with their required data/schema permissions.
 - [ ] Verify App Service and migration-runner DNS/TCP connectivity to `signal-desk-db-proxy.fly.dev:5432`, then authenticate and run a read-only SQL check from Azure.
-- [ ] Set the hosted connection string and TLS server-name setting using the contract implemented in section 2. Store the PostgreSQL password in App Service settings or a Key Vault reference.
+- [ ] Validate/update `SIGNAL_DESK_CONNECTION` to use `signal-desk-db-proxy.fly.dev:5432`, database `fly-db`, the runtime credentials, full TLS verification, and bounded connection pooling. Set the TLS server name to `direct.zp2wjrem315odn4q.flympg.net` using the contract implemented in section 2.
 - [ ] Run migrations and the chosen dataset initialization; verify schema history, dataset marker, and expected catalog/source counts.
 - [ ] Verify backups and perform a restore into a separate database. The Developer plan keeps daily backups for one day and restores from backups; document any additional export retention and the required recovery-time/data-loss targets.
 
@@ -88,20 +120,21 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
 
 ## 5. Configure live AI and collection
 
-- [ ] Configure the following runtime settings under App Service **Environment variables**. Supply provider keys through encrypted App Service settings or Key Vault references; with Key Vault, grant the app identity secret-read access and verify reference resolution.
+- [x] Confirm the three provider-key app settings exist in Azure: `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, and `TYPESAFE_API_KEY`.
+- [ ] Validate those credentials during the controlled live test and configure the missing mode/model/budget settings below under App Service **Environment variables > App settings**. If using Key Vault references, grant the app identity secret-read access and verify reference resolution.
 
   | Setting | Target value/purpose |
   | --- | --- |
   | `ASPNETCORE_ENVIRONMENT` | `Production` |
   | `Desk__DatabaseProvider` | Proposed: `Postgres`; requires section 2 implementation |
-  | `ConnectionStrings__DeskDb` | Proposed: Npgsql connection string for `signal-desk-db-proxy.fly.dev:5432`, database `fly-db`; requires section 2 implementation |
+  | `SIGNAL_DESK_CONNECTION` | Already present, masked value unverified. Wire it into Npgsql for `signal-desk-db-proxy.fly.dev:5432`, database `fly-db`; requires section 2 implementation |
   | `Desk__DatabaseTlsServerName` | Proposed: `direct.zp2wjrem315odn4q.flympg.net`; requires section 2 implementation |
   | `Desk__Mode` | `live` for the intelligence service; use a separate database for sample mode |
   | `Desk__EnableLiveAi` | Initially `false`; enable for the first configured live test |
   | `Desk__EnableCollectors` | Initially `false`; enable when the hosted worker is ready |
-  | `PERPLEXITY_API_KEY` | Perplexity Search credential |
-  | `OPENAI_API_KEY` | Standard OpenAI API credential |
-  | `TYPESAFE_API_KEY` | TypeSafe credential |
+  | `PERPLEXITY_API_KEY` | Present; validate Perplexity Search access |
+  | `OPENAI_API_KEY` | Present; validate standard OpenAI API access |
+  | `TYPESAFE_API_KEY` | Present; validate TypeSafe access |
   | `AiServices__PlannerModel` | Account-accessible model for query planning |
   | `AiServices__TransformerModel` | Account-accessible model for structured evidence transformation |
   | `AiServices__BriefModel` | Account-accessible model for briefs |
@@ -127,7 +160,7 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
 - [ ] Extend [the deployment workflow](.github/workflows/main_he-ai-poc-test.yml) with the migration/initialization step and bounded post-deploy checks of readiness and catalog shape. A successful ZIP deployment currently does not verify these.
 - [ ] Validate the initial stop/start deployment procedure and retain the previous build artifact. Document application rollback compatibility with schema changes.
 - [ ] In the frontend checkout, set `VITE_SIGNAL_DESK_API_URL` to the HTTPS Azure base URL and include the exact API/media origins in the packaged Tauri production CSP.
-- [ ] Test browser preflight, ETag/304 behavior, relative profile media, catalog relationships, run polling, and the 60-second synchronous brief flow from the desktop client. Include tray and reader windows.
+- [ ] Test browser preflight, ETag/304 behavior, relative profile media, catalog relationships, run polling, and the 60-second synchronous brief flow from the desktop client. Include tray and reader windows. Verify the app's `Desk__AllowedOrigins` policy through Azure; the portal's platform CORS list is currently empty.
 - [ ] Update [`README.md`](README.md), [`llm.txt`](llm.txt), and OpenAPI descriptions as hosted functionality lands, replacing the current local-only/deferred instructions.
 
 ### End-to-end acceptance
@@ -142,8 +175,8 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
 
 ## 7. Operate the service and prepare for scaling
 
-- [ ] Enable Application Insights/OpenTelemetry or supported App Service instrumentation. Correlate requests, runs, jobs, and provider request IDs while preserving the existing payload/key redaction.
-- [ ] Once readiness works, configure App Service Health Check against `/health/ready`. Add alerts for readiness/5xx failures, failed or stale jobs, provider errors, and near-exhausted budgets.
+- [ ] Configure monitoring: the portal currently reports no Application Insights or Log Analytics integration. Enable Application Insights/OpenTelemetry or supported App Service instrumentation and correlate requests, runs, jobs, and provider request IDs while preserving the existing payload/key redaction.
+- [ ] Configure App Service Health Check against `/health/ready` once hosted readiness works; Health Check is currently unset. Add alerts for readiness/5xx failures, failed or stale jobs, provider errors, and near-exhausted budgets.
 - [ ] Define retention for cached provider responses, captured evidence, completed jobs, and audit records, and include secret rotation and uncertain-call reconciliation in the runbook.
 - [ ] Before enabling overlapping deployments or multiple processes, move budget reservation and active-source-run deduplication into database-enforced transactions/constraints, verify atomic worker leases, and test concurrent review/publication. The brief concurrency limit is also currently per process.
 - [ ] Make the Azure resource/settings configuration reproducible in infrastructure-as-code and record environment-specific values. A later staging slot needs isolated database/settings and collection behavior.
@@ -157,6 +190,7 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
 
 ## References
 
+- [Azure App Service portal](https://portal.azure.com/#view/WebsitesExtension/LumenFrameBlade.ReactView/id/%2Fsubscriptions%2F16d94bd4-fce2-47b4-a63f-5c4d943b72c9%2FresourceGroups%2Frg-mbm-dev%2Fproviders%2FMicrosoft.Web%2Fsites%2Fhe-ai-poc-test/inputs~/%7B%7D)
 - [Fly database proxy and tested client configuration](infra/fly-postgres-proxy/README.md)
 - [Fly Managed Postgres connections](https://docs.fly.io/postgres/create-and-connect.md)
 - [Fly Developer plan limits](https://docs.fly.io/postgres/developer-plan.md)
