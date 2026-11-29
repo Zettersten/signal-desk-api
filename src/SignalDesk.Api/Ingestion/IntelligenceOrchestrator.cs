@@ -25,8 +25,12 @@ public sealed class IntelligenceOrchestrator(
                 return null;
             }
             if (!string.Equals(assessment.Outcome, "candidate"))
-            { await publication.ReviewAsync(doc, "Ambiguous relevance or company association.", null, token); return null; }
-            var draft = await model.TransformAsync(doc, companies, token);
+            {
+                await publication.ReviewAsync(doc, FormattableString.Invariant($"Ambiguous relevance ({assessment.Relevant:F2}), domain ({assessment.FitsDomain:F2}) or company association ({assessment.Companies.Values.DefaultIfEmpty().Max():F2})."), null, token);
+                return null;
+            }
+            var associated = companies.Where(c => assessment.Companies.TryGetValue(c.Id, out var probability) && probability >= .7).ToArray();
+            var draft = await model.TransformAsync(doc, associated, token);
             return new(draft, assessment);
         };
         Func<PublicationProposal?, CancellationToken, ValueTask<string>> verify = async (proposal, token) =>

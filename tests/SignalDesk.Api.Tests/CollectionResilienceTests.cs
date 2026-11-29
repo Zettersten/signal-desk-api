@@ -101,6 +101,42 @@ public sealed class CollectionResilienceTests
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/v1/discoveries?limit=101", Ct)).StatusCode);
     }
 
+    [Fact]
+    public async Task Held_evidence_without_generated_proposal_requires_verified_identity_and_audits_correction()
+    {
+        using var host = new DeskFactory("live", customize: services =>
+        {
+            services.RemoveAll<IDecisionService>();
+            services.AddSingleton<IDecisionService, FixtureDecisions>();
+        });
+        using var client = host.CreateClient();
+        var factory = host.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
+        var document = new DocumentRow
+        {
+            Id = "held",
+            SourceId = "iceye",
+            CanonicalUrl = "https://iceye.com/held",
+            PublishedUtc = DateTime.UtcNow,
+            ParagraphsJson = Wire.Encode(new[] { new Paragraph("p1", "ICEYE launched a radar satellite.") })
+        };
+        await using (var db = await factory.CreateDbContextAsync(Ct))
+        { db.Documents.Add(document); await db.SaveChangesAsync(Ct); }
+        await host.Services.GetRequiredService<PublicationService>().ReviewAsync(document, "Ambiguous relevance", null, Ct);
+        var draft = new SignalDraft("ICEYE satellite", "ICEYE launched a radar satellite.", "spire", ["p1"], []);
+        var rejected = await client.PostAsJsonAsync("/v1/review/items/review-held/decision",
+            new { accept = true, note = "Reviewed source paragraph for satellite launch.", correctedDraft = draft }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
+        var accepted = await client.PostAsJsonAsync("/v1/review/items/review-held/decision",
+            new { accept = true, note = "Reviewed source paragraph for satellite launch.", correctedDraft = draft with { CompetitorId = "iceye" } }, Ct);
+        Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode);
+        await using var check = await factory.CreateDbContextAsync(Ct);
+        var review = await check.Reviews.SingleAsync(Ct);
+        Assert.Null(review.ProposalJson);
+        Assert.NotNull(review.CorrectedProposalJson);
+        Assert.Equal("accepted", review.State);
+        Assert.Single(await check.Signals.ToArrayAsync(Ct));
+    }
+
     private sealed class FixtureFetcher : ISourceFetcher
     {
         public int Calls { get; private set; }
@@ -125,8 +161,11 @@ public sealed class CollectionResilienceTests
     private sealed class FixtureModel : IIntelligenceModel
     {
         public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => Task.FromResult(new ResearchQueries(["ICEYE satellite"]));
-        public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) =>
-            Task.FromResult(new SignalDraft("ICEYE radar satellite", "ICEYE launched a new radar satellite for commercial imagery customers.", "iceye", [Wire.Decode<Paragraph[]>(document.ParagraphsJson)[0].Id], []));
+        public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct)
+        {
+            Assert.Equal("iceye", Assert.Single(companies).Id);
+            return Task.FromResult(new SignalDraft("ICEYE radar satellite", "ICEYE launched a new radar satellite for commercial imagery customers.", "iceye", [Wire.Decode<Paragraph[]>(document.ParagraphsJson)[0].Id], []));
+        }
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new InvalidOperationException();
     }
 }

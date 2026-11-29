@@ -31,7 +31,7 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
                 - `note` is required (at least 10 characters). Write the reason, because it is kept in the audit trail.
                 - Optional `correctedDraft` replaces the proposed title, summary, citations, and facts on acceptance. The original proposal and accepted correction are retained separately. Corrections must cite the stored evidence and pass the support check.
                 - An item can be decided only once. A second decision returns `409`.
-                - Accepting an item with no valid proposal returns `400`.
+                - Items without a generated proposal require `correctedDraft`; identity and evidence support are checked before acceptance.
 
                 **Responses:** `204` on success, `400`, `404` if the item does not exist, `409` if it was already decided.
                 """;
@@ -51,12 +51,10 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
         if (!string.Equals(review.State, "pending")) { await Send.ResultAsync(TypedResults.Conflict()); return; }
         if (req.Accept)
         {
-            if (review.ProposalJson is null) ThrowError("There is no valid proposal to accept.");
-            var proposal = Wire.Decode<PublicationProposal>(review.ProposalJson);
-            if (req.CorrectedDraft is not null) proposal = proposal with { Draft = req.CorrectedDraft };
             var document = await db.Documents.SingleAsync(x => x.Id == review.DocumentId, ct);
             var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
             var companies = (await catalog.LoadAsync(ct)).Competitors;
+            var proposal = await ReviewedProposalAsync(review, req, paragraphs, companies, ct);
             if (!PublicationService.ValidDraft(proposal.Draft, paragraphs, companies))
                 ThrowError("The proposal requires valid company IDs, paragraph citations, and exact supporting quotes.");
             if (!await decisions.SupportsAsync(paragraphs, proposal.Draft, ct))
@@ -73,5 +71,20 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
                     .SetProperty(x => x.DecidedBy, reviewer).SetProperty(x => x.DecisionNote, req.Note), token), ct);
         if (changed != 1) { await Send.ResultAsync(TypedResults.Conflict()); return; }
         await Send.NoContentAsync(ct);
+    }
+
+    private async Task<PublicationProposal> ReviewedProposalAsync(ReviewRow review, ReviewDecisionRequest request,
+        Paragraph[] paragraphs, Competitor[] companies, CancellationToken ct)
+    {
+        if (review.ProposalJson is not null)
+        {
+            var original = Wire.Decode<PublicationProposal>(review.ProposalJson);
+            return request.CorrectedDraft is null ? original : original with { Draft = request.CorrectedDraft };
+        }
+        if (request.CorrectedDraft is null) ThrowError("Supply an evidence-grounded corrected draft for this held document.");
+        var assessment = await decisions.AssessAsync(paragraphs, companies, ct);
+        if (!assessment.Companies.TryGetValue(request.CorrectedDraft.CompetitorId, out var association) || association < .7)
+            ThrowError("The selected company is not supported by this evidence.");
+        return new(request.CorrectedDraft, assessment);
     }
 }

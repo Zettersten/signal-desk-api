@@ -92,7 +92,7 @@ public sealed class SafeFetcher : ISourceFetcher
             int read;
             while ((read = await stream.ReadAsync(bytes, ct)) > 0)
             {
-                if (buffer.Length + read > 2_000_000) throw new ApiException(422, "Article exceeds the retrieval size limit.");
+                if (buffer.Length + read > 4_000_000) throw new ApiException(422, "Source exceeds the retrieval size limit.");
                 buffer.Write(bytes, 0, read);
             }
             return new(System.Text.Encoding.UTF8.GetString(buffer.ToArray()), response.Content.Headers.ContentType?.MediaType ?? "");
@@ -103,7 +103,7 @@ public sealed class SafeFetcher : ISourceFetcher
     public static SearchHit[] ParseFeed(string xml)
     {
         using var reader = XmlReader.Create(new StringReader(xml), new()
-        { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 2_000_000 });
+        { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 4_000_000 });
         var root = XDocument.Load(reader);
         if (root.Root?.Name.LocalName is not ("rss" or "feed" or "RDF"))
             throw new ApiException(422, "The configured feed returned an unsupported document.");
