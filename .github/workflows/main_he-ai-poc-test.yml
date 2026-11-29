@@ -45,6 +45,9 @@ jobs:
       - name: Restore locked dependencies and audit packages
         run: dotnet restore SignalDesk.slnx --locked-mode
 
+      - name: Compile Azure infrastructure
+        run: az bicep build --file infra/azure/main.bicep --outfile "$RUNNER_TEMP/azure-infrastructure.json"
+
       - name: Verify formatting
         run: dotnet format SignalDesk.slnx --verify-no-changes --no-restore
 

@@ -1,0 +1,7 @@
+traces
+| where timestamp > ago(10m)
+| where message startswith "SignalDeskOperations "
+| extend snapshot = parse_json(tostring(customDimensions.SnapshotJson))
+| where toint(snapshot.schemaVersion) == 1 and tobool(snapshot.databaseAvailable)
+| summarize healthySnapshots = count()
+| project timestamp = now(), value = iif(healthySnapshots == 0, 1, 0)

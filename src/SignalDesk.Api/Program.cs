@@ -9,6 +9,7 @@ using SignalDesk.Api.Data;
 using SignalDesk.Api.AI;
 using SignalDesk.Api.Ingestion;
 using Azure.Monitor.OpenTelemetry.AspNetCore;
+using SignalDesk.Api.Monitoring;
 
 var builder = WebApplication.CreateBuilder(args);
 if (builder.Environment.IsDevelopment()) builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
@@ -28,7 +29,14 @@ using var databaseLock = database.LocalSqlite && builder.Environment.IsDevelopme
     ? new FileStream(database.DatabasePath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None)
     : null;
 if (!string.IsNullOrWhiteSpace(builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]))
+{
     builder.Services.AddOpenTelemetry().UseAzureMonitor();
+    if (database.Configured)
+    {
+        builder.Services.AddSingleton<OperationsSnapshotReader>();
+        builder.Services.AddHostedService<OperationsMonitor>();
+    }
+}
 builder.Services.AddSingleton<CatalogStore>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AiLedger>();

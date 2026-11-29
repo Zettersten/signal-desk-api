@@ -1,0 +1,16 @@
+let dependencyFailures = dependencies
+| where timestamp > ago(15m)
+| where target in~ ("api.openai.com", "api.perplexity.ai", "api.typesafe.ai")
+| where success == false or toint(resultCode) >= 400
+| summarize errors = count()
+| project timestamp = now(), value = errors;
+let ledgerFailures = traces
+| where timestamp > ago(10m)
+| where message startswith "SignalDeskOperations "
+| extend snapshot = parse_json(tostring(customDimensions.SnapshotJson))
+| where toint(snapshot.schemaVersion) == 1 and tobool(snapshot.databaseAvailable)
+| summarize arg_max(timestamp, snapshot)
+| project timestamp, value = max_of(toint(snapshot.providerErrors), toint(snapshot.unresolvedExecutions));
+union dependencyFailures, ledgerFailures
+| summarize value = max(value)
+| project timestamp = now(), value
