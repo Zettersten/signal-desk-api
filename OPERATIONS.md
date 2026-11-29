@@ -79,6 +79,8 @@ Recurring source configuration is in `data/collection-sources.json`. Apply it wi
 
 Spire uses source-scoped search: its public feed contains malformed XML in extension fields. Publisher-owned subdomains (including investor relations) are accepted, with the same HTTPS, DNS and redirect checks. Syndicated reporting remains attributed to its publisher.
 
+Set `WEBSITE_RUN_FROM_PACKAGE=1` so deployments mount a complete read-only application package. Live verification identified transient `BadImageFormatException: Bad IL range` errors while in-place deployment replaced loaded assemblies. Package deployment avoids mixed application binaries during rollout; runtime data remains in PostgreSQL.
+
 GOV.UK text contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source URL, explicit publication date/precision, immutable paragraphs, and the source approval rationale are stored. Primary-company announcements remain attributed company claims.
 
 Inspect `/v1/intelligence/coverage`, `/v1/ingestion/runs`, and `/v1/discoveries` to distinguish published evidence from collection backlog, source outages, partial article failures and quarantined destinations. `intervalMinutes`, `lookbackDays` and `maxDocumentsPerRun` can be changed with the source endpoint. Search defaults to six hours and feeds to one hour when no interval is set. Disabled sources do not receive new scheduled jobs.
