@@ -48,7 +48,7 @@ await using var connection = await dataSource.OpenConnectionAsync();
 
 This exact approach was tested with Npgsql **11.0.0**: authentication succeeded and `SELECT 1, current_database(), current_setting('server_version')` returned `1`, `fly-db`, and PostgreSQL `18.7`. Query cancellation succeeded and the connection remained usable. Separate checks verified the certificate chain/hostname, TLS 1.3 with PostgreSQL ALPN, and rejection of a non-TLS login packet.
 
-The API includes the Npgsql EF provider, PostgreSQL migrations, and hosted startup integration described in [the Azure checklist](../../AZURE_CHECKLIST.md). Set `Desk__DatabaseProvider=Postgres` and initialize the intended dataset before serving traffic.
+The API includes the Npgsql EF provider, PostgreSQL migrations, and hosted startup integration described in [the operations guide](../../OPERATIONS.md). Set `Desk__DatabaseProvider=Postgres` and initialize the intended dataset before serving traffic.
 
 ### psql
 

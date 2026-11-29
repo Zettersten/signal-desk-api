@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129190200_ReviewedCorrections";
+    public override string LastMigrationId => "20261129210132_CollectionReliability";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -123,6 +123,9 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.Property<string>("Error")
                     .HasColumnType("TEXT");
 
+                b.Property<int>("Failed")
+                    .HasColumnType("INTEGER");
+
                 b.Property<DateTime?>("FinishedUtc")
                     .HasColumnType("TEXT");
 
@@ -136,6 +139,9 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .HasColumnType("INTEGER");
 
                 b.Property<int>("Reviewed")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Skipped")
                     .HasColumnType("INTEGER");
 
                 b.Property<string>("SourceId")
@@ -412,13 +418,22 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.Property<string>("Id")
                     .HasColumnType("TEXT");
 
+                b.Property<int>("Attempts")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("Date")
                     .HasColumnType("TEXT");
 
                 b.Property<DateTime>("DiscoveredUtc")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("Error")
+                    .HasColumnType("TEXT");
+
                 b.Property<DateTime?>("LastCheckedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime?>("NextAttemptUtc")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("RequestId")
@@ -509,8 +524,14 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.Property<bool>("Approved")
                     .HasColumnType("INTEGER");
 
+                b.Property<int>("ConsecutiveFailures")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("ETag")
                     .HasColumnType("TEXT");
+
+                b.Property<int>("IntervalMinutes")
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Kind")
                     .IsRequired()
@@ -519,11 +540,20 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.Property<DateTime?>("LastAttemptUtc")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("LastError")
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("LastModified")
                     .HasColumnType("TEXT");
 
                 b.Property<DateTime?>("LastSuccessUtc")
                     .HasColumnType("TEXT");
+
+                b.Property<int>("LookbackDays")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("MaxDocumentsPerRun")
+                    .HasColumnType("INTEGER");
 
                 b.Property<DateTime>("NextDueUtc")
                     .HasColumnType("TEXT");

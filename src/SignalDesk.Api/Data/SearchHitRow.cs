@@ -17,4 +17,7 @@ public sealed class SearchHitRow
     public DateTime DiscoveredUtc { get; set; }
     public DateTime? LastCheckedUtc { get; set; }
     public string State { get; set; } = "discovered";
+    public int Attempts { get; set; }
+    public DateTime? NextAttemptUtc { get; set; }
+    public string? Error { get; set; }
 }

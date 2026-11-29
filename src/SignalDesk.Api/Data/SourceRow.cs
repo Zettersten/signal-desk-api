@@ -20,4 +20,9 @@ public sealed class SourceRow
     public DateTime? LastSuccessUtc { get; set; }
     public string? ETag { get; set; }
     public string? LastModified { get; set; }
+    public int IntervalMinutes { get; set; }
+    public int LookbackDays { get; set; } = 30;
+    public int MaxDocumentsPerRun { get; set; } = 8;
+    public int ConsecutiveFailures { get; set; }
+    public string? LastError { get; set; }
 }

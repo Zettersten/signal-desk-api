@@ -46,7 +46,7 @@ The [Bicep deployment](infra/azure/README.md) creates/reconciles the workspace, 
 
 `OperationsMonitor` emits `SignalDeskOperations` every minute, reading current database state. `customDimensions.SnapshotJson` contains only aggregate counts/limits, plus schema version and timestamp. The alerts use the latest snapshot so reconciliation and the UTC reset clear their conditions. All rules auto-resolve; the state-based alerts avoid issuing a new notification for every failed poll.
 
-**Notification setup:** Azure marks the owner email as **Verified**, and the Log alert V2 action-group test returned **Success** (notification `21000675978576`). Use the action-group Test operation when changing a notification receiver, and complete the new recipient's verification link before testing delivery. Configuration, condition, and notification-send results are recorded in [the monitoring verification report](infra/azure/VERIFICATION.md).
+**Notification setup:** Azure marks the owner email as **Verified**, and the Log alert V2 action-group test returned **Success** (notification `21000675978576`). Use the action-group Test operation when changing a notification receiver, and complete the new recipient's verification link before testing delivery. All ten synthetic threshold scenarios in `infra/azure/queries/verify-alert-boundaries.kql` passed in Azure Logs.
 
 Useful Application Insights queries:
 
@@ -67,7 +67,7 @@ Provider payloads/keys are not logged. EF command logging is reduced to Warning.
 
 ## AI budgets and reconciliation
 
-Initial application limits: **$5/day**, **10 search queries**, **10 documents**. Reservations: $0.02/query, $0.05/TypeSafe call, $0.25/OpenAI call. The three OpenAI roles use `gpt-4.1-mini`; decisions use `jev-1.14.0`. These reservations are estimates, and provider billing controls are managed in each provider account.
+Operating application limits: **$25/day**, **100 search queries**, **60 transformed documents**. Reservations: $0.02/query, $0.05/TypeSafe call, $0.25/OpenAI call. The three OpenAI roles use `gpt-4.1-mini`; decisions use `jev-1.14.0`. These reservations are estimates, and provider billing controls are managed in each provider account. Source batches are bounded and schedules rotate by next-due time.
 
 Review `/v1/ai/executions`. `reserved`, `dispatched`, and `failed-or-unknown` block repeat requests. Use provider request IDs and Application Insights dependency status to establish the outcome. After the five-minute execution window, explicitly authorize a repeat through `/v1/ai/executions/{id}/allow-retry`, recording what was checked and whether another charge is acceptable. Earlier reservations remain charged.
 
@@ -75,7 +75,13 @@ Budget/provider rate limits defer jobs to the next UTC day. Other job failures r
 
 ## Sources and review
 
-The initial recurring source is a narrow GOV.UK Atom feed for Spire Global news, with text captured under Open Government Licence v3.0. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source URL, publication timestamp, immutable paragraphs, and the source approval rationale are stored. The ICEYE discovery-only source was used for one verification run and then disabled.
+Recurring source configuration is in `data/collection-sources.json`. Apply it with `bun scripts/collect.ts` and an actual `SIGNAL_DESK_SOURCE_ACKNOWLEDGEMENT`. It prioritizes competitor announcements, RF/GNSS technology, satellite/defense procurement and agency developments. Direct publisher feeds are used where verified; search remains domain-scoped. The Space Systems Command source is discovery-only because direct access returned 403; no access bypass is attempted.
+
+GOV.UK text contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source URL, explicit publication date/precision, immutable paragraphs, and the source approval rationale are stored. Primary-company announcements remain attributed company claims.
+
+Inspect `/v1/intelligence/coverage`, `/v1/ingestion/runs`, and `/v1/discoveries` to distinguish published evidence from collection backlog, source outages, partial article failures and quarantined destinations. `intervalMinutes`, `lookbackDays` and `maxDocumentsPerRun` can be changed with the source endpoint. Search defaults to six hours and feeds to one hour when no interval is set. Disabled sources do not receive new scheduled jobs.
+
+All discoveries persist before analysis. Individual retrieval failures back off 30/60 minutes and then quarantine after three attempts; permanent access/size failures quarantine immediately. Successful, reviewed and irrelevant documents are not reprocessed just because a discovery is repeated. Source-level failures use exponential backoff capped at 24 hours. Published news can proceed independently of proposed permanent profile facts, which remain review-only.
 
 `GET /v1/review/items` returns held evidence and proposals. Acceptance can include `correctedDraft` (title, summary, competitorId, paragraphIds, facts). Corrections undergo the same exact-citation validation and TypeSafe support check. The original proposal and accepted correction are retained separately; publication and the review decision commit together. A duplicate decision returns 409.
 

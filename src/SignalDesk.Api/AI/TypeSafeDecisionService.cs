@@ -26,25 +26,25 @@ public sealed class TypeSafeDecisionService(
     {
         Dictionary<string, object> questions = new(StringComparer.Ordinal)
         {
-            ["relevant"] = Noul("Does evidence describe a commercial product, financing, contract, company, or policy development relevant to satellite geospatial intelligence?"),
+            ["relevant"] = Noul("Does evidence report a concrete development relevant to the supplied HawkEye 360 mission?"),
             ["fits"] = Noul("Does evidence concern any of the seven described satellite intelligence market domains?"),
             ["category"] = new
             {
                 type = "choice",
                 instructions = "Which domain best describes the main development in evidence?",
-                criteria = Wire.Categories.ToDictionary(x => x, x => x, StringComparer.Ordinal)
+                criteria = MissionScope.Domains
             },
             ["significance"] = new
             {
                 type = "score",
-                instructions = "How commercially consequential is the reported development for competing satellite-data suppliers?",
+                instructions = "How commercially consequential is the reported development for the supplied HawkEye 360 mission?",
                 criteria = new[] { "Routine commentary with no business change", "Small incremental product or personnel update",
                     "Material product, funding, partnership or contract change", "Major market structure, acquisition, or sovereign procurement change" }
             }
         };
         foreach (var company in companies)
             questions[$"company_{company.Id}"] = Noul($"Does evidence describe a development directly involving {company.Name}, rather than merely mentioning it in passing?");
-        var answer = await AskAsync(new { evidence, domains = Wire.Categories }, questions, ct);
+        var answer = await AskAsync(new { evidence, mission = MissionScope.Description, domains = MissionScope.Domains }, questions, ct);
         var category = answer.Answers["category"].GetProperty("choice").GetString()!;
         if (!Wire.Categories.Contains(category)) throw new ApiException(503, "Invalid decision category.");
         var score = answer.Answers["significance"].GetProperty("score").GetDouble();

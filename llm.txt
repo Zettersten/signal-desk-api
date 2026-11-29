@@ -1,6 +1,6 @@
 # Signal Desk API: guide for LLM clients
 
-Signal Desk is a .NET 11 API. It collects public satellite-industry news, turns it into attributed signals about competitors, routes uncertain items to human review, and writes evidence-grounded briefs. This file explains what the API does, where its specs are, and the order to call things in.
+Signal Desk is a .NET 11 competitive-intelligence API for HawkEye 360. It monitors RF intelligence, spectrum/GNSS interference, maritime analytics, space domain awareness, satellite technology and defense-market developments. It turns public reporting into attributed signals about competitors, routes uncertain evidence to review, and writes evidence-grounded briefs.
 
 ## Specs and tools
 - OpenAPI 3 JSON (machine-readable, use this): `{base}/openapi/v1.json`
@@ -26,6 +26,8 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - Source: a publisher's collection route. `kind` is `search` (Perplexity discovery) or `rss` (a verified feed URL).
 - Run: one collection pass for one source. Has a `state`, a `step`, and counts.
 - Signal: a published, attributed statement about a competitor. Each one links to source paragraphs (`paragraphs[].id`).
+- Date precision: `datePrecision: "day"` means only the calendar date is known. Do not infer a time. `evidenceKind` identifies article capture.
+- Discovery: an attributed source link/excerpt with capture state, not a verified signal.
 - Review item: a held article waiting for a human decision.
 - AI execution: a recorded provider call, including its budget reservation.
 - Brief: a grounded write-up of selected signals.
@@ -38,7 +40,8 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
    - `url`: the source URL. It must pass the API's URL checks for the publisher (HTTPS and a public host, on the publisher's own domain).
    - `approved`: `true`.
    - `allowArticleCapture`: `false` keeps discovery metadata only, which is the safer default. `true` also stores article text.
-   - `rightsAcknowledgement`: at least 20 characters stating the basis for collecting this source. Do not invent one. Ask the user.
+    - `rightsAcknowledgement`: at least 20 characters stating the basis for collecting this source. Do not invent one. Ask the user.
+    - Optional `intervalMinutes` (30–10080), `lookbackDays` (1–90), `maxDocumentsPerRun` (1–20) control recurring coverage.
    Responses: `204` on success, `400` for an invalid kind or acknowledgement, `404` if the source is unknown.
 4. Start a run. `POST /v1/ingestion/runs` with `{"sourceId":"spacenews"}`. It returns `202` with the run and a `Location` header. Responses: `400` if the source is not approved, `503` if live collection is disabled.
 5. Poll progress. `GET /v1/ingestion/runs/{id}/status` every `pollAfterSeconds` seconds until `isTerminal` is `true`. Steps run in this order:
@@ -47,7 +50,7 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
    3. `processing`: fetch and evaluate each article. `processed` of `total` and `percentComplete` show progress.
    4. `finalizing`: save counts and the next due time.
    5. `finished`: success.
-   `state` is the outcome: `queued`, `running`, `succeeded`, `failed`, or `enqueue-failed`.
+    `state` is the outcome: `queued`, `running`, `retry`, `deferred`, `succeeded`, `failed`, or `enqueue-failed`. A succeeded run can contain article failures; inspect `failed`, `skipped` and discovery outcomes.
 6. Read the outcome. `GET /v1/ingestion/runs/{id}` returns `published`, `reviewed`, `discovered`, and `error`.
 7. Handle failures. If `state` is `failed` or `enqueue-failed`, call `POST /v1/ingestion/runs/{id}/retry`. It returns `202` with a new run. Any other state returns `409`.
 8. Clear the review queue. `GET /v1/review/items` lists held items, each with `reason`, `evidenceJson`, and `proposalJson`. Read the evidence first, then call `POST /v1/review/items/{id}/decision` with `{"accept":true|false,"note":"..."}`. `note` must be at least 10 characters. Each item can be decided once. Responses: `204`, `400`, `404`, or `409`.
@@ -70,6 +73,7 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - Catalog: `GET /v1/catalog`, `GET /v1/signals`, `GET /v1/signals/{id}`, `GET /v1/competitors`, `GET /v1/competitors/{id}`, `GET /v1/competitors/{id}/activity`, `GET /v1/publishers`, `GET /v1/publishers/{id}`
 - Sources: `GET /v1/sources`, `PATCH /v1/sources/{id}`
 - Ingestion: `POST /v1/ingestion/runs`, `GET /v1/ingestion/runs/{id}`, `GET /v1/ingestion/runs/{id}/status`, `POST /v1/ingestion/runs/{id}/retry`
+- Collection health: `GET /v1/intelligence/coverage`, `GET /v1/ingestion/runs`, `GET /v1/discoveries`. The latter two accept `sourceId`, `state`, `limit` (1–100).
 - Review: `GET /v1/review/items`, `POST /v1/review/items/{id}/decision`
 - AI: `GET /v1/ai/services`, `GET /v1/ai/executions`, `POST /v1/ai/executions/{id}/allow-retry`
 - Briefs: `POST /v1/briefs`

@@ -23,7 +23,12 @@ public sealed class CollectionScheduler(
                 await using var db = await factory.CreateDbContextAsync(stoppingToken);
                 var due = await db.Sources.Where(x => x.Approved && x.NextDueUtc <= DateTime.UtcNow)
                     .OrderBy(x => x.NextDueUtc).Take(3).Select(x => x.Id).ToArrayAsync(stoppingToken);
-                foreach (var id in due) await queue.EnqueueAsync(id, stoppingToken);
+                foreach (var id in due)
+                {
+                    try { await queue.EnqueueAsync(id, stoppingToken); }
+                    catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { throw; }
+                    catch (Exception error) { logger.LogWarning("Source {SourceId} scheduling failed with {ErrorType}", id, error.GetType().Name); }
+                }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
             catch (Exception error) { logger.LogWarning("Collection scheduling deferred: {Type}", error.GetType().Name); }

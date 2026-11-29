@@ -19,4 +19,6 @@ public sealed class CollectionRun
     public string? Step { get; set; }
     public int Processed { get; set; }
     public int? Total { get; set; }
+    public int Failed { get; set; }
+    public int Skipped { get; set; }
 }

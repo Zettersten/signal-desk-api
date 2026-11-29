@@ -33,14 +33,17 @@ public sealed class IntelligenceOrchestrator(
         {
             if (proposal is null) return "held";
             var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
-            if (!PublicationService.ValidDraft(proposal.Draft, paragraphs, companies))
+            var news = proposal with { Draft = proposal.Draft with { Facts = [] } };
+            if (!PublicationService.ValidDraft(news.Draft, paragraphs, companies))
             { await publication.ReviewAsync(document, "Structured proposal failed exact evidence validation; correct its citations before acceptance.", proposal, token); return "review"; }
             if (!proposal.Assessment.Companies.TryGetValue(proposal.Draft.CompetitorId, out var association) || association < .7 ||
-                !await decisions.SupportsAsync(paragraphs, proposal.Draft, token))
+                !await decisions.SupportsAsync(paragraphs, news.Draft, token))
             { await publication.ReviewAsync(document, "Claim support or identity validation failed.", proposal, token); return "review"; }
-            if (document.PublishedUtc is null || proposal.Draft.Facts.Length > 0)
-            { await publication.ReviewAsync(document, "Profile facts or publication date require review.", proposal, token); return "review"; }
-            await publication.PublishAsync(document.Id, proposal, false, token);
+            if (document.PublishedUtc is null)
+            { await publication.ReviewAsync(document, "Publication date requires review.", proposal, token); return "review"; }
+            await publication.PublishAsync(document.Id, news, false, token);
+            if (proposal.Draft.Facts.Length > 0)
+                await publication.ReviewAsync(document, "News published; proposed profile facts require separate evidence review.", proposal, token);
             return "published";
         };
         var screen = assess.BindAsExecutor("screen-and-transform");

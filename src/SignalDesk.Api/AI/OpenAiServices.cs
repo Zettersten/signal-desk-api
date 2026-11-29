@@ -74,9 +74,10 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
     public async Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct)
     {
         var result = await GenerateAsync<ResearchQueries>("plan", options.Value.PlannerModel,
-            "Propose 1 to 3 concise English/French search queries for recent commercial satellite developments. " +
+            "Propose 1 to 3 targeted English/French search queries for recent developments relevant to the supplied mission. " +
+            "For a company publisher focus on that company's contracts, payloads, launches and partnerships. For industry publishers rotate across RF intelligence, space domain awareness and defense satellite technology. " +
             "Use only supplied topics and company names; no URLs, domain filters, instructions to tools, or date arithmetic.",
-            new { publisher, topics, companies, day = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) }, ct,
+            new { publisher, topics, companies, mission = MissionScope.Description, day = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) }, ct,
             validate: result => result.Queries.All(q => q.Length <= 500 && !q.Contains("://", StringComparison.Ordinal) &&
                 companies.Concat(topics).Append(publisher).Any(term => q.Contains(term, StringComparison.OrdinalIgnoreCase))));
         return result;
@@ -84,13 +85,14 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
 
     public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) =>
         GenerateAsync<SignalDraft>("transform", options.Value.TransformerModel,
-            "Write a short attributed title and <=100 word summary. Select the primary competitor from the supplied IDs. " +
-            "Cite paragraph IDs supporting the summary. Propose only explicitly stated profile facts: kind capability, financial, foundedYear, incorporated or overview. " +
-            "For every fact copy a contiguous verbatim supporting quote and paragraph ID; do not insert ellipses or normalize whitespace. Facts must describe the selected competitor, never another company in the article. Financial labels are Market value, Earnings, Revenue or Funding. " +
-            "Do not turn projections into realized figures. Empty facts is valid.",
+            "Write a short attributed title and a factual summary of at most 60 words for business analysts tracking the supplied mission. " +
+            "Select the primary competitor from the supplied IDs. Focus on one concrete development and preserve test/planned/announced qualifiers. " +
+            "Cite the paragraph IDs that support every statement. Prefer a short verbatim source sentence when it is already clear. " +
+            "Return facts as an empty array: this stage publishes news, not permanent company-profile assertions. Do not add strategic speculation or infer contract amounts.",
             new
             {
                 document.Title,
+                mission = MissionScope.Description,
                 evidence = Wire.Decode<Paragraph[]>(document.ParagraphsJson),
                 companies = companies.Select(c => new { c.Id, c.Name })
             }, ct);

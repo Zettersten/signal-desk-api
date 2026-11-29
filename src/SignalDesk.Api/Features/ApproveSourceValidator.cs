@@ -11,7 +11,11 @@ public sealed class ApproveSourceValidator : Validator<ApproveSourceRequest>
             .Must(k => k is "search" or "rss")
             .WithMessage("Choose search or rss.");
         RuleFor(x => x.RightsAcknowledgement)
-            .Must(r => r.Trim().Length >= 20)
+            .NotEmpty().MaximumLength(4000)
+            .Must(r => r is not null && r.Trim().Length >= 20)
             .WithMessage("Record the source access and redistribution approval.");
+        RuleFor(x => x.IntervalMinutes).InclusiveBetween(30, 10080).When(x => x.IntervalMinutes.HasValue);
+        RuleFor(x => x.LookbackDays).InclusiveBetween(1, 90).When(x => x.LookbackDays.HasValue);
+        RuleFor(x => x.MaxDocumentsPerRun).InclusiveBetween(1, 20).When(x => x.MaxDocumentsPerRun.HasValue);
     }
 }

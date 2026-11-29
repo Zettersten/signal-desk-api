@@ -16,7 +16,7 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129190152_ReviewedCorrections";
+    public override string LastMigrationId => "20261129210123_CollectionReliability";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -129,6 +129,9 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.Property<string>("Error")
                     .HasColumnType("text");
 
+                b.Property<int>("Failed")
+                    .HasColumnType("integer");
+
                 b.Property<DateTime?>("FinishedUtc")
                     .HasColumnType("timestamp with time zone");
 
@@ -142,6 +145,9 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                     .HasColumnType("integer");
 
                 b.Property<int>("Reviewed")
+                    .HasColumnType("integer");
+
+                b.Property<int>("Skipped")
                     .HasColumnType("integer");
 
                 b.Property<string>("SourceId")
@@ -434,13 +440,22 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.Property<string>("Id")
                     .HasColumnType("text");
 
+                b.Property<int>("Attempts")
+                    .HasColumnType("integer");
+
                 b.Property<string>("Date")
                     .HasColumnType("text");
 
                 b.Property<DateTime>("DiscoveredUtc")
                     .HasColumnType("timestamp with time zone");
 
+                b.Property<string>("Error")
+                    .HasColumnType("text");
+
                 b.Property<DateTime?>("LastCheckedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime?>("NextAttemptUtc")
                     .HasColumnType("timestamp with time zone");
 
                 b.Property<string>("RequestId")
@@ -532,8 +547,14 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.Property<bool>("Approved")
                     .HasColumnType("boolean");
 
+                b.Property<int>("ConsecutiveFailures")
+                    .HasColumnType("integer");
+
                 b.Property<string>("ETag")
                     .HasColumnType("text");
+
+                b.Property<int>("IntervalMinutes")
+                    .HasColumnType("integer");
 
                 b.Property<string>("Kind")
                     .IsRequired()
@@ -542,11 +563,20 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.Property<DateTime?>("LastAttemptUtc")
                     .HasColumnType("timestamp with time zone");
 
+                b.Property<string>("LastError")
+                    .HasColumnType("text");
+
                 b.Property<string>("LastModified")
                     .HasColumnType("text");
 
                 b.Property<DateTime?>("LastSuccessUtc")
                     .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("LookbackDays")
+                    .HasColumnType("integer");
+
+                b.Property<int>("MaxDocumentsPerRun")
+                    .HasColumnType("integer");
 
                 b.Property<DateTime>("NextDueUtc")
                     .HasColumnType("timestamp with time zone");

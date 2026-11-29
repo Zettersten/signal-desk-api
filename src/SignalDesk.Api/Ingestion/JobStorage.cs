@@ -56,6 +56,7 @@ public sealed class JobStorage(IDbContextFactory<DeskDb> factory) : IJobStorageP
         var saved = await db.Jobs.SingleAsync(x => x.TrackingID == record.TrackingID, ct);
         var command = ((IJobStorageRecord)saved).GetCommand<CollectSource>();
         var run = await db.Runs.FindAsync([command.RunId], ct);
+        var source = run is null ? null : await db.Sources.FindAsync([run.SourceId], ct);
         if (exception is ApiException { Status: 429 })
         {
             saved.ExecuteAfter = DateTime.UtcNow.Date.AddDays(1).AddMinutes(1);
@@ -63,6 +64,7 @@ public sealed class JobStorage(IDbContextFactory<DeskDb> factory) : IJobStorageP
             saved.ExpireOn = saved.ExecuteAfter.AddDays(7);
             saved.State = "deferred";
             if (run is not null) { run.State = "deferred"; run.Error = "Budget or provider rate limit; deferred until next UTC day."; }
+            if (source is not null) { source.Status = "deferred"; source.NextDueUtc = saved.ExecuteAfter; }
             await db.SaveChangesAsync(ct);
             return;
         }
@@ -72,7 +74,14 @@ public sealed class JobStorage(IDbContextFactory<DeskDb> factory) : IJobStorageP
         saved.IsComplete = saved.Attempts >= 3;
         saved.ExecuteAfter = DateTime.UtcNow.AddMinutes(Math.Pow(2, saved.Attempts));
         saved.DequeueAfter = saved.ExecuteAfter;
-        if (run is not null) { run.State = saved.State; run.Error = saved.Error; }
+        if (run is not null) { run.State = saved.State; run.Error = saved.Error; if (saved.IsComplete) run.FinishedUtc = DateTime.UtcNow; }
+        if (source is not null)
+        {
+            source.ConsecutiveFailures++;
+            source.LastError = saved.Error;
+            source.Status = saved.IsComplete ? "failed" : "retry";
+            source.NextDueUtc = saved.IsComplete ? DateTime.UtcNow.AddHours(Math.Min(24, Math.Pow(2, source.ConsecutiveFailures))) : saved.ExecuteAfter;
+        }
         await db.SaveChangesAsync(ct);
     }
 

@@ -59,6 +59,7 @@ builder.Services.AddHttpClient<IDecisionService, TypeSafeDecisionService>(c => c
     });
 builder.Services.AddSingleton<IIntelligenceModel, OpenAiServices>();
 builder.Services.AddSingleton<SafeFetcher>();
+builder.Services.AddSingleton<ISourceFetcher>(services => services.GetRequiredService<SafeFetcher>());
 builder.Services.AddSingleton<PublicationService>();
 builder.Services.AddTransient<IntelligenceOrchestrator>();
 builder.Services.AddTransient<SourceCollector>();

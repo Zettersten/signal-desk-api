@@ -1,0 +1,132 @@
+using System.Net;
+using System.Net.Http.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using SignalDesk.Api.AI;
+using SignalDesk.Api.Configuration;
+using SignalDesk.Api.Contracts;
+using SignalDesk.Api.Data;
+using SignalDesk.Api.Ingestion;
+
+namespace SignalDesk.Api.Tests;
+
+public sealed class CollectionResilienceTests
+{
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Theory]
+    [InlineData("2026-11-20", "day", "2026-11-20T00:00:00Z")]
+    [InlineData("2026-11-20T12:15:00+02:00", "instant", "2026-11-20T10:15:00Z")]
+    [InlineData("2026-11-20T12:15:00", "day", "2026-11-20T00:00:00Z")]
+    [InlineData("Fri, 20 Nov 2026 10:15:00 +0000", "instant", "2026-11-20T10:15:00Z")]
+    public void Publication_dates_preserve_explicit_precision(string raw, string precision, string expected)
+    {
+        var date = ArticlePublicationDate.Parse(raw);
+        Assert.Equal(precision, date.Precision);
+        Assert.Equal(DateTimeOffset.Parse(expected, System.Globalization.CultureInfo.InvariantCulture).UtcDateTime, date.Date);
+    }
+
+    [Fact]
+    public void Json_ld_published_date_survives_script_removal_and_ignores_modified_date()
+    {
+        var document = SafeFetcher.ParseArticle("""
+            <script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","datePublished":"2026-11-20","dateModified":"2026-11-29"}]}</script>
+            <main><p>ICEYE launched a new radar satellite for commercial imagery customers.</p></main>
+            """, "iceye", "https://iceye.com/news", "News", DateTime.UtcNow);
+        Assert.Equal("day", document.DatePrecision);
+        Assert.Equal(new DateTime(2026, 11, 20, 0, 0, 0, DateTimeKind.Utc), document.PublishedUtc);
+        Assert.DoesNotContain("dateModified", document.ParagraphsJson);
+    }
+
+    [Fact]
+    public void Atom_updated_time_is_not_claimed_as_publication_and_html_is_not_a_feed()
+    {
+        var hits = SafeFetcher.ParseFeed("""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>News</title><link href="https://iceye.com/news"/><updated>2026-11-20T12:00:00Z</updated></entry></feed>""");
+        Assert.Equal("", hits[0].Date);
+        Assert.Throws<ApiException>(() => SafeFetcher.ParseFeed("<html><body>Feed moved</body></html>"));
+    }
+
+    [Fact]
+    public void Canonical_urls_remove_tracking_but_preserve_content_query()
+    {
+        Assert.Equal("https://iceye.com/news?id=5", SourceSchedule.CanonicalUrl(new Uri("https://iceye.com/news?id=5&utm_source=test&fbclid=test#section")));
+    }
+
+    [Fact]
+    public async Task Failed_article_does_not_abort_batch_and_repeated_discoveries_are_not_reprocessed()
+    {
+        var fetcher = new FixtureFetcher();
+        using var host = new DeskFactory("live", customize: services =>
+        {
+            services.RemoveAll<ISourceFetcher>();
+            services.RemoveAll<ISearchService>();
+            services.RemoveAll<IIntelligenceModel>();
+            services.RemoveAll<IDecisionService>();
+            services.AddSingleton<ISourceFetcher>(fetcher);
+            services.AddSingleton<ISearchService, FixtureSearch>();
+            services.AddSingleton<IIntelligenceModel, FixtureModel>();
+            services.AddSingleton<IDecisionService, FixtureDecisions>();
+        });
+        using var client = host.CreateClient();
+        var factory = host.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
+        var first = new CollectionRun { SourceId = "iceye", CreatedUtc = DateTime.UtcNow };
+        await using (var db = await factory.CreateDbContextAsync(Ct))
+        {
+            var source = await db.Sources.SingleAsync(x => x.Id == "iceye", Ct);
+            source.Approved = true; source.AllowArticleCapture = true;
+            db.Runs.Add(first);
+            await db.SaveChangesAsync(Ct);
+        }
+        await host.Services.GetRequiredService<SourceCollector>().CollectAsync(first.Id, Ct);
+        await using (var db = await factory.CreateDbContextAsync(Ct))
+        {
+            var run = await db.Runs.SingleAsync(x => x.Id == first.Id, Ct);
+            Assert.Equal("succeeded", run.State);
+            Assert.Equal(1, run.Failed);
+            Assert.Equal(1, run.Published);
+            Assert.Equal(2, run.Discovered);
+            Assert.Equal("partial", (await db.Sources.SingleAsync(x => x.Id == "iceye", Ct)).Status);
+            Assert.Equal("quarantined", (await db.SearchHits.SingleAsync(x => x.Url.EndsWith("/bad"), Ct)).State);
+        }
+        var second = new CollectionRun { SourceId = "iceye", CreatedUtc = DateTime.UtcNow };
+        await using (var db = await factory.CreateDbContextAsync(Ct)) { db.Runs.Add(second); await db.SaveChangesAsync(Ct); }
+        await host.Services.GetRequiredService<SourceCollector>().CollectAsync(second.Id, Ct);
+        Assert.Equal(2, fetcher.Calls);
+        var runs = await client.GetAsync("/v1/ingestion/runs?sourceId=iceye&limit=2", Ct);
+        Assert.Equal(HttpStatusCode.OK, runs.StatusCode);
+        var discoveries = await client.GetFromJsonAsync<System.Text.Json.JsonElement[]>("/v1/discoveries?state=quarantined", Ct);
+        Assert.Single(discoveries!);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/v1/intelligence/coverage", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/v1/discoveries?limit=101", Ct)).StatusCode);
+    }
+
+    private sealed class FixtureFetcher : ISourceFetcher
+    {
+        public int Calls { get; private set; }
+        public Task<FetchedPage> FetchAsync(string address, string approvedUrl, CancellationToken ct)
+        {
+            Calls++;
+            if (address.EndsWith("/bad", StringComparison.Ordinal)) throw new ApiException(422, "Fixture access denied");
+            return Task.FromResult(new FetchedPage($"<meta property='article:published_time' content='{DateTime.UtcNow.AddHours(-1):O}'><main><p>ICEYE launched a new radar satellite for commercial imagery customers.</p></main>", "text/html"));
+        }
+    }
+    private sealed class FixtureSearch : ISearchService
+    {
+        public Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct) =>
+            Task.FromResult(new SearchResult("fixture", [new("Unavailable", "https://iceye.com/bad", "", null), new("Radar satellite", "https://iceye.com/good", "", null)]));
+    }
+    private sealed class FixtureDecisions : IDecisionService
+    {
+        public Task<EvidenceAssessment> AssessAsync(Paragraph[] evidence, Competitor[] companies, CancellationToken ct) =>
+            Task.FromResult(new EvidenceAssessment(.99, .99, "Earth Observation", 2, new Dictionary<string, double>(StringComparer.Ordinal) { ["iceye"] = .99 }));
+        public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) => Task.FromResult(true);
+    }
+    private sealed class FixtureModel : IIntelligenceModel
+    {
+        public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => Task.FromResult(new ResearchQueries(["ICEYE satellite"]));
+        public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) =>
+            Task.FromResult(new SignalDraft("ICEYE radar satellite", "ICEYE launched a new radar satellite for commercial imagery customers.", "iceye", [Wire.Decode<Paragraph[]>(document.ParagraphsJson)[0].Id], []));
+        public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new InvalidOperationException();
+    }
+}

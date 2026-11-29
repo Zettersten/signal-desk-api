@@ -16,4 +16,4 @@ public sealed record RunStatus(
     int? PollAfterSeconds,
     string? Error,
     DateTime CreatedUtc,
-    DateTime? FinishedUtc);
+    DateTime? FinishedUtc, int Failed = 0, int Skipped = 0);

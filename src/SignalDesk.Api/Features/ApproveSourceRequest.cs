@@ -16,4 +16,7 @@ public sealed class ApproveSourceRequest
     public bool Approved { get; set; }
     public bool AllowArticleCapture { get; set; }
     public string RightsAcknowledgement { get; set; } = "";
+    public int? IntervalMinutes { get; set; }
+    public int? LookbackDays { get; set; }
+    public int? MaxDocumentsPerRun { get; set; }
 }

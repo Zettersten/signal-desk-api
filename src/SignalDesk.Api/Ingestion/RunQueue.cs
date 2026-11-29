@@ -46,7 +46,7 @@ public sealed class RunQueue(IDbContextFactory<DeskDb> factory, IOptions<DeskOpt
                     return active;
                 }
                 var created = new CollectionRun { Id = runId, SourceId = sourceId, CreatedUtc = clock.GetUtcNow().UtcDateTime };
-                source.NextDueUtc = clock.GetUtcNow().UtcDateTime.AddHours(string.Equals(source.Kind, "rss") ? 1 : 24);
+                source.NextDueUtc = clock.GetUtcNow().UtcDateTime.Add(SourceSchedule.Interval(source));
                 var job = new CollectSource(created.Id).CreateJob<JobRecord>(expireOn: DateTime.UtcNow.AddDays(7));
                 created.JobTrackingId = job.TrackingID;
                 db.Runs.Add(created);

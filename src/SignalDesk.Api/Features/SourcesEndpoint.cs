@@ -30,6 +30,7 @@ public sealed class SourcesEndpoint(IDbContextFactory<DeskDb> factory) : Endpoin
         await using var db = await factory.CreateDbContextAsync(ct);
         await Send.OkAsync(await db.Sources.OrderBy(x => x.Id).Select(x => new SourceInfo(
             x.Id, x.PublisherId, x.Url, x.Kind, x.Approved, x.AllowArticleCapture, x.Status,
-            x.LastAttemptUtc, x.LastSuccessUtc, x.NextDueUtc)).ToArrayAsync(ct), ct);
+            x.LastAttemptUtc, x.LastSuccessUtc, x.NextDueUtc, x.IntervalMinutes, x.LookbackDays, x.MaxDocumentsPerRun,
+            x.ConsecutiveFailures, x.LastError)).ToArrayAsync(ct), ct);
     }
 }

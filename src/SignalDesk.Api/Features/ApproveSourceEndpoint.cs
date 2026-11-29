@@ -52,6 +52,9 @@ public sealed class ApproveSourceEndpoint(IDbContextFactory<DeskDb> factory) : E
         source.Url = req.Url; source.Kind = req.Kind; source.Approved = req.Approved;
         source.AllowArticleCapture = req.AllowArticleCapture && req.Approved;
         source.RightsAcknowledgement = req.RightsAcknowledgement;
+        if (req.IntervalMinutes is { } interval) source.IntervalMinutes = interval;
+        if (req.LookbackDays is { } lookback) source.LookbackDays = lookback;
+        if (req.MaxDocumentsPerRun is { } maximum) source.MaxDocumentsPerRun = maximum;
         source.Status = req.Approved ? "approved" : "disabled";
         await db.SaveChangesAsync(ct);
         await Send.NoContentAsync(ct);

@@ -67,6 +67,6 @@ public sealed class RunStatusEndpoint(IDbContextFactory<DeskDb> factory) : Endpo
         await Send.OkAsync(new RunStatus(
             run.Id, run.SourceId, run.State, run.Step, message, terminal,
             run.Processed, run.Total, percent, run.Discovered, run.Published, run.Reviewed,
-            terminal ? null : 2, run.Error, run.CreatedUtc, run.FinishedUtc), ct);
+            terminal ? null : 2, run.Error, run.CreatedUtc, run.FinishedUtc, run.Failed, run.Skipped), ct);
     }
 }

@@ -50,4 +50,4 @@ For a query-only drill, replace the `traces`/`dependencies` source with a KQL `d
 
 [`verify-alert-boundaries.kql`](queries/verify-alert-boundaries.kql) exercises healthy, failing, paused-collector, unresolved-call, 80% threshold, and UTC-reset conditions without changing production data.
 
-See [VERIFICATION.md](VERIFICATION.md) for deployed-resource evidence, live signal values, the 10-scenario query result, and recipient-verification/delivery results.
+The deployed seven-rule configuration and all ten synthetic threshold scenarios were verified on 2026-11-29. The owner email is verified; Azure's Log alert V2 notification test reported Success, notification ID `21000675978576`. Current procedures are in [OPERATIONS.md](../../OPERATIONS.md).

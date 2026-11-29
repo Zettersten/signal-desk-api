@@ -11,7 +11,7 @@ using SignalDesk.Api.Data;
 
 namespace SignalDesk.Api.Ingestion;
 
-public sealed class SafeFetcher
+public sealed class SafeFetcher : ISourceFetcher
 {
     public static string Host(string value) => new Uri(value).IdnHost.ToLowerInvariant().Removeprefix();
 
@@ -43,6 +43,13 @@ public sealed class SafeFetcher
 
     public async Task<FetchedPage> FetchAsync(string address, string approvedUrl, CancellationToken ct)
     {
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        deadline.CancelAfter(TimeSpan.FromSeconds(25));
+        return await FetchBoundedAsync(address, approvedUrl, deadline.Token);
+    }
+
+    private static async Task<FetchedPage> FetchBoundedAsync(string address, string approvedUrl, CancellationToken ct)
+    {
         using var handler = new SocketsHttpHandler
         {
             AllowAutoRedirect = false,
@@ -58,7 +65,7 @@ public sealed class SafeFetcher
                 var socket = new Socket(SocketType.Stream, ProtocolType.Tcp);
                 try
                 {
-                    await socket.ConnectAsync(new IPEndPoint(addresses[0], context.DnsEndPoint.Port), token);
+                    await socket.ConnectAsync(addresses, context.DnsEndPoint.Port, token);
                     return new NetworkStream(socket, ownsSocket: true);
                 }
                 catch { socket.Dispose(); throw; }
@@ -98,29 +105,26 @@ public sealed class SafeFetcher
         using var reader = XmlReader.Create(new StringReader(xml), new()
         { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 2_000_000 });
         var root = XDocument.Load(reader);
+        if (root.Root?.Name.LocalName is not ("rss" or "feed" or "RDF"))
+            throw new ApiException(422, "The configured feed returned an unsupported document.");
         return root.Descendants().Where(e => e.Name.LocalName is "item" or "entry").Take(50).Select(e =>
         {
             string Value(params string[] names) => e.Elements().FirstOrDefault(x => names.Contains(x.Name.LocalName))?.Value ?? "";
             var link = e.Elements().FirstOrDefault(x => string.Equals(x.Name.LocalName, "link") &&
                 ((string?)x.Attribute("rel") is null or "alternate"));
             return new SearchHit(Value("title"), (string?)link?.Attribute("href") ?? link?.Value ?? "",
-                Value("description", "summary", "content"), Value("pubDate", "published", "updated"));
+                Value("description", "summary", "content"), Value("pubDate", "published"));
         }).Where(x => x.Url.Length > 0).ToArray();
     }
 
     public static DocumentRow ParseArticle(string html, string sourceId, string url, string fallbackTitle, DateTime now)
     {
         var page = new HtmlParser().ParseDocument(html);
+        var publication = ArticlePublicationDate.Read(page);
         foreach (var node in page.QuerySelectorAll("script,style,nav,footer,header,form,aside")) node.Remove();
-        var paragraphs = (page.QuerySelector("article") ?? page.QuerySelector("main"))
+        var paragraphs = (page.QuerySelector("article") ?? page.QuerySelector("[itemprop='articleBody']") ?? page.QuerySelector("main"))
             ?.QuerySelectorAll("p").Select(p => p.TextContent.Trim()).Where(p => p.Length > 25)
             .Distinct(StringComparer.Ordinal).Take(80).Select((text, i) => new Paragraph($"p-{i}-{CatalogStore.Hash(text)[..12]}", text)).ToArray() ?? [];
-        var rawDate = page.QuerySelector("meta[property='article:published_time']")?.GetAttribute("content") ??
-            page.QuerySelector("meta[name='govuk:first-published-at']")?.GetAttribute("content") ??
-            page.QuerySelector("time[datetime]")?.GetAttribute("datetime");
-        var hasTime = rawDate?.Contains('T') == true && (rawDate.EndsWith('Z') || rawDate.Contains('+') || rawDate.Length >= 25);
-        DateTime? date = hasTime && DateTimeOffset.TryParse(rawDate, CultureInfo.InvariantCulture,
-            DateTimeStyles.AssumeUniversal, out var parsed) ? parsed.UtcDateTime : null;
         var content = Wire.Encode(paragraphs);
         return new()
         {
@@ -128,8 +132,8 @@ public sealed class SafeFetcher
             SourceId = sourceId,
             CanonicalUrl = url,
             Title = page.QuerySelector("h1")?.TextContent.Trim() ?? fallbackTitle,
-            PublishedUtc = date,
-            DatePrecision = date is null ? "unknown" : "instant",
+            PublishedUtc = publication.Date,
+            DatePrecision = publication.Precision,
             FetchedUtc = now,
             ContentHash = CatalogStore.Hash(content),
             ParagraphsJson = content,

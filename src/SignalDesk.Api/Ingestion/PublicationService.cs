@@ -36,7 +36,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
                     CreatedUtc = clock.GetUtcNow().UtcDateTime
                 });
             var saved = await db.Documents.FindAsync([document.Id], ct);
-            if (saved is not null) saved.State = "review";
+            if (saved is not null && !string.Equals(saved.State, "published", StringComparison.Ordinal)) saved.State = "review";
             await db.SaveChangesAsync(ct);
             return true;
         }, ct);
@@ -59,17 +59,19 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
                 throw new ApiException(400, "Proposal lacks valid identity, content, or exact evidence.");
             if (await db.Signals.AnyAsync(s => s.DocumentId == documentId, ct))
             {
+                if (review is not null && approveFacts)
+                {
+                    await ApplyFactsToPublishedAsync(db, document, companies, proposal, ct);
+                    CompleteReview(review, proposal, reviewer, note, corrected);
+                    await db.SaveChangesAsync(ct);
+                    return true;
+                }
                 if (review is not null) throw new ApiException(409, "Evidence has already been published.");
                 return false;
             }
             var company = companies.Single(c => string.Equals(c.Id, draft.CompetitorId));
             var date = DateTime.SpecifyKind(document.PublishedUtc.Value, DateTimeKind.Utc);
-            var age = (clock.GetUtcNow().UtcDateTime - date).TotalDays;
-            var importance = Math.Clamp(25 + proposal.Assessment.Significance * 20 + (age <= 2 ? 15 : age <= 7 ? 5 : 0), 0, 100);
-            var signal = new Signal($"live-{document.Id}", company.Id, document.Source.PublisherId,
-                company.Name, document.Source.Publisher.Name, draft.Title, draft.Summary, paragraphs,
-                date.ToString("O"), proposal.Assessment.Category, importance, date.ToString("HH:mm", CultureInfo.InvariantCulture),
-                company.Mark, company.Tone, false, document.CanonicalUrl);
+            var signal = CreateSignal(document, company, proposal, paragraphs, date);
             db.Signals.Add(new()
             {
                 Id = signal.Id,
@@ -78,7 +80,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
                 DocumentId = documentId,
                 PublishedUtc = date,
                 Category = signal.Category,
-                Importance = importance,
+                Importance = signal.Importance,
                 PayloadJson = Wire.Encode(signal)
             });
             if (approveFacts) await ApplyApprovedFactsAsync(db, document, company, draft, date, signal.Category, ct);
@@ -93,16 +95,40 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
             });
             document.State = "published";
             if (review is not null)
-            {
-                review.State = "accepted";
-                review.DecidedUtc = clock.GetUtcNow().UtcDateTime;
-                review.DecidedBy = reviewer;
-                review.DecisionNote = note;
-                if (corrected) review.CorrectedProposalJson = Wire.Encode(proposal);
-            }
+                CompleteReview(review, proposal, reviewer, note, corrected);
             await db.SaveChangesAsync(ct);
             return true;
         }, ct);
+    }
+
+    private Signal CreateSignal(DocumentRow document, Competitor company, PublicationProposal proposal, Paragraph[] paragraphs, DateTime date)
+    {
+        var age = (clock.GetUtcNow().UtcDateTime - date).TotalDays;
+        var importance = Math.Clamp(25 + proposal.Assessment.Significance * 20 + (age <= 2 ? 15 : age <= 7 ? 5 : 0), 0, 100);
+        var day = string.Equals(document.DatePrecision, "day", StringComparison.Ordinal);
+        return new($"live-{document.Id}", company.Id, document.Source.PublisherId, company.Name, document.Source.Publisher.Name,
+            proposal.Draft.Title, proposal.Draft.Summary, paragraphs,
+            day ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : date.ToString("O"),
+            proposal.Assessment.Category, importance, day ? "Date only" : date.ToString("HH:mm", CultureInfo.InvariantCulture),
+            company.Mark, company.Tone, false, document.CanonicalUrl, document.DatePrecision, document.Availability);
+    }
+
+    private async Task ApplyFactsToPublishedAsync(DeskDb db, DocumentRow document, Competitor[] companies, PublicationProposal proposal, CancellationToken ct)
+    {
+        var signal = await db.Signals.SingleAsync(x => x.DocumentId == document.Id, ct);
+        if (!string.Equals(signal.CompetitorId, proposal.Draft.CompetitorId, StringComparison.Ordinal))
+            throw new ApiException(409, "Profile review must retain the published signal's company.");
+        var profile = companies.Single(c => string.Equals(c.Id, proposal.Draft.CompetitorId));
+        await ApplyApprovedFactsAsync(db, document, profile, proposal.Draft, document.PublishedUtc!.Value, proposal.Assessment.Category, ct);
+    }
+
+    private void CompleteReview(ReviewRow review, PublicationProposal proposal, string? reviewer, string? note, bool corrected)
+    {
+        review.State = "accepted";
+        review.DecidedUtc = clock.GetUtcNow().UtcDateTime;
+        review.DecidedBy = reviewer;
+        review.DecisionNote = note;
+        if (corrected) review.CorrectedProposalJson = Wire.Encode(proposal);
     }
 
     private static async Task<ReviewRow> LoadPendingReviewAsync(DeskDb db, string reviewId, string documentId, CancellationToken ct)

@@ -185,8 +185,10 @@ public sealed class IntelligenceTests
         Assert.Equal(["BlackSky acquired EpochGeo [rec-1]."], statements);
     }
 
-    [Fact]
-    public async Task Typed_workflow_publishes_grounded_evidence_idempotently_without_network()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Typed_workflow_publishes_grounded_evidence_idempotently_without_network(bool profileFacts)
     {
         using var factory = new DeskFactory("live");
         _ = factory.CreateClient();
@@ -209,7 +211,7 @@ public sealed class IntelligenceTests
             db.Documents.Add(document);
             await db.SaveChangesAsync(Ct);
         }
-        var orchestrator = new IntelligenceOrchestrator(catalog, new FakeDecisions(), new FakeModel(), publication, dbFactory);
+        var orchestrator = new IntelligenceOrchestrator(catalog, new FakeDecisions(), new FakeModel(profileFacts), publication, dbFactory);
         await orchestrator.ProcessAsync(document, Ct);
         await orchestrator.ProcessAsync(document, Ct);
         var result = await catalog.LoadAsync(Ct);
@@ -217,6 +219,10 @@ public sealed class IntelligenceTests
         Assert.False(result.Records[0].Sample);
         Assert.Equal("iceye", result.Records[0].CompetitorId);
         Assert.Single(result.Competitors.Single(x => string.Equals(x.Id, "iceye")).Activity);
+        await using var check = await dbFactory.CreateDbContextAsync(Ct);
+        Assert.Equal("published", (await check.Documents.SingleAsync(Ct)).State);
+        Assert.Equal(profileFacts ? 1 : 0, await check.Reviews.CountAsync(Ct));
+        Assert.Empty(await check.Facts.ToArrayAsync(Ct));
     }
 
     [Fact]
@@ -245,12 +251,13 @@ public sealed class IntelligenceTests
                 companies.ToDictionary(c => c.Id, c => string.Equals(c.Id, "iceye") ? .99 : .01, StringComparer.Ordinal)));
         public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) => Task.FromResult(true);
     }
-    private sealed class FakeModel : IIntelligenceModel
+    private sealed class FakeModel(bool profileFacts = false) : IIntelligenceModel
     {
         public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) =>
             Task.FromResult(new ResearchQueries(["ICEYE imagery"]));
         public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) =>
-            Task.FromResult(new SignalDraft("ICEYE announces imagery product", "ICEYE announced a commercial imagery product.", "iceye", ["p1"], []));
+            Task.FromResult(new SignalDraft("ICEYE announces imagery product", "ICEYE announced a commercial imagery product.", "iceye", ["p1"],
+                profileFacts ? [new("capability", "Imagery", "Commercial imagery product", null, null, "p1", "commercial imagery product")] : []));
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
             Task.FromResult(new BriefDraft("Test", $"Evidence [{input.Records[0].Id}]", [input.Records[0].Id]));
     }
