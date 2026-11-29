@@ -43,7 +43,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
     }
 
     public async Task PublishAsync(string documentId, PublicationProposal proposal, bool approveFacts, CancellationToken ct,
-        string? reviewId = null, string? reviewer = null, string? note = null)
+        string? reviewId = null, string? reviewer = null, string? note = null, bool corrected = false)
     {
         await DatabaseTransaction.RunAsync(factory, "publication", async (db, token) =>
         {
@@ -98,6 +98,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
                 review.DecidedUtc = clock.GetUtcNow().UtcDateTime;
                 review.DecidedBy = reviewer;
                 review.DecisionNote = note;
+                if (corrected) review.CorrectedProposalJson = Wire.Encode(proposal);
             }
             await db.SaveChangesAsync(ct);
             return true;

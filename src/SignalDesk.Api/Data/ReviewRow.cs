@@ -12,6 +12,7 @@ public sealed class ReviewRow
     public string Reason { get; set; } = "";
     public string State { get; set; } = "pending";
     public string? ProposalJson { get; set; }
+    public string? CorrectedProposalJson { get; set; }
     public DateTime CreatedUtc { get; set; }
     public DateTime? DecidedUtc { get; set; }
     public string? DecidedBy { get; set; }

@@ -13,4 +13,5 @@ public sealed class ReviewDecisionRequest
     public string Id { get; set; } = "";
     public bool Accept { get; set; }
     public string Note { get; set; } = "";
+    public SignalDraft? CorrectedDraft { get; set; }
 }

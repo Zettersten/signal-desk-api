@@ -9,7 +9,8 @@ using SignalDesk.Api.Ingestion;
 
 namespace SignalDesk.Api.Features;
 
-public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, PublicationService publication)
+public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, PublicationService publication,
+    CatalogStore catalog, IDecisionService decisions)
     : Endpoint<ReviewDecisionRequest>
 {
     public override void Configure()
@@ -28,6 +29,7 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
 
                 **Rules**
                 - `note` is required (at least 10 characters). Write the reason, because it is kept in the audit trail.
+                - Optional `correctedDraft` replaces the proposed title, summary, citations, and facts on acceptance. The original proposal and accepted correction are retained separately. Corrections must cite the stored evidence and pass the support check.
                 - An item can be decided only once. A second decision returns `409`.
                 - Accepting an item with no valid proposal returns `400`.
 
@@ -50,8 +52,17 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
         if (req.Accept)
         {
             if (review.ProposalJson is null) ThrowError("There is no valid proposal to accept.");
-            await publication.PublishAsync(review.DocumentId, Wire.Decode<PublicationProposal>(review.ProposalJson), true, ct,
-                review.Id, User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, req.Note);
+            var proposal = Wire.Decode<PublicationProposal>(review.ProposalJson);
+            if (req.CorrectedDraft is not null) proposal = proposal with { Draft = req.CorrectedDraft };
+            var document = await db.Documents.SingleAsync(x => x.Id == review.DocumentId, ct);
+            var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
+            var companies = (await catalog.LoadAsync(ct)).Competitors;
+            if (!PublicationService.ValidDraft(proposal.Draft, paragraphs, companies))
+                ThrowError("The proposal requires valid company IDs, paragraph citations, and exact supporting quotes.");
+            if (!await decisions.SupportsAsync(paragraphs, proposal.Draft, ct))
+                ThrowError("The reviewed proposal is not supported by the stored evidence.");
+            await publication.PublishAsync(review.DocumentId, proposal, true, ct,
+                review.Id, User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, req.Note, req.CorrectedDraft is not null);
             await Send.NoContentAsync(ct);
             return;
         }

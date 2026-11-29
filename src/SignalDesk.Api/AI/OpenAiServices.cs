@@ -86,7 +86,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
         GenerateAsync<SignalDraft>("transform", options.Value.TransformerModel,
             "Write a short attributed title and <=100 word summary. Select the primary competitor from the supplied IDs. " +
             "Cite paragraph IDs supporting the summary. Propose only explicitly stated profile facts: kind capability, financial, foundedYear, incorporated or overview. " +
-            "For every fact give an exact supporting quote and paragraph ID. Financial labels are Market value, Earnings, Revenue or Funding. " +
+            "For every fact copy a contiguous verbatim supporting quote and paragraph ID; do not insert ellipses or normalize whitespace. Facts must describe the selected competitor, never another company in the article. Financial labels are Market value, Earnings, Revenue or Funding. " +
             "Do not turn projections into realized figures. Empty facts is valid.",
             new
             {

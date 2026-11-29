@@ -96,10 +96,9 @@ var app = builder.Build();
 var initializeOnly = args.Contains("--initialize-database", StringComparer.Ordinal);
 if (database.Configured && (database.LocalSqlite || desk.InitializeDatabase || initializeOnly))
 {
-    var factory = app.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
-    await using var db = await factory.CreateDbContextAsync();
-    await SeedData.InitializeAsync(db, desk.Mode);
-    app.Logger.LogInformation("Database initialized for {Mode} mode using {Provider}", desk.Mode, db.Database.ProviderName);
+    await DatabaseInitialization.InitializeAsync(app.Services, builder.Configuration, desk, database,
+        builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing"), CancellationToken.None);
+    app.Logger.LogInformation("Database initialized for {Mode} mode", desk.Mode);
 }
 if (initializeOnly)
 {

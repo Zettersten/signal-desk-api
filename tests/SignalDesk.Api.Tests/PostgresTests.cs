@@ -20,6 +20,43 @@ public sealed class PostgresTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [PostgresFact]
+    public async Task Reviewed_correction_preserves_original_and_commits_only_supported_publication()
+    {
+        await using var database = new PostgresFixture();
+        await database.InitializeAsync("live", Ct);
+        var original = new PublicationProposal(new("Incorrect proposal", "Unsupported claim", "spire", ["missing"], []),
+            new(.9, .9, "Earth Observation", 2, new Dictionary<string, double>(StringComparer.Ordinal) { ["iceye"] = .99 }));
+        var publication = new PublicationService(database, TimeProvider.System);
+        var document = Document("corrected");
+        await using (var db = database.CreateDbContext())
+        {
+            db.Documents.Add(document);
+            await db.SaveChangesAsync(Ct);
+        }
+        await publication.ReviewAsync(document, "Invalid original proposal", original, Ct);
+        using var host = new HostedDeskFactory(database, "live", customize: services =>
+        {
+            services.RemoveAll<IDecisionService>();
+            services.AddSingleton<IDecisionService, SupportedDecisions>();
+        });
+        using var client = host.CreateClient();
+        var corrected = new SignalDraft("ICEYE product", "ICEYE announced a commercial imagery product.", "iceye", ["p1"], []);
+        var response = await client.PostAsJsonAsync("/v1/review/items/review-corrected/decision",
+            new { accept = true, note = "Corrected to match the exact stored paragraph.", correctedDraft = corrected }, Wire.Json, Ct);
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        await using var check = database.CreateDbContext();
+        var review = await check.Reviews.SingleAsync(Ct);
+        Assert.Equal("accepted", review.State);
+        Assert.Equal(Wire.Encode(original), review.ProposalJson);
+        Assert.NotNull(review.CorrectedProposalJson);
+        Assert.Equal("ICEYE product", Wire.Decode<PublicationProposal>(review.CorrectedProposalJson).Draft.Title);
+        Assert.Single(await check.Signals.ToArrayAsync(Ct));
+        var duplicate = await client.PostAsJsonAsync("/v1/review/items/review-corrected/decision",
+            new { accept = true, note = "Duplicate acceptance must be rejected." }, Wire.Json, Ct);
+        Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);
+    }
+
+    [PostgresFact]
     public async Task Hosted_queue_persists_run_and_job_together_and_deduplicates_competing_schedulers()
     {
         await using var database = new PostgresFixture();
@@ -207,6 +244,12 @@ public sealed class PostgresTests
     {
         public Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct) =>
             Task.FromResult(new SearchResult("offline-postgres", []));
+    }
+
+    private sealed class SupportedDecisions : IDecisionService
+    {
+        public Task<EvidenceAssessment> AssessAsync(Paragraph[] evidence, Competitor[] companies, CancellationToken ct) => throw new InvalidOperationException("Not used.");
+        public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) => Task.FromResult(true);
     }
 
     private sealed class BlockingPlanner : IIntelligenceModel

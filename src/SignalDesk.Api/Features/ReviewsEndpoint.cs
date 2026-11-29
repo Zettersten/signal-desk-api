@@ -30,7 +30,7 @@ public sealed class ReviewsEndpoint(IDbContextFactory<DeskDb> factory) : Endpoin
         await using var db = await factory.CreateDbContextAsync(ct);
         await Send.OkAsync(await db.Reviews.Where(x => x.State == "pending").OrderBy(x => x.CreatedUtc).Take(50)
             .Select(x => new ReviewInfo(x.Id, x.DocumentId, x.Reason, x.State, x.ProposalJson, x.Document.ParagraphsJson,
-                x.Document.CanonicalUrl, x.Document.PublishedUtc))
+                x.Document.CanonicalUrl, x.Document.PublishedUtc, x.CorrectedProposalJson))
             .ToArrayAsync(ct), ct);
     }
 }

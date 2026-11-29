@@ -9,4 +9,4 @@ using SignalDesk.Api.Ingestion;
 namespace SignalDesk.Api.Features;
 
 public sealed record ReviewInfo(string Id, string DocumentId, string Reason, string State,
-    string? ProposalJson, string EvidenceJson, string SourceUrl, DateTime? PublishedUtc);
+    string? ProposalJson, string EvidenceJson, string SourceUrl, DateTime? PublishedUtc, string? CorrectedProposalJson = null);

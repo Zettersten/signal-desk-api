@@ -16,7 +16,7 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129182608_InitialPostgres";
+    public override string LastMigrationId => "20261129190152_ReviewedCorrections";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -389,6 +389,9 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
         modelBuilder.Entity("SignalDesk.Api.Data.ReviewRow", b =>
             {
                 b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("CorrectedProposalJson")
                     .HasColumnType("text");
 
                 b.Property<DateTime>("CreatedUtc")

@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261126173632_AddRunProgress";
+    public override string LastMigrationId => "20261129190200_ReviewedCorrections";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -367,6 +367,9 @@ partial class DeskDbModelSnapshot : ModelSnapshot
         modelBuilder.Entity("SignalDesk.Api.Data.ReviewRow", b =>
             {
                 b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("CorrectedProposalJson")
                     .HasColumnType("TEXT");
 
                 b.Property<DateTime>("CreatedUtc")
