@@ -1,6 +1,6 @@
 # Azure readiness checklist
 
-Reviewed **2026-11-29** against `main` at [`c0721ab`](https://github.com/Zettersten/signal-desk-api/commit/c0721abbbe7f269682028bb6eae059731ac81733).
+Application baseline reviewed **2026-11-29** at [`c0721ab`](https://github.com/Zettersten/signal-desk-api/commit/c0721abbbe7f269682028bb6eae059731ac81733). Updated the same day after inspecting Fly Managed Postgres and deploying its public connection proxy.
 
 Goal: run the catalog, collection/review workflow, and evidence-grounded briefs on Azure with persistent data and recoverable background work.
 
@@ -19,20 +19,25 @@ Goal: run the catalog, collection/review workflow, and evidence-grounded briefs 
 
 Base URL: <https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net>.
 
+- [x] Identify the existing Fly Managed Postgres cluster: `he-ai-poc-test`, ID `zp2wjrem315odn4q`, region `iad`, Developer plan, database `fly-db`.
+- [x] Deploy [`infra/fly-postgres-proxy`](infra/fly-postgres-proxy/README.md) and allocate dedicated IPv4 `168.220.88.209`. Public endpoint: `signal-desk-db-proxy.fly.dev:5432`.
+- [x] Authenticate through the public endpoint using Npgsql 11 and run `SELECT 1` with full database certificate validation. Azure-origin connectivity still needs verification.
+
 **Main blocker:** [`Program.cs`](src/SignalDesk.Api/Program.cs) registers SQLite only, rejects hosted live flags, blocks every hosted `/v1` request, returns an unconditional hosted readiness failure, and starts initialization/job processing only locally. Azure application settings alone cannot enable the service.
 
-Azure CLI is installed but not signed in. Subscription/resource group, App Service OS/SKU/runtime, scaling, identity, networking, database resources, and runtime settings have not been inspected. Open items below include both implementation work and Azure configuration to verify.
+Azure CLI is installed but not signed in. Subscription/resource group, App Service OS/SKU/runtime, scaling, identity, networking, and runtime settings have not been inspected. Fly CLI is authenticated and the database/proxy resources have been verified.
 
 ## Recommended initial target
 
-Use the existing **App Service + Azure SQL Database**, with an App Service managed identity for SQL access. Run **one active application process** initially, on a plan with **Always On**. AI requests use the existing Perplexity, TypeSafe, and OpenAI APIs.
+Use the existing **Azure App Service + Fly Managed Postgres**, connected through the public TCP proxy with TLS and PostgreSQL credentials stored in Azure runtime settings or Key Vault. Run **one active API application process** initially, on a plan with **Always On**. AI requests use the existing Perplexity, TypeSafe, and OpenAI APIs.
 
-This is a proposed target; hosted database selection is still open in the repository. The API contract currently has anonymous endpoints and publicly available Scalar/OpenAPI.
+Fly PostgreSQL is the selected database target; the application's hosted EF integration is pending. The API contract currently has anonymous endpoints and publicly available Scalar/OpenAPI.
 
 ## 1. Confirm the Azure target
 
 - [ ] Sign in with `az login` and identify the subscription, resource group, region, App Service plan, and resource owner for `he-ai-poc-test`.
-- [ ] Confirm Azure SQL as the hosted database and select its region, compute tier, storage, and operating budget alongside the App Service plan.
+- [x] Select the existing Fly Managed Postgres cluster as the database target.
+- [ ] Confirm the Developer plan's capacity and backup retention fit the workload; measure Azure-to-`iad` latency and include the proxy Machine, dedicated IPv4, and cross-cloud traffic in the operating budget.
 - [ ] Inspect the existing OS, architecture, runtime, and startup command. Match the published `net11.0` application and the SDK pinned in [`global.json`](global.json); the current publish is framework-dependent.
 - [ ] Enable Always On and HTTPS Only, and record the configured API ingress/network access. Confirm a single instance and a single active app/worker process for the initial release.
 
@@ -42,26 +47,29 @@ This is a proposed target; hosted database selection is still open in the reposi
 
 Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`DeskOptions.cs`](src/SignalDesk.Api/Configuration/DeskOptions.cs), [`DeskDb.cs`](src/SignalDesk.Api/Data/DeskDb.cs), [`DesignDbFactory.cs`](src/SignalDesk.Api/Data/DesignDbFactory.cs), [`SeedData.cs`](src/SignalDesk.Api/Data/SeedData.cs), and [`SignalDesk.Api.csproj`](src/SignalDesk.Api/SignalDesk.Api.csproj).
 
-- [ ] Add the hosted EF Core provider, aligned with the project's EF Core version, and update package lock files. For Azure SQL, use `Microsoft.EntityFrameworkCore.SqlServer`.
-- [ ] Add explicit provider selection and a hosted connection string. Proposed settings: `Desk__DatabaseProvider=SqlServer` and `ConnectionStrings__DeskDb`. Require valid hosted configuration in Production; keep SQLite file setup and locks local to the SQLite path.
-- [ ] Create a SQL Server migration set and provider-aware design-time tooling. Existing [`Data/Migrations`](src/SignalDesk.Api/Data/Migrations) contain SQLite column types and annotations and cannot be reused as the Azure SQL migration set.
-- [ ] Make schema mappings work on SQL Server: define decimal precision, UTC timestamp handling, JSON/text storage, collation/ID behavior, and the importance check constraint. Size indexed strings or use suitable hash keys, especially the unique source URL, document URL/content-hash pair, and composite fact index.
+- [ ] Add `Npgsql.EntityFrameworkCore.PostgreSQL`, aligned with the project's EF Core version, and update package lock files.
+- [ ] Add explicit provider selection and a hosted connection string. Proposed settings: `Desk__DatabaseProvider=Postgres`, `ConnectionStrings__DeskDb`, and `Desk__DatabaseTlsServerName`. Require valid hosted configuration in Production; keep SQLite file setup and locks local to the SQLite path.
+- [ ] Configure Npgsql `SSL Mode=VerifyFull` and the TLS target hostname `direct.zp2wjrem315odn4q.flympg.net` when connecting through `signal-desk-db-proxy.fly.dev`. Use the verified data-source callback in the [proxy connection guide](infra/fly-postgres-proxy/README.md).
+- [ ] Create a PostgreSQL migration set and provider-aware design-time tooling. Existing [`Data/Migrations`](src/SignalDesk.Api/Data/Migrations) contain SQLite column types and annotations and cannot be reused as the PostgreSQL migration set.
+- [ ] Make schema mappings work on PostgreSQL: define decimal precision, UTC `timestamp with time zone` handling, JSON/text storage, collation/ID behavior, and the importance check constraint. Check index sizes for long source/document URLs and composite fact keys.
+- [ ] Bound Npgsql pools across all processes within the Developer plan's 20-connection limit. Start with five API connections, at least a 30-second connection timeout, a 600-second connection lifetime, and 300-second idle lifetime; exercise database wake-up and reconnect behavior.
 - [ ] Split schema migration and seed/import responsibilities. Apply `PRAGMA journal_mode=WAL` only to SQLite. Make hosted initialization repeatable and preserve the dataset-mode marker.
 - [ ] Define the initial dataset: a separate sample database can serve the 14-record demo; a fresh live database starts with 12 competitor identities, 98 unapproved publishers/sources, unknown profile facts, and no signals. If local live data is needed, provide an explicit import that preserves evidence IDs, review decisions, runs, and the AI execution ledger.
 - [ ] Implement a one-off migration/initialization command or bundle, executed once per release before serving traffic. Give the migration identity schema privileges and the runtime identity the required data permissions.
-- [ ] Add SQL transient-failure handling around complete explicit database transactions in `CatalogStore`, `PublicationService`, and `JobStorage`. Keep paid provider calls outside any automatically replayed transaction delegate.
+- [ ] Add PostgreSQL transient-failure handling around complete explicit database transactions in `CatalogStore`, `PublicationService`, and `JobStorage`. Keep paid provider calls outside any automatically replayed transaction delegate.
 - [ ] Replace the hosted startup prohibition, blanket `/v1` block, and unconditional readiness failure with checks of configured persistence. Verify connectivity, migration state, and dataset initialization/mode before reporting ready.
 - [ ] Update Production tests to cover both configured hosted persistence and missing/invalid configuration, including prevention of a local SQLite fallback.
 
 **Done when:** the API runs in `Production` against the selected provider, serves the catalog, and retains data across restarts without using a local database file.
 
-## 3. Provision and connect the database
+## 3. Connect the deployed API to the database
 
-- [ ] Provision the Azure SQL server/database and enable the App Service managed identity. Create the database principal and grant runtime data access.
-- [ ] Configure the SQL network path: App Service connectivity, database firewall/private endpoint and DNS as applicable, plus connectivity for the migration runner.
-- [ ] Set the hosted connection string with managed-identity authentication and encrypted transport, using the configuration contract implemented in section 2.
+- [x] Verify the existing database and public proxy path from an external Npgsql client.
+- [ ] Set up the runtime PostgreSQL role and migration role with their required data/schema permissions.
+- [ ] Verify App Service and migration-runner DNS/TCP connectivity to `signal-desk-db-proxy.fly.dev:5432`, then authenticate and run a read-only SQL check from Azure.
+- [ ] Set the hosted connection string and TLS server-name setting using the contract implemented in section 2. Store the PostgreSQL password in App Service settings or a Key Vault reference.
 - [ ] Run migrations and the chosen dataset initialization; verify schema history, dataset marker, and expected catalog/source counts.
-- [ ] Set database backup retention and perform a restore into a separate database. Record the recovery procedure and recovery-time/data-loss targets.
+- [ ] Verify backups and perform a restore into a separate database. The Developer plan keeps daily backups for one day and restores from backups; document any additional export retention and the required recovery-time/data-loss targets.
 
 **Done when:** the deployed app can read/write its database, and the migration and restore paths have been exercised.
 
@@ -85,8 +93,9 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
   | Setting | Target value/purpose |
   | --- | --- |
   | `ASPNETCORE_ENVIRONMENT` | `Production` |
-  | `Desk__DatabaseProvider` | Proposed: `SqlServer`; requires section 2 implementation |
-  | `ConnectionStrings__DeskDb` | Proposed: hosted managed-identity connection string; requires section 2 implementation |
+  | `Desk__DatabaseProvider` | Proposed: `Postgres`; requires section 2 implementation |
+  | `ConnectionStrings__DeskDb` | Proposed: Npgsql connection string for `signal-desk-db-proxy.fly.dev:5432`, database `fly-db`; requires section 2 implementation |
+  | `Desk__DatabaseTlsServerName` | Proposed: `direct.zp2wjrem315odn4q.flympg.net`; requires section 2 implementation |
   | `Desk__Mode` | `live` for the intelligence service; use a separate database for sample mode |
   | `Desk__EnableLiveAi` | Initially `false`; enable for the first configured live test |
   | `Desk__EnableCollectors` | Initially `false`; enable when the hosted worker is ready |
@@ -141,14 +150,16 @@ Primary files: [`Program.cs`](src/SignalDesk.Api/Program.cs), [`CollectionSchedu
 
 ## Suggested implementation order
 
-1. **Hosted catalog:** provider/configuration, schema/migrations, initialization, real readiness, Azure SQL connectivity.
+1. **Hosted catalog:** Npgsql provider/configuration, PostgreSQL migrations, initialization, real readiness, Azure-to-Fly connectivity.
 2. **Live workflow:** hosted job processing, single-process restart/recovery, runtime credentials/models/budgets, first source and brief.
 3. **Repeatable release:** hosted-provider tests, migration/deploy smoke checks, desktop connectivity, monitoring and restore drill.
 4. **Scale-out:** distributed budget/enqueue/claim guarantees before adding concurrent processes.
 
 ## References
 
-- [App Service managed identity with Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-sql-database)
+- [Fly database proxy and tested client configuration](infra/fly-postgres-proxy/README.md)
+- [Fly Managed Postgres connections](https://docs.fly.io/postgres/create-and-connect.md)
+- [Fly Developer plan limits](https://docs.fly.io/postgres/developer-plan.md)
 - [App Service settings and Always On](https://learn.microsoft.com/en-us/azure/app-service/configure-common)
 - [App Service Key Vault references](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references)
 - [EF Core migrations with multiple providers](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/providers)

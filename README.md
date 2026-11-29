@@ -186,7 +186,7 @@ Configuration is read from `appsettings*.json`, then `appsettings.Local.json` (D
 
 The reserve values are estimates that count against the daily budget. They are not billing guarantees. Set provider-side spending limits as well.
 
-**Hosted (Azure App Service).** Add provider keys and any settings above under *Configuration > Application settings*. Hosted startup refuses `Desk__EnableLiveAi` or `Desk__EnableCollectors` set to `true`, and `/v1/*` returns 503 until the hosted database exists.
+**Hosted (Azure App Service).** Add provider keys and any settings above under *Configuration > Application settings*. Hosted startup refuses `Desk__EnableLiveAi` or `Desk__EnableCollectors` set to `true`, and `/v1/*` returns 503 until hosted database integration is implemented.
 
 **GitHub Actions secrets.**
 
@@ -202,4 +202,6 @@ See [the Azure readiness checklist](AZURE_CHECKLIST.md) for the implementation s
 
 The existing `he-ai-poc-test` deployment workflow/secret reference is preserved. Its build now restores locked dependencies, audits packages, checks formatting, runs offline tests and explicitly publishes the API project. No local database or local configuration file is published.
 
-Hosted database selection/provisioning remains **deferred**. Authentication is not part of this API. Scalar and OpenAPI are public in Production. In Production, liveness works but readiness and `/v1` data operations return 503; the API never silently creates an ephemeral/network-share SQLite database. Do not treat a successful CD deployment as a production intelligence service until the hosted EF provider, migration/data-import strategy, secure connectivity, backups, concurrency and operational evaluations are completed.
+The selected hosted database is the existing **Fly Managed Postgres** cluster `he-ai-poc-test` in `iad`. Its public TCP proxy is deployed at `signal-desk-db-proxy.fly.dev:5432`; see [connection details and deployment configuration](infra/fly-postgres-proxy/README.md). An external Npgsql client has authenticated and queried the database with full TLS certificate validation.
+
+Hosted EF integration remains **pending**: the API still needs Npgsql, PostgreSQL migrations/initialization, and hosted startup wiring. Authentication is not part of this API. Scalar and OpenAPI are public in Production. In Production, liveness works but readiness and `/v1` data operations return 503; the API never silently creates an ephemeral/network-share SQLite database. The checklist tracks Azure connectivity, backups, concurrency, and end-to-end validation alongside the remaining implementation.

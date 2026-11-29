@@ -10,7 +10,7 @@ Signal Desk is a .NET 11 API. It collects public satellite-industry news, turns 
 
 Base URLs:
 - Local development: `http://localhost:5188` (run with `dotnet run --project src/SignalDesk.Api --launch-profile http`).
-- Azure (hosted): `https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net`. Hosted database support is deferred, so every `/v1/*` route and `/health/ready` return 503 there until it is provisioned. Only `/health/live`, `/openapi/v1.json`, and `/scalar/v1` work.
+- Azure (hosted): `https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net`. Fly PostgreSQL and its public proxy are available, but hosted EF integration and initialization are pending. Every `/v1/*` route and `/health/ready` still return 503. Only `/health/live`, `/openapi/v1.json`, and `/scalar/v1` work.
 
 ## Modes
 - `sample`: fictional evaluation data. No provider calls. This is the default.
