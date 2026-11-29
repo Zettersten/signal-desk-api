@@ -41,6 +41,9 @@ public sealed class ScheduledIntelligenceTests
         var signal = Assert.Single(sectors);
         Assert.Equal("sector", signal.Scope);
         Assert.Equal("", signal.CompetitorId);
+        var detail = await client.GetFromJsonAsync<Signal>($"/v1/signals/{signal.Id}", Wire.Json, Ct);
+        Assert.Equal(signal.Id, detail!.Id);
+        Assert.NotEmpty(detail.Paragraphs);
         Assert.Empty((await client.GetFromJsonAsync<Catalog>("/v1/catalog", Wire.Json, Ct))!.Records);
         var queue = host.Services.GetRequiredService<AnalysisQueue>();
         var id = await queue.EnqueueDueAsync(Ct);

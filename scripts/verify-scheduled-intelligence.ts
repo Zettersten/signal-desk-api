@@ -14,6 +14,10 @@ for (const sector of sectors) {
   if (sector.scope !== 'sector' || sector.competitorId !== '' || !sector.paragraphs.length || !sector.url) throw Error('Invalid sector evidence contract.')
 }
 const latest = analyses[0]
+for (const item of latest.evidence) {
+  const stored = await get(`/v1/signals/${item.id}`)
+  if (stored.id !== item.id || !stored.paragraphs.length || stored.scope !== item.scope) throw Error('Citation detail unavailable '+item.id)
+}
 const run = runs.find((r: any) => r.id === latest.id)
 if (run?.state !== 'published' || run.trigger !== 'scheduled') throw Error('No matching published scheduled run.')
 const citations = [...latest.text.matchAll(/\[([^\]\r\n]+)\]/g)].map((m: any) => m[1])
