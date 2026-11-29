@@ -34,6 +34,7 @@
 
   <ItemGroup>
     <Content Remove="appsettings.Local.json" />
+    <Content Include="../../infra/azure/start.sh" Link="start.sh" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/seeds/**" Link="data/seeds/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/sources.json" Link="data/sources.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

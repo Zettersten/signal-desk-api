@@ -1,0 +1,85 @@
+# Signal Desk operations
+
+## Deployment
+
+The API runs in Azure App Service `he-ai-poc-test`, resource group `rg-mbm-dev`, subscription `16d94bd4-fce2-47b4-a63f-5c4d943b72c9` (West US 3). Fly Managed Postgres cluster `zp2wjrem315odn4q` stores the live dataset in `fly-db` (`iad`).
+
+Push verified changes to `main`. GitHub Actions restores locked packages, verifies formatting, builds, runs the SQLite and PostgreSQL suites, publishes, deploys, and checks readiness/catalog responses with bounded retries. Deployment jobs are serialized. Keep one App Service instance.
+
+Set the Azure startup command to `sh /home/site/wwwroot/start.sh`. The packaged [startup script](infra/azure/start.sh) runs the one-off migration/seed command before starting the API. Initialization uses `SIGNAL_DESK_MIGRATION_CONNECTION` (`fly-user`, schema admin); normal requests and jobs use `SIGNAL_DESK_CONNECTION` (`signal-desk-api`, writer). EF migration locking and a PostgreSQL seed lock serialize initialization. Initialization failure stops startup.
+
+Non-secret runtime values are recorded in [infra/azure/appsettings.json](infra/azure/appsettings.json). Keep both database connection secrets, provider keys, and the Application Insights connection string in Azure app settings. `Desk__DatabaseHost` routes through the public proxy; `Desk__DatabaseTlsServerName` verifies the managed database certificate.
+
+### Rollback
+
+Retain the last successful `.net-app` GitHub Actions artifact. Redeploy that artifact through the existing App Service deployment workflow or Deployment Center. Check `/health/ready`, `/v1/catalog`, and a stored run after deployment. The current migrations add tables/columns, so older builds can continue reading their original columns. For a future destructive migration, prepare a forward fix or database restore plan before release; application rollback does not undo schema/data changes.
+
+### Stop and resume collection
+
+Set `Desk__EnableCollectors=false` in Azure Environment variables, apply, and let the app restart. Live briefs may remain available with `Desk__EnableLiveAi=true`. Set both flags false to stop paid work. Resume collectors only after readiness succeeds. A running job interrupted by restart remains persisted and becomes claimable after its ten-minute lease. Handler execution is bounded to five minutes.
+
+## Verification
+
+Base URL: `https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net`.
+
+```sh
+curl --fail https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net/health/ready
+curl --fail https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net/v1/ai/services
+curl --fail https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net/v1/ai/executions
+```
+
+Readiness checks database connectivity, migration state, and the `live` dataset marker. Azure Health Check uses `/health/ready`. Liveness is `/health/live` and does not depend on PostgreSQL.
+
+The application emits Azure Monitor OpenTelemetry when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set. Application Insights `he-ai-poc-test` is linked to workspace `signal-desk-logs`. The `signal-desk-readiness` metric alert monitors average Health Check status below 100 and notifies action group `signal-desk-operations` (owner email).
+
+Useful Application Insights queries:
+
+```kusto
+requests
+| where timestamp > ago(1h)
+| summarize requests=count(), failures=countif(success == false), p95=percentile(duration, 95) by name
+```
+
+```kusto
+dependencies
+| where timestamp > ago(1h)
+| project timestamp, target, name, resultCode, success, duration
+| order by timestamp desc
+```
+
+Provider payloads/keys are not logged. EF command logging is reduced to Warning. AI execution records retain provider request IDs, reservations, token counts, and reconciliation notes.
+
+## AI budgets and reconciliation
+
+Initial application limits: **$5/day**, **10 search queries**, **10 documents**. Reservations: $0.02/query, $0.05/TypeSafe call, $0.25/OpenAI call. The three OpenAI roles use `gpt-4.1-mini`; decisions use `jev-1.14.0`. These reservations are estimates, and provider billing controls are managed in each provider account.
+
+Review `/v1/ai/executions`. `reserved`, `dispatched`, and `failed-or-unknown` block repeat requests. Use provider request IDs and Application Insights dependency status to establish the outcome. After the five-minute execution window, explicitly authorize a repeat through `/v1/ai/executions/{id}/allow-retry`, recording what was checked and whether another charge is acceptable. Earlier reservations remain charged.
+
+Budget/provider rate limits defer jobs to the next UTC day. Other job failures retry at bounded intervals, up to three attempts. Workflow exceptions now propagate to the job system rather than reporting false success.
+
+## Sources and review
+
+The initial recurring source is a narrow GOV.UK Atom feed for Spire Global news, with text captured under Open Government Licence v3.0. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source URL, publication timestamp, immutable paragraphs, and the source approval rationale are stored. The ICEYE discovery-only source was used for one verification run and then disabled.
+
+`GET /v1/review/items` returns held evidence and proposals. Acceptance can include `correctedDraft` (title, summary, competitorId, paragraphIds, facts). Corrections undergo the same exact-citation validation and TypeSafe support check. The original proposal and accepted correction are retained separately; publication and the review decision commit together. A duplicate decision returns 409.
+
+## Backup and restore
+
+The Fly Developer plan has daily full backups retained for one day and supports backup-based restores. It has 20 shared client connections; the API pool is capped at five. Plan capacity and retention should be reassessed before increasing collection volume.
+
+```sh
+fly mpg backup create zp2wjrem315odn4q
+fly mpg backup list zp2wjrem315odn4q --json
+fly mpg restore zp2wjrem315odn4q --backup-id <completed-backup-id> --name signal-desk-recovery
+fly mpg status <restored-cluster-id>
+```
+
+The 2026-11-29 restore drill used backup `20261129-183145F`, restored into separate cluster `d1zj5omepy9ryqkv`, and verified an authenticated `SELECT 1` over TLS. That temporary cluster was deleted after verification. Restores incur their own cluster charges while present.
+
+For recovery, pause collection, restore into a separate cluster, verify schema history/dataset/evidence/ledger counts, update proxy backend and TLS server-name configuration for the restored cluster, then update runtime/migration connection settings and verify readiness before resuming. Preserve uncertain execution states to avoid rebilling after restore. With daily-only backups, the baseline recovery point can be up to 24 hours old; target recovery time for this initial deployment is one hour, to be remeasured with a populated backup.
+
+Evidence, published records, and review/AI audit rows are retained without automatic deletion in this initial deployment so saved highlights and replay guards remain valid. No cleanup job deletes uncertain AI executions. Review storage growth monthly and establish a longer archive/export policy before outgrowing the Developer plan.
+
+## Client
+
+The working Signal Desk checkout at `/Users/zettersten/he-ca` already includes Azure transport selection and the exact API/media CSP origin. Run with `VITE_SIGNAL_DESK_API_URL=azure bun run dev` or build with that setting. Workspace, tray (`?tray=1`), and reader (`?record=<id>`) were verified against the live Azure API. That checkout contains pre-existing uncommitted frontend work on `qa/native-acceptance`; this API deployment does not merge that unrelated branch into frontend `main`.
