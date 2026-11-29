@@ -173,6 +173,7 @@ Configuration is read from `appsettings*.json`, then `appsettings.Local.json` (D
 | `Desk__DatabasePath` | `../../data/runtime/signal-desk.db` | SQLite file (local only; `{mode}` is replaced) |
 | `Desk__DatabaseProvider` | `Auto` | `Postgres`, local `Sqlite`, or automatic PostgreSQL selection when a connection is configured |
 | `SIGNAL_DESK_CONNECTION` | none | PostgreSQL connection string or `postgresql://` URI; runtime secret |
+| `SIGNAL_DESK_MIGRATION_CONNECTION` | none | Optional schema-admin connection used only by initialization; normal requests use the runtime connection |
 | `Desk__DatabaseHost` | empty | Optional TCP routing override; Azure uses `signal-desk-db-proxy.fly.dev` |
 | `Desk__DatabaseTlsServerName` | empty | Optional TLS hostname; Azure uses `direct.zp2wjrem315odn4q.flympg.net` |
 | `Desk__InitializeDatabase` | `false` | Apply provider-specific migrations and idempotent seed data before serving requests |
@@ -199,7 +200,7 @@ For a one-off migration/import, run the published artifact with the migration cr
 dotnet SignalDesk.Api.dll --initialize-database
 ```
 
-Alternatively, set `Desk__InitializeDatabase=true` for deployment-time initialization. EF serializes migrations and PostgreSQL advisory locks serialize seed/import. Set it back to `false` after the first release and use the one-off command for subsequent schema changes. Separate SQLite and PostgreSQL contexts/migration sets are maintained; specify `--context DeskDb` or `--context PostgresDeskDb` for EF tooling.
+Azure uses the packaged `start.sh` to run this command with `SIGNAL_DESK_MIGRATION_CONNECTION` before starting the API with the writer connection. `Desk__InitializeDatabase` remains `false`. EF serializes migrations and PostgreSQL advisory locks serialize seed/import. Separate SQLite and PostgreSQL contexts/migration sets are maintained; specify `--context DeskDb` or `--context PostgresDeskDb` for EF tooling. See [OPERATIONS.md](OPERATIONS.md) for release and recovery procedures.
 
 **GitHub Actions secrets.**
 
@@ -215,7 +216,7 @@ See [the Azure readiness checklist](AZURE_CHECKLIST.md) for the implementation s
 
 The existing `he-ai-poc-test` deployment workflow/secret reference is preserved. Its build now restores locked dependencies, audits packages, checks formatting, runs offline tests and explicitly publishes the API project. No local database or local configuration file is published.
 
-**Azure App Service hosts the API and collection worker; Fly.io hosts Managed Postgres.** Azure's `he-ai-poc-test` is a Linux / .NET 11 app in West US 3 on PremiumV3 P0v3, with one manually scaled instance, Always On, and HTTPS Only enabled. The three provider-key settings and `SIGNAL_DESK_CONNECTION` are present in its App settings; their masked values still need runtime validation.
+**Azure App Service hosts the API and collection worker; Fly.io hosts Managed Postgres.** Azure's `he-ai-poc-test` is a Linux / .NET 11 app in West US 3 on PremiumV3 P0v3, with one manually scaled instance, Always On, and HTTPS Only enabled. Database access and all three provider credentials have been validated by live collection, reviewed publication, and a grounded brief. Health Check, Application Insights, and a readiness alert are configured.
 
 The Fly Managed Postgres cluster is also named `he-ai-poc-test`, in `iad`. Its public TCP proxy is deployed at `signal-desk-db-proxy.fly.dev:5432`; see [connection details and deployment configuration](infra/fly-postgres-proxy/README.md). An external Npgsql client has authenticated and queried the database with full TLS certificate validation.
 

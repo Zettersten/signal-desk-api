@@ -56,9 +56,9 @@ Azure hosts the API and collection worker. Fly hosts PostgreSQL and the public T
 - [x] Run 58 offline tests, including real PostgreSQL migrations, hosted HTTP/restart behavior, concurrent ledgers, job claims, atomic publication, audited corrections, workflow errors, and all existing contracts.
 - [x] Pass Release build, formatting, locked restore, and EF pending-model checks.
 - [x] Add PostgreSQL 18 to CI, serialize deployments, and add bounded hosted-readiness/catalog smoke checks.
-- [x] Deploy from `main`; [run 46298784611](https://github.com/Zettersten/signal-desk-api/actions/runs/46298784611) passed build, tests, deployment, and hosted smoke checks for `03dd61c`.
+- [x] Deploy from `main`; [run 46300327620](https://github.com/Zettersten/signal-desk-api/actions/runs/46300327620) passed build, tests, deployment, and hosted smoke checks for `cfd4395`.
 - [x] Package [start.sh](infra/azure/start.sh) for migration-before-start with the separate migration credential.
-- [ ] Verify Azure's startup command uses the packaged script after its deployment.
+- [x] Set and re-read Azure's startup command `sh /home/site/wwwroot/start.sh`; verify readiness and the published record after the configuration restart.
 - [x] Configure App Service Health Check at `/health/ready`.
 - [x] Create/link Application Insights `he-ai-poc-test` and Log Analytics workspace `signal-desk-logs`; verify ingested requests, dependencies, and traces.
 - [x] Enable `signal-desk-readiness` metric alert and `signal-desk-operations` action group with owner-email notification.
@@ -93,6 +93,7 @@ The original proposal incorrectly mixed company capabilities and shortened quota
 ## 6. Backup and recovery
 
 - [x] Create and verify a completed full backup (`20261129-183145F`).
+- [x] Create a post-verification full backup containing the live schema/evidence/ledger (`20261129-192053F`).
 - [x] Restore that backup to separate cluster `d1zj5omepy9ryqkv`, wait for ready, and run an authenticated TLS `SELECT 1`.
 - [x] Remove the temporary restore cluster after verification.
 - [x] Document Developer-plan constraints: 20 connections, daily backup/one-day retention, no point-in-time restore, and auto-pause wake-up latency.
