@@ -1,0 +1,1634 @@
+[
+  {
+    "entity": "publisher",
+    "id": "yahoo-finance",
+    "checkedUtc": "2026-11-29T21:40:00.218Z",
+    "icon": {
+      "path": "/media/brands/publisher-yahoo-finance-icon-98c749d3999bfd58.png",
+      "sourceUrl": "https://s.yimg.com/cv/apiv2/default/finance/favicon-180x180.png",
+      "sha256": "9d50021b523cd294986ea880d4bc02a7b873c01075a2eb3787706e36a7aaf8be"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-yahoo-finance-icon-98c749d3999bfd58.png",
+      "sourceUrl": "https://s.yimg.com/cv/apiv2/default/finance/favicon-180x180.png",
+      "sha256": "9d50021b523cd294986ea880d4bc02a7b873c01075a2eb3787706e36a7aaf8be"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "haaretz",
+    "checkedUtc": "2026-11-29T21:40:00.233Z",
+    "icon": {
+      "path": "/media/brands/publisher-haaretz-icon-453e29e6c161c79f.png",
+      "sourceUrl": "https://www.haaretz.com/static/hdc/images/favicon.ico",
+      "sha256": "f2af8fce21a739667983097a760bf71db2eda40544299be4a0b46da738646ee0"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-haaretz-icon-453e29e6c161c79f.png",
+      "sourceUrl": "https://www.haaretz.com/static/hdc/images/favicon.ico",
+      "sha256": "f2af8fce21a739667983097a760bf71db2eda40544299be4a0b46da738646ee0"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "intelligence-community-news",
+    "checkedUtc": "2026-11-29T21:40:00.413Z",
+    "icon": {
+      "path": "/media/brands/publisher-intelligence-community-news-icon-56a0da967de88176.png",
+      "sourceUrl": "https://intelligencecommunitynews.com/wp-content/uploads/2018/10/cropped-ICN-square-logo-400-192x192.jpg",
+      "sha256": "80779942d9d7c9e3c9404ce3aac35d79b6b4c75f49d382489114578724cc0ed5"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-intelligence-community-news-logo-9c3b2e4406aa7462.png",
+      "sourceUrl": "https://intelligencecommunitynews.com/wp-content/uploads/2018/10/ICN-logo-email-signature.jpg",
+      "sha256": "98d8be4d37da219b1f4fa6cf52073f292bf93119d1a6202ddfc7c8517ee581a0"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "airbus",
+    "checkedUtc": "2026-11-29T21:40:00.449Z",
+    "icon": {
+      "path": "/media/brands/competitor-airbus-icon-02f404f98a8b9bce.png",
+      "sourceUrl": "https://www.airbus.com/themes/custom/airbus_web_experience_ui/favicons/corporate/apple-touch-icon.png",
+      "sha256": "7c784c6a7244f96ddc6fec7845cfa32d4df1c0247b1850658588a54a9958053a"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-airbus-logo-f58650817e96b67d.png",
+      "sourceUrl": "https://www.airbus.com/themes/custom/airbus_web_experience_ui/logo.svg",
+      "sha256": "259567b08061b1c880e55d3ffa2f9528dd0f26e91e35f0b4440348faf2da3cff"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "ghgsat",
+    "checkedUtc": "2026-11-29T21:40:00.449Z",
+    "icon": {
+      "path": "/media/brands/competitor-ghgsat-icon-1abc1cafcd9a4f29.png",
+      "sourceUrl": "https://www.ghgsat.com/wp-content/uploads/2026/04/cropped-ghgsat-favicon-192x192.png",
+      "sha256": "4280883f8e8e009183f7f9befd70b3fe66097904812bc784254cbb6e49d8363a"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-ghgsat-logo-f8a7d5988b43e94c.png",
+      "sourceUrl": "https://www.ghgsat.com/wp-content/themes/ghgsat/assets/images/logo-ghgsat-color.svg",
+      "sha256": "13ee423dda2d4931379113112d35f6c2c53957fd9d49ae756b05858a37df624d"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "skai-data-services",
+    "checkedUtc": "2026-11-29T21:40:00.454Z",
+    "icon": {
+      "path": "/media/brands/publisher-skai-data-services-icon-e2dc2aba03bc1943.png",
+      "sourceUrl": "https://skai-data-services.com/favicon.svg",
+      "sha256": "597c5cae6beadb623fa178d8de818440cee9d3e6183e422abc6e27c4dc95d8e1"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-skai-data-services-icon-e2dc2aba03bc1943.png",
+      "sourceUrl": "https://skai-data-services.com/favicon.svg",
+      "sha256": "597c5cae6beadb623fa178d8de818440cee9d3e6183e422abc6e27c4dc95d8e1"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "streetinsider",
+    "checkedUtc": "2026-11-29T21:40:00.562Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-streetinsider-logo-2189d0f80e41b4cc.png",
+      "sourceUrl": "https://www.streetinsider.com/images/silogo-new.png",
+      "sha256": "eabce29858cdef60d17a22550c398b49ae79bb36851fc3d36853ce4ff618ec2b"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "via-satellite",
+    "checkedUtc": "2026-11-29T21:40:00.583Z",
+    "icon": {
+      "path": "/media/brands/publisher-via-satellite-icon-09888c6e40f7fe3e.png",
+      "sourceUrl": "https://www.satellitetoday.com/wp-content/uploads/2026/04/cropped-via-satellite-icon-192x192.png",
+      "sha256": "613912a17f49f5809e936a6cd118dc7d51f37b4e07bf69670e063faec5f3cff7"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-via-satellite-logo-ebfff64db2085735.png",
+      "sourceUrl": "https://www.satellitetoday.com/wp-content/themes/viasatellite-2026-child/assets/images/vs-40-logo.png",
+      "sha256": "241594d9efb3125ac142a834d82efcc69548798b9def86c4bd8fcb093614a572"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "blacksky",
+    "checkedUtc": "2026-11-29T21:40:00.614Z",
+    "icon": {
+      "path": "/media/brands/publisher-blacksky-icon-32811f68d209a22b.png",
+      "sourceUrl": "https://blacksky.com/wp-content/uploads/2025/01/cropped-blacksky-favicon-1-192x192.png",
+      "sha256": "5c755c966bdf5449974db5ff162c39f746f49a4d545471785c93b320ba89cbc5"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-blacksky-logo-06061cba6ee03512.png",
+      "sourceUrl": "https://blacksky.com/wp-content/uploads/2025/01/blacksky-logo-white.png",
+      "sha256": "675dfea2afca118c82374d4730f2377ae5a2e51368c9862abbc769d03c161aba"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "unseenlabs",
+    "checkedUtc": "2026-11-29T21:40:00.625Z",
+    "icon": {
+      "path": "/media/brands/publisher-unseenlabs-icon-9e3d154f3d0e18d9.png",
+      "sourceUrl": "https://unseenlabs.com/apple-touch-icon.png",
+      "sha256": "2de3d3ba0e75c8240d39f360a11398f55feceb8cf3a29ba84d029e8bca9d90d2"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-unseenlabs-icon-9e3d154f3d0e18d9.png",
+      "sourceUrl": "https://unseenlabs.com/apple-touch-icon.png",
+      "sha256": "2de3d3ba0e75c8240d39f360a11398f55feceb8cf3a29ba84d029e8bca9d90d2"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "unseenlabs",
+    "checkedUtc": "2026-11-29T21:40:00.656Z",
+    "icon": {
+      "path": "/media/brands/competitor-unseenlabs-icon-9e3d154f3d0e18d9.png",
+      "sourceUrl": "https://unseenlabs.com/apple-touch-icon.png",
+      "sha256": "2de3d3ba0e75c8240d39f360a11398f55feceb8cf3a29ba84d029e8bca9d90d2"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-unseenlabs-icon-9e3d154f3d0e18d9.png",
+      "sourceUrl": "https://unseenlabs.com/apple-touch-icon.png",
+      "sha256": "2de3d3ba0e75c8240d39f360a11398f55feceb8cf3a29ba84d029e8bca9d90d2"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "viasat",
+    "checkedUtc": "2026-11-29T21:40:00.666Z",
+    "icon": {
+      "path": "/media/brands/competitor-viasat-icon-4ccdc5c62491b8b9.png",
+      "sourceUrl": "https://www.viasat.com/etc.clientlibs/viasat-base/clientlibs/clientlib-resources/resources/icons/favicon.ico",
+      "sha256": "3fdc8227d9503fcddbfac251e4688e5759a3e96e0960b93b3c9646ece8785f67"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-viasat-icon-4ccdc5c62491b8b9.png",
+      "sourceUrl": "https://www.viasat.com/etc.clientlibs/viasat-base/clientlibs/clientlib-resources/resources/icons/favicon.ico",
+      "sha256": "3fdc8227d9503fcddbfac251e4688e5759a3e96e0960b93b3c9646ece8785f67"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "x",
+    "checkedUtc": "2026-11-29T21:40:00.735Z",
+    "icon": {
+      "path": "/media/brands/publisher-x-icon-a83542eb05632429.png",
+      "sourceUrl": "https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png",
+      "sha256": "fc890b0d8cac0b2d72ad17f4e643acde3542bafc5f351a9a62d5c8ea29531912"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-x-icon-a83542eb05632429.png",
+      "sourceUrl": "https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png",
+      "sha256": "fc890b0d8cac0b2d72ad17f4e643acde3542bafc5f351a9a62d5c8ea29531912"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "spacenews",
+    "checkedUtc": "2026-11-29T21:40:00.776Z",
+    "icon": {
+      "path": "/media/brands/publisher-spacenews-icon-981a3c06a69a213d.png",
+      "sourceUrl": "https://i0.wp.com/spacenews.com/wp-content/uploads/2024/05/cropped-SN_forza_star.png?fit=192%2C192&#038;ssl=1",
+      "sha256": "e63c2ca42f0be8dae2ec7b52aa6f12520fdc9e4b20263d7e3d8a0aea2e3e4afe"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-spacenews-logo-19548d5f376f12bc.png",
+      "sourceUrl": "https://i0.wp.com/spacenews.com/wp-content/uploads/2025/10/spacenews_logo-crop25.webp?fit=736%2C109&amp;ssl=1",
+      "sha256": "86d4a5182e0fa0571824145860dc6a0eb3e2c38b269df0f095be4c1da72122dd"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "planet",
+    "checkedUtc": "2026-11-29T21:40:00.839Z",
+    "icon": {
+      "path": "/media/brands/competitor-planet-icon-9651f97a1cd55f51.png",
+      "sourceUrl": "https://www.planet.com/apple-touch-icon.png",
+      "sha256": "ea3592ca935a2a9b0a3d8fa3c4d098fc306d7326c112a7c3b6152d8d3008365a"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-planet-icon-9651f97a1cd55f51.png",
+      "sourceUrl": "https://www.planet.com/apple-touch-icon.png",
+      "sha256": "ea3592ca935a2a9b0a3d8fa3c4d098fc306d7326c112a7c3b6152d8d3008365a"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "stock-titan",
+    "checkedUtc": "2026-11-29T21:40:00.839Z",
+    "icon": {
+      "path": "/media/brands/publisher-stock-titan-icon-065f1bb19845b12e.png",
+      "sourceUrl": "https://static.stocktitan.net/img/favicon/apple-touch-icon.png",
+      "sha256": "08a8964d8bd7b00d774095dbf50006a1861c10cc7d5c36dd54a895f71f732a5f"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-stock-titan-logo-7b8b4ed1779dd176.png",
+      "sourceUrl": "https://static.stocktitan.net/img/logo/stock-titan-logo-header-free.png",
+      "sha256": "72c9a67ae6f0d8972471b94233d474e4b5b8e07c34e45409c924c850095ed1ff"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "payload",
+    "checkedUtc": "2026-11-29T21:40:00.897Z",
+    "icon": {
+      "path": "/media/brands/publisher-payload-icon-a806e0f955ae3db7.png",
+      "sourceUrl": "https://payloadspace.com/wp-content/uploads/2021/10/cropped-favicon-192x192.png",
+      "sha256": "42b4b2cca74a52e5f09142b27ab4e88efcf06a0097351057ad013f2703206ede"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-payload-logo-aafe2cc7d8645578.png",
+      "sourceUrl": "https://payloadspace.com/wp-content/themes/payloadspace/assets/images/logo-payload-white.svg?v=3.1.4",
+      "sha256": "5b316ea73492c496a9b3d5758e4dc1e9551948a83704b7825ded8f2bdd6f13d8"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "breaking-defense",
+    "checkedUtc": "2026-11-29T21:40:00.935Z",
+    "icon": {
+      "path": "/media/brands/publisher-breaking-defense-icon-3de3a7dc59f06e76.png",
+      "sourceUrl": "https://breakingdefense.com/wp-content/uploads/sites/13/2025/07/cropped-bd-favicon-01-300x300.png",
+      "sha256": "d1991e08f1472be4c20ebabdf6e730bb0e970836375b6e259f8666715ce7c100"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-breaking-defense-logo-97bf5523d7960141.png",
+      "sourceUrl": "https://breakingdefense.com/wp-content/themes/breakingdefense/dist/svg/logo.svg",
+      "sha256": "19a726ece8c81a7ef060c907bad21933a447679f5c699d6f586f7748c75db3c6"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "satnow",
+    "checkedUtc": "2026-11-29T21:40:00.956Z",
+    "icon": {
+      "path": "/media/brands/publisher-satnow-icon-cd7692756ef097bc.png",
+      "sourceUrl": "https://cdn.satnow.com/favicon.png",
+      "sha256": "03c35b6c3c4c8e07069d1e5d46cec301122c422ca17f507d420ef9cfe9836f83"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-satnow-logo-2f765df2d2ed3968.png",
+      "sourceUrl": "https://cdn.satnow.com/live/logo.png",
+      "sha256": "e1039ee7d972128ce0457158ff6dc3c31d1842d2edf291dfa8656dfd88b6f381"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "kpler",
+    "checkedUtc": "2026-11-29T21:40:00.970Z",
+    "icon": {
+      "path": "/media/brands/publisher-kpler-icon-6189586a90f8c2aa.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/64fc9df6b4daf05c9edad27a/652d3e8b4d914232d6664d94_Kpler%20Webclip(1).png",
+      "sha256": "c8598084187dcdca1cb72e5141f0a4a94d7d2bfafdc8cba7fe930b81fc272f69"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-kpler-icon-6189586a90f8c2aa.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/64fc9df6b4daf05c9edad27a/652d3e8b4d914232d6664d94_Kpler%20Webclip(1).png",
+      "sha256": "c8598084187dcdca1cb72e5141f0a4a94d7d2bfafdc8cba7fe930b81fc272f69"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "south-china-morning-post",
+    "checkedUtc": "2026-11-29T21:40:01.042Z",
+    "icon": {
+      "path": "/media/brands/publisher-south-china-morning-post-icon-3a1b89816e4b8523.png",
+      "sourceUrl": "https://assets-v2.i-scmp.com/production/icons/scmp-icon-192x192.png",
+      "sha256": "977fec1cb46c1d49500b5b987a1147be8d5b519b72be4c05843953686775ee1c"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-south-china-morning-post-icon-3a1b89816e4b8523.png",
+      "sourceUrl": "https://assets-v2.i-scmp.com/production/icons/scmp-icon-192x192.png",
+      "sha256": "977fec1cb46c1d49500b5b987a1147be8d5b519b72be4c05843953686775ee1c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "uae-weeklys",
+    "checkedUtc": "2026-11-29T21:40:01.115Z",
+    "icon": {
+      "path": "/media/brands/publisher-uae-weeklys-icon-f1b22335ec1419e3.png",
+      "sourceUrl": "https://uaeweeklys.com/wp-content/uploads/2022/04/cropped-cropped-UAE-Weeklys-03-01-01-scaled-1-300x300.png",
+      "sha256": "0b3ad4859df2fe396be35c645f0e6ef31111511102fb61bd5284de37855ecd3c"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-uae-weeklys-icon-f1b22335ec1419e3.png",
+      "sourceUrl": "https://uaeweeklys.com/wp-content/uploads/2022/04/cropped-cropped-UAE-Weeklys-03-01-01-scaled-1-300x300.png",
+      "sha256": "0b3ad4859df2fe396be35c645f0e6ef31111511102fb61bd5284de37855ecd3c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "spacewatch-global",
+    "checkedUtc": "2026-11-29T21:40:01.119Z",
+    "icon": {
+      "path": "/media/brands/publisher-spacewatch-global-icon-797c27c8d6ca1919.png",
+      "sourceUrl": "https://spacewatch.global/wp-content/uploads/fbrfg/apple-touch-icon.png",
+      "sha256": "1a4a00758a0b6b17e9312e0c399dbfb7740b81711a2cbaeb69c646ef0d181136"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-spacewatch-global-logo-5a31aec059e3e779.png",
+      "sourceUrl": "https://spacewatch.global/wp-content/uploads/2024/08/SpaceWatchGlobal-Logo.svg",
+      "sha256": "53cf3220316b48d4f1534729dbdd9c5dd7b7b2b0f8cd5d2bfe1f56c75ae5889a"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "loft-orbital",
+    "checkedUtc": "2026-11-29T21:40:01.173Z",
+    "icon": {
+      "path": "/media/brands/publisher-loft-orbital-icon-0cf70a07fc251cf1.png",
+      "sourceUrl": "https://loftorbital.com/wp-content/uploads/2024/07/cropped-website-favicon-1-192x192.png",
+      "sha256": "21337d0d5dee622726f48f1863b2a224c52fb27ea9af2d11de5758c0f66ab2da"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-loft-orbital-logo-4299ec054a46c884.png",
+      "sourceUrl": "https://loftorbital.com/wp-content/uploads/blue-logo.svg",
+      "sha256": "cc41ce3a93bfd9f56c40bba579b2f2a6d78aae139da58a367f3bd996aa29c0f9"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "isar-aerospace",
+    "checkedUtc": "2026-11-29T21:40:01.174Z",
+    "icon": {
+      "path": "/media/brands/publisher-isar-aerospace-icon-e85c14b082c3c857.png",
+      "sourceUrl": "https://isaraerospace.com/static/favicon/apple-touch-icon.png",
+      "sha256": "b9bbf293b6140b4f14be1bad2c3b06765a34a022e07091d54c8901f62849831d"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-isar-aerospace-icon-e85c14b082c3c857.png",
+      "sourceUrl": "https://isaraerospace.com/static/favicon/apple-touch-icon.png",
+      "sha256": "b9bbf293b6140b4f14be1bad2c3b06765a34a022e07091d54c8901f62849831d"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "air-space-forces-magazine",
+    "checkedUtc": "2026-11-29T21:40:01.225Z",
+    "icon": {
+      "path": "/media/brands/publisher-air-space-forces-magazine-icon-810c0e71a49f93ca.png",
+      "sourceUrl": "https://www.airandspaceforces.com/app/uploads/2022/09/cropped-ASF_favicon-192x192.png",
+      "sha256": "e37eb22a610c2bd0781d0ec8106c293965594dfc3d57d7640f5d3973a892d304"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-air-space-forces-magazine-icon-810c0e71a49f93ca.png",
+      "sourceUrl": "https://www.airandspaceforces.com/app/uploads/2022/09/cropped-ASF_favicon-192x192.png",
+      "sha256": "e37eb22a610c2bd0781d0ec8106c293965594dfc3d57d7640f5d3973a892d304"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "apple-stocks",
+    "checkedUtc": "2026-11-29T21:40:01.225Z",
+    "icon": {
+      "path": "/media/brands/publisher-apple-stocks-icon-bfafcbcb3502b9bc.png",
+      "sourceUrl": "https://stocks.apple.com/images/apple-touch-icon_v2_Stocks.png",
+      "sha256": "fbd1ffd3711c2fa53e5ac7490661c73d8526a435ce98d9b30908ad6c5169dd84"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-apple-stocks-icon-bfafcbcb3502b9bc.png",
+      "sourceUrl": "https://stocks.apple.com/images/apple-touch-icon_v2_Stocks.png",
+      "sha256": "fbd1ffd3711c2fa53e5ac7490661c73d8526a435ce98d9b30908ad6c5169dd84"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "vimeo",
+    "checkedUtc": "2026-11-29T21:40:01.272Z",
+    "icon": {
+      "path": "/media/brands/publisher-vimeo-icon-4486eec06fe30b6f.png",
+      "sourceUrl": "https://f.vimeocdn.com/cms/images/apple-icon.png",
+      "sha256": "44f7c13368e11bf84c53f1bbc776babe2898c5325aed4db02f333fec1df20f67"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-vimeo-icon-4486eec06fe30b6f.png",
+      "sourceUrl": "https://f.vimeocdn.com/cms/images/apple-icon.png",
+      "sha256": "44f7c13368e11bf84c53f1bbc776babe2898c5325aed4db02f333fec1df20f67"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "tfx-capital",
+    "checkedUtc": "2026-11-29T21:40:01.297Z",
+    "icon": {
+      "path": "/media/brands/publisher-tfx-capital-icon-4b41ead7a9d0b3a9.png",
+      "sourceUrl": "https://tfxcap.com/wp-content/uploads/2022/01/tfx-favicon.png",
+      "sha256": "435df1bab0b33322e8ddfc63c262efae3f4108d2ed1d265a435933139f5feb2b"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-tfx-capital-logo-e3d7573cfe0da12d.png",
+      "sourceUrl": "https://tfxcap.com/wp-content/uploads/2026/10/tfx-logo.png",
+      "sha256": "7cfae56428a20ce72eac6e52d2ed5334a02498766faba0c6f0dd486635b647da"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "nordic-defence-sector",
+    "checkedUtc": "2026-11-29T21:40:01.312Z",
+    "icon": {
+      "path": "/media/brands/publisher-nordic-defence-sector-icon-08b5a922ea5a26d0.png",
+      "sourceUrl": "https://nordicdefencesector.com/favicon-192.png",
+      "sha256": "91c5b968b8635ff7ae6d4be7e9b1e1a59457a0d7b4c5294a341f242b8397a051"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-nordic-defence-sector-logo-59bf8a1749bdbf83.png",
+      "sourceUrl": "https://nordicdefencesector.com/nds-logo-black-160.webp",
+      "sha256": "cbac4187b5aacfba46b0d983a995cf91b15846e73f33ff4c5ffcac16845d028b"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "hawkeye-360",
+    "checkedUtc": "2026-11-29T21:40:01.414Z",
+    "icon": {
+      "path": "/media/brands/publisher-hawkeye-360-icon-0d9046438c0eb262.png",
+      "sourceUrl": "https://d1io3yog0oux5.cloudfront.net/_851d21e2e5c0eb3b3b74c3fd0094e88b/he360/files/theme/images/favicons/apple-touch-icon.png",
+      "sha256": "7a21741fbf5ef2fd63174523ca2861d01355acc7a804769211fef30c91cb408c"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-hawkeye-360-icon-0d9046438c0eb262.png",
+      "sourceUrl": "https://d1io3yog0oux5.cloudfront.net/_851d21e2e5c0eb3b3b74c3fd0094e88b/he360/files/theme/images/favicons/apple-touch-icon.png",
+      "sha256": "7a21741fbf5ef2fd63174523ca2861d01355acc7a804769211fef30c91cb408c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "kuwait-times",
+    "checkedUtc": "2026-11-29T21:40:01.498Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-kuwait-times-logo-30d1d8dd016e5781.png",
+      "sourceUrl": "https://kuwaittimes.com/theme_kuwaittimes/images/kt-logo.svg",
+      "sha256": "ad5ccea7d889eb3a1b821456b64cfeb729e946938c2a1a2188b1f5b96130d6c3"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "aerospacelab",
+    "checkedUtc": "2026-11-29T21:40:01.580Z",
+    "icon": {
+      "path": "/media/brands/publisher-aerospacelab-icon-0497688b6db671e9.png",
+      "sourceUrl": "https://www.ectro.space/apple-touch-icon.png",
+      "sha256": "0303f693946923d64564b7a02ab4e4f7f873344a7f8592f0829ee7ac95ec2eac"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-aerospacelab-icon-0497688b6db671e9.png",
+      "sourceUrl": "https://www.ectro.space/apple-touch-icon.png",
+      "sha256": "0303f693946923d64564b7a02ab4e4f7f873344a7f8592f0829ee7ac95ec2eac"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "la-tribune",
+    "checkedUtc": "2026-11-29T21:40:01.593Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-la-tribune-logo-df5226a1aa6ac530.png",
+      "sourceUrl": "https://assets.latribune.fr/prod/_next/static/media/logo-lt-blue.3tncyb4wgabxh.svg",
+      "sha256": "6e1d747076d0da8048d52cc9ea96f067b256507ef148639981f8ab0dab963097"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "project-geospatial",
+    "checkedUtc": "2026-11-29T21:40:01.616Z",
+    "icon": {
+      "path": "/media/brands/publisher-project-geospatial-icon-20cbc6745e2e62a5.png",
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5eca9471dfb4ed54d3f21688/1590447911340-JL226X7NL55Z2NX36BTN/favicon.ico?format=100w",
+      "sha256": "c9c6f44c21c1828ae6a331cf4fab4bec374a43441415e4fd75a7acac15ede43e"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-project-geospatial-logo-85e83bc6b01fedc9.png",
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5eca9471dfb4ed54d3f21688/1602648763438-78PLTL1ITR0C0RMO71BK/Project+Geo+White.png",
+      "sha256": "04fdee083370e31ee01dab01be1f88fa7afd5fed672a8a6058219e12bdfba046"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "vyoma",
+    "checkedUtc": "2026-11-29T21:40:01.618Z",
+    "icon": {
+      "path": "/media/brands/competitor-vyoma-icon-6cdecfb6ae6d1c4a.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/64e31c728148aea105a80317/653772c411141225dfa3efca_fav.png",
+      "sha256": "ffe45a86834c7fd35a545f8d2ef0d0fa6096fad63a9ec00e052a46153722ffb1"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-vyoma-logo-f45c43c6f92b780b.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/64e31c728148aea105a80317/64e357ffb28bd5f148af9621_logo.svg",
+      "sha256": "d865f4269f8541864c046fb1ae089ab01b21e65ac72c79786a8c31070168ee37"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "anduril",
+    "checkedUtc": "2026-11-29T21:40:01.684Z",
+    "icon": {
+      "path": "/media/brands/competitor-anduril-icon-67f9c55f1783bdf1.png",
+      "sourceUrl": "https://www.anduril.com/assets/favicon/apple-touch-icon.xxx1TpF2gg.png",
+      "sha256": "628d3a7ece2e06e2d3107d7a3b401d4b8a918c53e176b675c31e88a1d054dfd5"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-anduril-icon-67f9c55f1783bdf1.png",
+      "sourceUrl": "https://www.anduril.com/assets/favicon/apple-touch-icon.xxx1TpF2gg.png",
+      "sha256": "628d3a7ece2e06e2d3107d7a3b401d4b8a918c53e176b675c31e88a1d054dfd5"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "drop-site-news",
+    "checkedUtc": "2026-11-29T21:40:01.803Z",
+    "icon": {
+      "path": "/media/brands/publisher-drop-site-news-icon-5b1c7994e1453f8b.png",
+      "sourceUrl": "https://substackcdn.com/image/fetch/$s_!RoNO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9c6f6fc7-21ff-40e2-a82b-e250318d4286%2Fapple-touch-icon-57x57.png",
+      "sha256": "c580a87316722591d71c53c1d06f8610210278dc728161d764afe9c445c90d23"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-drop-site-news-icon-5b1c7994e1453f8b.png",
+      "sourceUrl": "https://substackcdn.com/image/fetch/$s_!RoNO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9c6f6fc7-21ff-40e2-a82b-e250318d4286%2Fapple-touch-icon-57x57.png",
+      "sha256": "c580a87316722591d71c53c1d06f8610210278dc728161d764afe9c445c90d23"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "china-daily",
+    "checkedUtc": "2026-11-29T21:40:02.027Z",
+    "icon": {
+      "path": "/media/brands/publisher-china-daily-icon-65dcd735481651ff.png",
+      "sourceUrl": "https://www.chinadaily.com.cn/favicon.ico",
+      "sha256": "49d3d8aea1544600bc927b565f46c72d5a53df1baedd4df1291bcf72913c410a"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-china-daily-logo-2e3302684d2cdeb3.png",
+      "sourceUrl": "https://www.chinadaily.com.cn/assets/img/2026/Top_Logo.png",
+      "sha256": "fc1c7473f0a08ddf575f8501780306f9dc0f8df213ae2b0b0626a9a5bd1885bf"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "ast-spacemobile",
+    "checkedUtc": "2026-11-29T21:40:02.036Z",
+    "icon": {
+      "path": "/media/brands/competitor-ast-spacemobile-icon-4479e9481b4d4ac4.png",
+      "sourceUrl": "https://ast-science.com/wp-content/uploads/2025/08/cropped-Rectangle-491-6-192x192.png",
+      "sha256": "741b61c2da0c13d97b05ef6d26c18e6729a7b9e15861066a9d59b53b48698297"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-ast-spacemobile-icon-4479e9481b4d4ac4.png",
+      "sourceUrl": "https://ast-science.com/wp-content/uploads/2025/08/cropped-Rectangle-491-6-192x192.png",
+      "sha256": "741b61c2da0c13d97b05ef6d26c18e6729a7b9e15861066a9d59b53b48698297"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "european-space-agency",
+    "checkedUtc": "2026-11-29T21:40:02.093Z",
+    "icon": {
+      "path": "/media/brands/publisher-european-space-agency-icon-e48eb7e7ddb92bac.png",
+      "sourceUrl": "https://www.esa.int/assets/images/favicon.ico",
+      "sha256": "8acd50acc4d9fa6909777c8d70ee091428df7c3920ca70da289d5a315c283c03"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-european-space-agency-icon-e48eb7e7ddb92bac.png",
+      "sourceUrl": "https://www.esa.int/assets/images/favicon.ico",
+      "sha256": "8acd50acc4d9fa6909777c8d70ee091428df7c3920ca70da289d5a315c283c03"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "ua-news",
+    "checkedUtc": "2026-11-29T21:40:02.129Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-ua-news-logo-d72d5169caad9103.png",
+      "sourceUrl": "https://cdn-cabinet.ua.news/assets-front/images/logo_ua.news.png",
+      "sha256": "53777af9e27e86ce5d41db072174d5738d05081845abc31fa88133ed5140ee11"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "era",
+    "checkedUtc": "2026-11-29T21:40:02.132Z",
+    "icon": {
+      "path": "/media/brands/publisher-era-icon-42eb25bd3883998e.png",
+      "sourceUrl": "https://www.era.aero/img/favicon.png",
+      "sha256": "73853b1e9221c12c8cae4d43f09f1c5ac11875bbbf51367db8185cf8515aac3f"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-era-logo-e16cd05ce81cfff8.png",
+      "sourceUrl": "https://www.era.aero/img/era-logo.svg",
+      "sha256": "531585a35c8ee0ccf0023511498a87e12894707966d0b50af018177b6ba1dba1"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "windward",
+    "checkedUtc": "2026-11-29T21:40:02.207Z",
+    "icon": {
+      "path": "/media/brands/publisher-windward-icon-dc306eb4e4056477.png",
+      "sourceUrl": "https://windward.ai/wp-content/uploads/2026/05/cropped-Orange-Favicon-192x192.png",
+      "sha256": "9c83368fafde5cc2dff5bdc296e3f6217091166ae650cc2c22c7d296e14611bd"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-windward-icon-dc306eb4e4056477.png",
+      "sourceUrl": "https://windward.ai/wp-content/uploads/2026/05/cropped-Orange-Favicon-192x192.png",
+      "sha256": "9c83368fafde5cc2dff5bdc296e3f6217091166ae650cc2c22c7d296e14611bd"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "mda-space",
+    "checkedUtc": "2026-11-29T21:40:02.215Z",
+    "icon": {
+      "path": "/media/brands/publisher-mda-space-icon-7d2e740fb68fb500.png",
+      "sourceUrl": "https://mda.space/apple-touch-icon.png",
+      "sha256": "da4334e6a0a5e6dd541d94ee54fbef0b49236dc4a644283ba4ba5f707451c79f"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-mda-space-icon-7d2e740fb68fb500.png",
+      "sourceUrl": "https://mda.space/apple-touch-icon.png",
+      "sha256": "da4334e6a0a5e6dd541d94ee54fbef0b49236dc4a644283ba4ba5f707451c79f"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "pandaily",
+    "checkedUtc": "2026-11-29T21:40:02.320Z",
+    "icon": {
+      "path": "/media/brands/publisher-pandaily-icon-02977534775045b4.png",
+      "sourceUrl": "https://pandaily.com/seo-icons/apple-icon-57x57.png",
+      "sha256": "ee06929c969164f18a2d5ee57266d32d071ccd6c74abc33227b988e56b8fc773"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-pandaily-icon-02977534775045b4.png",
+      "sourceUrl": "https://pandaily.com/seo-icons/apple-icon-57x57.png",
+      "sha256": "ee06929c969164f18a2d5ee57266d32d071ccd6c74abc33227b988e56b8fc773"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "l-essentiel-de-l-eco",
+    "checkedUtc": "2026-11-29T21:40:02.471Z",
+    "icon": {
+      "path": "/media/brands/publisher-l-essentiel-de-l-eco-icon-6b1614b136627a25.png",
+      "sourceUrl": "https://lessentieldeleco.fr/wp-content/uploads/2024/05/12uN8-TO_400x400-1-400x400.jpg",
+      "sha256": "e9259b2460a53bbe31eb82b340b0c35f8834fe748e6e08a223e9cf201e63a4d9"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-l-essentiel-de-l-eco-logo-1390a9bd75cc4f31.png",
+      "sourceUrl": "https://lessentieldeleco.fr/wp-content/uploads/2024/04/logo.svg",
+      "sha256": "d84291ab7c7c2e9a474042e6ab38fe67dd6c7d56cdc63efcc4f2aab0fa71b236"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "european-spaceflight",
+    "checkedUtc": "2026-11-29T21:40:02.545Z",
+    "icon": {
+      "path": "/media/brands/publisher-european-spaceflight-icon-a213c066779ee593.png",
+      "sourceUrl": "https://europeanspaceflight.com/wp-content/uploads/2021/12/cropped-European-Spaceflight-logo-192x192.png",
+      "sha256": "aa108040553a4a868d90e83264f723606308748ba92e3f21b42d5d9fa57d6dd8"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-european-spaceflight-logo-2689ee6bc08cf059.png",
+      "sourceUrl": "https://europeanspaceflight.com/wp-content/uploads/2022/09/ES-Logo-Mobile-Standard.png",
+      "sha256": "3d0b43b33d69e504bcaf44562fbe1680bd891e712e7f5cd5671f5a15fd30c5a0"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "umbra",
+    "checkedUtc": "2026-11-29T21:40:02.550Z",
+    "icon": {
+      "path": "/media/brands/competitor-umbra-icon-8413811fe205baa2.png",
+      "sourceUrl": "https://umbra.space/wp-content/uploads/2025/10/cropped-site-identifier-logo_-192x192.png",
+      "sha256": "e06ccc46cf994fee719f9a80c35f4f453f19b12efcbadec33a1363ca86daca6c"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-umbra-logo-30fcdc2cc9a01baf.png",
+      "sourceUrl": "https://umbra.space/wp-content/uploads/2025/08/new-logo-2025-white.png",
+      "sha256": "84360f35da780a0e51ec648e311402d7bba1e94b9877e55600f8198c4e9e44bc"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "grosswald",
+    "checkedUtc": "2026-11-29T21:40:02.953Z",
+    "icon": {
+      "path": "/media/brands/publisher-grosswald-icon-ba0d3d241571c568.png",
+      "sourceUrl": "https://www.grosswald.org/content/images/size/w256h256/2026/11/grosswald_icon.png",
+      "sha256": "a1eedb5fb2df71e364392be3346e13d408e266a6a8705f3fc72fbea687b41746"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-grosswald-logo-022a9d7ada814ee5.png",
+      "sourceUrl": "https://www.grosswald.org/content/images/2026/02/logo_header_grey-4.webp",
+      "sha256": "4a6355f09dc77ba1ff9690ca5b15d0c406ae1d07f03ed98184286da847362b46"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "synmax",
+    "checkedUtc": "2026-11-29T21:40:03.011Z",
+    "icon": {
+      "path": "/media/brands/publisher-synmax-icon-2dc3fcd7ff86c469.png",
+      "sourceUrl": "https://synmax.com/wp-content/themes/synmax/assets/logo/favicon.svg?ver=1.54.1",
+      "sha256": "e7a978fe432f4407bf600aa002c7d2c22c60cb61fe1ed0f8991a215a39c44e75"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-synmax-logo-bb5f73dbae5e3153.png",
+      "sourceUrl": "https://synmax.com/wp-content/themes/synmax/assets/logo/synmax-intelligence-white.svg?v=tm1",
+      "sha256": "caa6a1925a03a28897e4563074572be803cc3c804cdc1d5c34b37905746c2ad2"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "uk-government",
+    "checkedUtc": "2026-11-29T21:40:03.182Z",
+    "icon": {
+      "path": "/media/brands/publisher-uk-government-icon-78bc4add5967c891.png",
+      "sourceUrl": "https://www.gov.uk/assets/frontend/govuk-icon-180-d45a306f0549414cfa5085f16e4a3816a77558b139e5bc226f23162d1d0decb0.png",
+      "sha256": "13a808af415aab233a5eb00dfe2172c66c4c497b995c264189c7877c4f399af8"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-uk-government-icon-78bc4add5967c891.png",
+      "sourceUrl": "https://www.gov.uk/assets/frontend/govuk-icon-180-d45a306f0549414cfa5085f16e4a3816a77558b139e5bc226f23162d1d0decb0.png",
+      "sha256": "13a808af415aab233a5eb00dfe2172c66c4c497b995c264189c7877c4f399af8"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "interesting-engineering",
+    "checkedUtc": "2026-11-29T21:40:03.190Z",
+    "icon": {
+      "path": "/media/brands/publisher-interesting-engineering-icon-81d0e3286f15ae41.png",
+      "sourceUrl": "https://interestingengineering.com/icons/apple-icon-57x57.png?v=14",
+      "sha256": "107ed0c37c0c534a014a157188cb85d2147164326e05e14b2271c8ce85da6789"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-interesting-engineering-logo-a0713f183fec595d.png",
+      "sourceUrl": "https://interestingengineering.com/img/logo.svg",
+      "sha256": "6853344378a5336ca431f84fb12083f2540834f2d9aad84cc6172e2fcfa1ece8"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "leolabs",
+    "checkedUtc": "2026-11-29T21:40:03.272Z",
+    "icon": {
+      "path": "/media/brands/competitor-leolabs-icon-ea24d8b9f656751d.png",
+      "sourceUrl": "https://leolabs.space/wp-content/uploads/2022/11/favicon.png",
+      "sha256": "251f96e6c40e99aac0d10b383b05c155675fef9f932d74f27622509e3363c09c"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-leolabs-logo-8c894bcd0170ee4e.png",
+      "sourceUrl": "https://leolabs.space/wp-content/uploads/2025/02/leolabs-logo-160x24.png",
+      "sha256": "88b803997b39ab3c726f453545514ef283a5558b58afa49487e455f180987c35"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "naval-news",
+    "checkedUtc": "2026-11-29T21:40:03.325Z",
+    "icon": {
+      "path": "/media/brands/publisher-naval-news-icon-6f9cf606e1755a9c.png",
+      "sourceUrl": "https://www.navalnews.com/wp-content/uploads/2019/02/cropped-favicon-1-192x192.png",
+      "sha256": "589fe5397ee420e72f80f22d350d120209435febd39cb0ba68220757549e8a5d"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-naval-news-logo-a0dc279ae1d8e4d9.png",
+      "sourceUrl": "https://www.navalnews.com/wp-content/uploads/2024/06/navalnews-horizontal-positif.png",
+      "sha256": "ce67ee5275e012f2d34024deb3edbeaa210d709a77145eafd04d2890e49aa534"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "youtube",
+    "checkedUtc": "2026-11-29T21:40:03.382Z",
+    "icon": {
+      "path": "/media/brands/publisher-youtube-icon-502b2fa1f09e4b9e.png",
+      "sourceUrl": "https://www.youtube.com/s/desktop/c52980d1/img/favicon_32x32.png",
+      "sha256": "f62d04b6a331256e4975d7d9aa3b2550e1fb2ddfb77d5945ecd76acd7b678382"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-youtube-icon-502b2fa1f09e4b9e.png",
+      "sourceUrl": "https://www.youtube.com/s/desktop/c52980d1/img/favicon_32x32.png",
+      "sha256": "f62d04b6a331256e4975d7d9aa3b2550e1fb2ddfb77d5945ecd76acd7b678382"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "techcrunch",
+    "checkedUtc": "2026-11-29T21:40:03.391Z",
+    "icon": {
+      "path": "/media/brands/publisher-techcrunch-icon-ae382c68739765fd.png",
+      "sourceUrl": "https://techcrunch.com/wp-content/uploads/2015/02/cropped-cropped-favicon-gradient.png?w=192",
+      "sha256": "d32e299ed8c07123e1ecaeec89a28d47294a8e4c85109eea1f02222d601e5124"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-techcrunch-logo-26ddc3f8a8a2427b.png",
+      "sourceUrl": "https://techcrunch.com/wp-content/uploads/2024/09/tc-logo-mobile.svg",
+      "sha256": "d9d8a00a88af889b941ca2c2c93d61c4e44ecb2e8adf32322555ff24a44cf756"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "airbus",
+    "checkedUtc": "2026-11-29T21:40:03.440Z",
+    "icon": {
+      "path": "/media/brands/publisher-airbus-icon-02f404f98a8b9bce.png",
+      "sourceUrl": "https://www.airbus.com/themes/custom/airbus_web_experience_ui/favicons/corporate/apple-touch-icon.png",
+      "sha256": "7c784c6a7244f96ddc6fec7845cfa32d4df1c0247b1850658588a54a9958053a"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-airbus-logo-f58650817e96b67d.png",
+      "sourceUrl": "https://www.airbus.com/themes/custom/airbus_web_experience_ui/logo.svg",
+      "sha256": "259567b08061b1c880e55d3ffa2f9528dd0f26e91e35f0b4440348faf2da3cff"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "nxtbook",
+    "checkedUtc": "2026-11-29T21:40:03.449Z",
+    "icon": {
+      "path": "/media/brands/publisher-nxtbook-icon-8e6809dfcc85e8c0.png",
+      "sourceUrl": "https://www.nxtbookmedia.com/wp-content/uploads/2020/02/cropped-favicon-1-1-192x192.png",
+      "sha256": "8fdc4df8e967d2cf731ccb12608790ded3a87e63bc695e0f2a03eadb3a58122a"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-nxtbook-logo-9203c052f8ac1f02.png",
+      "sourceUrl": "https://www.nxtbookmedia.com/wp-content/themes/nxtbook_media/img/logo.svg",
+      "sha256": "0b3df847289a08f1d6d4e246683f3b7ed9dfe4025dad5d8f2a52af9a7dbf4578"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "blacksky",
+    "checkedUtc": "2026-11-29T21:40:03.461Z",
+    "icon": {
+      "path": "/media/brands/competitor-blacksky-icon-32811f68d209a22b.png",
+      "sourceUrl": "https://blacksky.com/wp-content/uploads/2025/01/cropped-blacksky-favicon-1-192x192.png",
+      "sha256": "5c755c966bdf5449974db5ff162c39f746f49a4d545471785c93b320ba89cbc5"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-blacksky-logo-06061cba6ee03512.png",
+      "sourceUrl": "https://blacksky.com/wp-content/uploads/2025/01/blacksky-logo-white.png",
+      "sha256": "675dfea2afca118c82374d4730f2377ae5a2e51368c9862abbc769d03c161aba"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "politico-europe",
+    "checkedUtc": "2026-11-29T21:40:03.471Z",
+    "icon": {
+      "path": "/media/brands/publisher-politico-europe-icon-7d5388082519c95a.png",
+      "sourceUrl": "https://www.politico.eu/wp-content/themes/politico/assets/images/apple/apple-touch-icon.png",
+      "sha256": "6714e7bb73118afc1c46cc5708b3c0a6c9137730874171c0c781cd29803d68df"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-politico-europe-icon-7d5388082519c95a.png",
+      "sourceUrl": "https://www.politico.eu/wp-content/themes/politico/assets/images/apple/apple-touch-icon.png",
+      "sha256": "6714e7bb73118afc1c46cc5708b3c0a6c9137730874171c0c781cd29803d68df"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "planet",
+    "checkedUtc": "2026-11-29T21:40:03.481Z",
+    "icon": {
+      "path": "/media/brands/publisher-planet-icon-9651f97a1cd55f51.png",
+      "sourceUrl": "https://www.planet.com/apple-touch-icon.png",
+      "sha256": "40353db8147c339083d077b3c346ce862f8894506809041eb4394fe75e86b460"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-planet-icon-9651f97a1cd55f51.png",
+      "sourceUrl": "https://www.planet.com/apple-touch-icon.png",
+      "sha256": "40353db8147c339083d077b3c346ce862f8894506809041eb4394fe75e86b460"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "opexnews",
+    "checkedUtc": "2026-11-29T21:40:03.532Z",
+    "icon": {
+      "path": "/media/brands/publisher-opexnews-icon-0cef0e324a9a1ff0.png",
+      "sourceUrl": "https://opexnews.fr/wp-content/uploads/2026/06/cropped-favicon-opexnews-V2-192x192.png",
+      "sha256": "8638ac5880bf4c2eb5d2e79744c7979776b85ce95517fff06b9590fbf1b2367c"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-opexnews-logo-332bd0be5ad898bc.png",
+      "sourceUrl": "https://opexnews.fr/wp-content/uploads/2022/09/logo-opexnews-2026.png",
+      "sha256": "2e63c4828db80193ba45c1c6b7176c590ed6d0440705eb9d594a49557a73a50c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "c4isrnet",
+    "checkedUtc": "2026-11-29T21:40:03.585Z",
+    "icon": {
+      "path": "/media/brands/publisher-c4isrnet-icon-c29bba310f0d82e0.png",
+      "sourceUrl": "https://one.sightlinemg.com/wp-content/uploads/2026/06/favicon-c4i.png?w=192",
+      "sha256": "b41c1e92b546ebdead72521e04f6c894c4a689f1fde2c7f2b5ac85529bfddc78"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-c4isrnet-logo-cf39ef45bb2fe347.png",
+      "sourceUrl": "https://one.sightlinemg.com/wp-content/uploads/2026/06/c4isrnet-logo-white.png",
+      "sha256": "3e33a5c26c623babb6e41bdf00c3a9bac96fc3a2d76918f4c1db736340048f4d"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "il-sole-24-ore",
+    "checkedUtc": "2026-11-29T21:40:03.775Z",
+    "icon": {
+      "path": "/media/brands/publisher-il-sole-24-ore-icon-9e140afc9fa4ec2b.png",
+      "sourceUrl": "https://en.ilsole24ore.com/apple-touch-icon/apple-touch-icon-180x180.png",
+      "sha256": "936da7507cb0ff497962af8d0fa96bfb2088929b8e7c3ac190639a7ff22df736"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-il-sole-24-ore-icon-9e140afc9fa4ec2b.png",
+      "sourceUrl": "https://en.ilsole24ore.com/apple-touch-icon/apple-touch-icon-180x180.png",
+      "sha256": "936da7507cb0ff497962af8d0fa96bfb2088929b8e7c3ac190639a7ff22df736"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "defensescoop",
+    "checkedUtc": "2026-11-29T21:40:03.796Z",
+    "icon": {
+      "path": "/media/brands/publisher-defensescoop-icon-9e85368cfa6d4b10.png",
+      "sourceUrl": "https://defensescoop.com/wp-content/uploads/sites/8/2023/01/cropped-ds_favicon-2.png?w=192",
+      "sha256": "6e49941e5974f9bb4a209c1b93860320d6fa5d7ac8dfe11361e130d2ff5e0be4"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-defensescoop-logo-779eb8ee59c60103.png",
+      "sourceUrl": "https://defensescoop.com/wp-content/themes/scoopnewsgroup/dist/svg/logo-defense.svg",
+      "sha256": "59b7cd10150644a8489528facd07894cc7715f3913428373527dfb3b3900110e"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "rocket-lab",
+    "checkedUtc": "2026-11-29T21:40:03.865Z",
+    "icon": {
+      "path": "/media/brands/publisher-rocket-lab-icon-02ffd0a22dee107e.png",
+      "sourceUrl": "https://rocketlabcorp.com/touchicon.png",
+      "sha256": "b41d18f45ec8acd4c1e647f23fa2ed830b463e8689b03f0abac757e4bcafae96"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-rocket-lab-logo-872ba808d3fbd91f.png",
+      "sourceUrl": "https://rocketlabcorp.com/_resources/themes/base/production/images/admin_logo.png?m=1747131331",
+      "sha256": "666ad5eea06b1cb8dad4a8d91101938049abec6f890bb386bdf0bf34dc5d30e4"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "rocket-lab",
+    "checkedUtc": "2026-11-29T21:40:03.945Z",
+    "icon": {
+      "path": "/media/brands/competitor-rocket-lab-icon-02ffd0a22dee107e.png",
+      "sourceUrl": "https://rocketlabcorp.com/touchicon.png",
+      "sha256": "b41d18f45ec8acd4c1e647f23fa2ed830b463e8689b03f0abac757e4bcafae96"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-rocket-lab-logo-872ba808d3fbd91f.png",
+      "sourceUrl": "https://rocketlabcorp.com/_resources/themes/base/production/images/admin_logo.png?m=1747131331",
+      "sha256": "666ad5eea06b1cb8dad4a8d91101938049abec6f890bb386bdf0bf34dc5d30e4"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "xona-space-systems",
+    "checkedUtc": "2026-11-29T21:40:04.001Z",
+    "icon": {
+      "path": "/media/brands/publisher-xona-space-systems-icon-54b98ffe7a072dd9.png",
+      "sourceUrl": "https://framerusercontent.com/images/jbCmaGz8rXEwqt62et5s6v5os.png",
+      "sha256": "59f6a61b9c8e956a08662311462b8364b41423572290d5748544c596c84a86da"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-xona-space-systems-icon-54b98ffe7a072dd9.png",
+      "sourceUrl": "https://framerusercontent.com/images/jbCmaGz8rXEwqt62et5s6v5os.png",
+      "sha256": "59f6a61b9c8e956a08662311462b8364b41423572290d5748544c596c84a86da"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "saildrone",
+    "checkedUtc": "2026-11-29T21:40:04.031Z",
+    "icon": {
+      "path": "/media/brands/publisher-saildrone-icon-7b842a5eea23ebf5.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/6a268da227b7aa2e691442f5/6a47a392adbed9079daaef81_Webclip.png",
+      "sha256": "f0fa846b037f581f1acb2f5cd727a05c305a8155935fed3b57a5f4821e93fa0b"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-saildrone-icon-7b842a5eea23ebf5.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/6a268da227b7aa2e691442f5/6a47a392adbed9079daaef81_Webclip.png",
+      "sha256": "f0fa846b037f581f1acb2f5cd727a05c305a8155935fed3b57a5f4821e93fa0b"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "news-am",
+    "checkedUtc": "2026-11-29T21:40:04.167Z",
+    "icon": {
+      "path": "/media/brands/publisher-news-am-icon-9729280e5e75c9b3.png",
+      "sourceUrl": "https://news.am/favicon/news/apple-touch-icon.png",
+      "sha256": "06e4762b7092256327b3fcd5832b48ed88baaf0ed1bb5d373e007fab002d5a33"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-news-am-logo-d2b66eebf6dc1df0.png",
+      "sourceUrl": "https://news.am/logos/NewsamLarge.svg",
+      "sha256": "4d8d6a6ffbd087992a7f8de764918895873238223f307785fe16ac4384a407bf"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "gomspace",
+    "checkedUtc": "2026-11-29T21:40:04.170Z",
+    "icon": {
+      "path": "/media/brands/publisher-gomspace-icon-a4f7a33a11615d99.png",
+      "sourceUrl": "https://gomspace.com/wp-content/uploads/2026/01/cropped-Logo-Web-1-192x192.png",
+      "sha256": "686ba79391ae6be80e6f5f08b27aabc12a73315f2c5e03accb74124262537ed4"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-gomspace-logo-6505d8335ac1350a.png",
+      "sourceUrl": "https://gomspace.com/wp-content/uploads/2025/09/GomSpacelogo-LOGO_2021-White.svg",
+      "sha256": "94d250c9d76cc6c6519a62af9befcc839936d6e121265322c9f25cabead94f30"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "outer-space-today",
+    "checkedUtc": "2026-11-29T21:40:04.177Z",
+    "icon": {
+      "path": "/media/brands/publisher-outer-space-today-icon-45aa9d033c2154c4.png",
+      "sourceUrl": "https://outerspacetoday.com/apple-touch-icon.png?v=2",
+      "sha256": "79fa2d8f3d969ecf5e01e3b9a2ca2b8d98a52ab69ab4c98069bec69223971b1b"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-outer-space-today-icon-45aa9d033c2154c4.png",
+      "sourceUrl": "https://outerspacetoday.com/apple-touch-icon.png?v=2",
+      "sha256": "79fa2d8f3d969ecf5e01e3b9a2ca2b8d98a52ab69ab4c98069bec69223971b1b"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "rheinmetall",
+    "checkedUtc": "2026-11-29T21:40:04.232Z",
+    "icon": {
+      "path": "/media/brands/publisher-rheinmetall-icon-46562510677a077d.png",
+      "sourceUrl": "https://www.rheinmetall.com/favicon-32x32.png",
+      "sha256": "4c31344d22449e204866a57a428d52e87455526d41c18fa9c285ce57741163b4"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-rheinmetall-icon-46562510677a077d.png",
+      "sourceUrl": "https://www.rheinmetall.com/favicon-32x32.png",
+      "sha256": "4c31344d22449e204866a57a428d52e87455526d41c18fa9c285ce57741163b4"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "defense-news",
+    "checkedUtc": "2026-11-29T21:40:04.297Z",
+    "icon": {
+      "path": "/media/brands/publisher-defense-news-icon-bce9828e46040d8a.png",
+      "sourceUrl": "https://one.sightlinemg.com/wp-content/uploads/2026/06/favicon-def.png?w=192",
+      "sha256": "ef2238e95d30a027d8b68b638104937e9da8f1aa13b739bfd3cb415d4d9863ae"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-defense-news-logo-d525a2081bf10e48.png",
+      "sourceUrl": "https://one.sightlinemg.com/wp-content/uploads/2026/06/defensenews-logo-white.png",
+      "sha256": "697a2a70853d2a05509bb3c2b6c5eef5fc7e242eb870b0253c525d468ae3d606"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "sierra-nevada-corporation",
+    "checkedUtc": "2026-11-29T21:40:04.324Z",
+    "icon": {
+      "path": "/media/brands/publisher-sierra-nevada-corporation-icon-0d54fb4e3080fac5.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/6a71a02abe8b8dcddcd3ce81/6a7599807726e6f71b42e529_FAVICON%20LIGHT.png",
+      "sha256": "cee586d93d4fb5892ba0859b895eb0a223f9e8dbafe592ee4186a34447ff7ff5"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-sierra-nevada-corporation-icon-0d54fb4e3080fac5.png",
+      "sourceUrl": "https://cdn.prod.website-files.com/6a71a02abe8b8dcddcd3ce81/6a7599807726e6f71b42e529_FAVICON%20LIGHT.png",
+      "sha256": "cee586d93d4fb5892ba0859b895eb0a223f9e8dbafe592ee4186a34447ff7ff5"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "vantor",
+    "checkedUtc": "2026-11-29T21:40:04.376Z",
+    "icon": {
+      "path": "/media/brands/publisher-vantor-icon-98ca6e6df2804fd4.png",
+      "sourceUrl": "https://vantor.com/apple-touch-icon.png",
+      "sha256": "2cb7f03a11ab0d471511aa1b4e4a5026e53d07263cb45262ad1612cb9e0dcb74"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-vantor-icon-98ca6e6df2804fd4.png",
+      "sourceUrl": "https://vantor.com/apple-touch-icon.png",
+      "sha256": "2cb7f03a11ab0d471511aa1b4e4a5026e53d07263cb45262ad1612cb9e0dcb74"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "arab-times",
+    "checkedUtc": "2026-11-29T21:40:04.381Z",
+    "icon": {
+      "path": "/media/brands/publisher-arab-times-icon-858e5b1a0057b625.png",
+      "sourceUrl": "https://www.arabtimesonline.com/theme_arabtimes/images/favicon.png",
+      "sha256": "d912f73cc5554a749dea988bca0ee5773cdd4bbb01f972965b5cfdfa54c800bf"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-arab-times-logo-2eaccd52feb19663.png",
+      "sourceUrl": "https://www.arabtimesonline.com/theme_arabtimes/images/theme-logo.svg",
+      "sha256": "06a69602cd70518bbc1c5252db76bb14d72d131308a2152193ee90f306f89351"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "trophees-des-futures-licornes",
+    "checkedUtc": "2026-11-29T21:40:04.661Z",
+    "icon": {
+      "path": "/media/brands/publisher-trophees-des-futures-licornes-icon-f3528b354c98f277.png",
+      "sourceUrl": "https://tropheesdesfutureslicornes.fr/wp-content/uploads/2018/12/cropped-favicon-192x192.png",
+      "sha256": "a162e620f8a53f7bd6dafa5646e0bf8b52fd1fe26051c08bca687a0890ed6654"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-trophees-des-futures-licornes-logo-a2d7e76bdfc07eee.png",
+      "sourceUrl": "https://tropheesdesfutureslicornes.fr/wp-content/uploads/2019/01/logo-trophees-licornes.jpg",
+      "sha256": "a3b4267526dc4f50dfb8cdb62b77c975f4d8232337c56b9aa9bfccd88a07146c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "iceye",
+    "checkedUtc": "2026-11-29T21:40:49.156Z",
+    "icon": {
+      "path": "/media/brands/competitor-iceye-icon-39cf172cc2ea2094.png",
+      "sourceUrl": "https://www.iceye.com/hubfs/iceye-favicon_2.ico",
+      "sha256": "f200c7ff1379824a95a89bc7b43ac943a80e4305a5776481637294330128bc49"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-iceye-icon-39cf172cc2ea2094.png",
+      "sourceUrl": "https://www.iceye.com/hubfs/iceye-favicon_2.ico",
+      "sha256": "f200c7ff1379824a95a89bc7b43ac943a80e4305a5776481637294330128bc49"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "iceye",
+    "checkedUtc": "2026-11-29T21:40:49.158Z",
+    "icon": {
+      "path": "/media/brands/publisher-iceye-icon-39cf172cc2ea2094.png",
+      "sourceUrl": "https://www.iceye.com/hubfs/iceye-favicon_2.ico",
+      "sha256": "f200c7ff1379824a95a89bc7b43ac943a80e4305a5776481637294330128bc49"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-iceye-icon-39cf172cc2ea2094.png",
+      "sourceUrl": "https://www.iceye.com/hubfs/iceye-favicon_2.ico",
+      "sha256": "f200c7ff1379824a95a89bc7b43ac943a80e4305a5776481637294330128bc49"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "spire",
+    "checkedUtc": "2026-11-29T21:40:49.197Z",
+    "icon": {
+      "path": "/media/brands/competitor-spire-icon-c117150d2663c89c.png",
+      "sourceUrl": "https://spire.com/wp-content/uploads/2020/02/favicon.ico",
+      "sha256": "8e5b13ec8afda27a669e49a69379f4608575c20e27c9014d6f06ec699e0e5660"
+    },
+    "logo": {
+      "path": "/media/brands/competitor-spire-logo-83f3396dfa2330a7.png",
+      "sourceUrl": "https://spire.com/wp-content/themes/spire2021/img/spire-global-cubesat-satellite-logo.svg",
+      "sha256": "80a9c7e610f6a6c5d08b48d0a175b4651e4ffea83c2cac4ce0e4e04327cf6ed3"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "spire",
+    "checkedUtc": "2026-11-29T21:40:49.201Z",
+    "icon": {
+      "path": "/media/brands/publisher-spire-icon-c117150d2663c89c.png",
+      "sourceUrl": "https://spire.com/wp-content/uploads/2020/02/favicon.ico",
+      "sha256": "8e5b13ec8afda27a669e49a69379f4608575c20e27c9014d6f06ec699e0e5660"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-spire-logo-83f3396dfa2330a7.png",
+      "sourceUrl": "https://spire.com/wp-content/themes/spire2021/img/spire-global-cubesat-satellite-logo.svg",
+      "sha256": "80a9c7e610f6a6c5d08b48d0a175b4651e4ffea83c2cac4ce0e4e04327cf6ed3"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "linkedin",
+    "checkedUtc": "2026-11-29T21:41:29.526Z",
+    "icon": {
+      "path": "/media/brands/publisher-linkedin-icon-19b079c09197fba6.png",
+      "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca",
+      "sha256": "a2568f37443cbbce0b2783161fc90a6fba5fd02e01ab59cd02fee0366a82cba4"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-linkedin-icon-19b079c09197fba6.png",
+      "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca",
+      "sha256": "a2568f37443cbbce0b2783161fc90a6fba5fd02e01ab59cd02fee0366a82cba4"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "north-american-clean-energy",
+    "checkedUtc": "2026-11-29T21:41:29.557Z",
+    "icon": {
+      "path": "/media/brands/publisher-north-american-clean-energy-icon-7407e962c02d5030.png",
+      "sourceUrl": "https://www.nacleanenergy.com/img/favicon.ico",
+      "sha256": "af9f9a7df2adba65f70ee346ec11dacd0ede75f1fd01341e718e7fcde6e0dc66"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-north-american-clean-energy-icon-7407e962c02d5030.png",
+      "sourceUrl": "https://www.nacleanenergy.com/img/favicon.ico",
+      "sha256": "af9f9a7df2adba65f70ee346ec11dacd0ede75f1fd01341e718e7fcde6e0dc66"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "reuters",
+    "checkedUtc": "2026-11-29T21:41:29.564Z",
+    "icon": {
+      "path": "/media/brands/publisher-reuters-icon-821bc756e59ef504.png",
+      "sourceUrl": "https://www.reuters.com/favicon.ico",
+      "sha256": "be5166f4987693c09411c1659b0e53cc72c82a1d3e445357136c268532b3aabb"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-reuters-icon-821bc756e59ef504.png",
+      "sourceUrl": "https://www.reuters.com/favicon.ico",
+      "sha256": "be5166f4987693c09411c1659b0e53cc72c82a1d3e445357136c268532b3aabb"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "bloomberg",
+    "checkedUtc": "2026-11-29T21:41:29.588Z",
+    "icon": {
+      "path": "/media/brands/publisher-bloomberg-icon-fd1ace0f3033ff03.png",
+      "sourceUrl": "https://www.bloomberg.com/favicon.ico",
+      "sha256": "b9f29b69694b7b1cbeeff5032aa0dc0f2bfbc22930b3240a82984a3aa44d4c98"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-bloomberg-icon-fd1ace0f3033ff03.png",
+      "sourceUrl": "https://www.bloomberg.com/favicon.ico",
+      "sha256": "b9f29b69694b7b1cbeeff5032aa0dc0f2bfbc22930b3240a82984a3aa44d4c98"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "ein-news",
+    "checkedUtc": "2026-11-29T21:41:29.680Z",
+    "icon": {
+      "path": "/media/brands/publisher-ein-news-icon-15f78250c7f419a4.png",
+      "sourceUrl": "https://semiconductors.einnews.com/favicon.ico",
+      "sha256": "db3b560dfdb14906752ab3b1b160c0b3cce287467e012074e88ae031f826292a"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-ein-news-icon-15f78250c7f419a4.png",
+      "sourceUrl": "https://semiconductors.einnews.com/favicon.ico",
+      "sha256": "db3b560dfdb14906752ab3b1b160c0b3cce287467e012074e88ae031f826292a"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "prime-minister-of-canada",
+    "checkedUtc": "2026-11-29T21:41:29.742Z",
+    "icon": {
+      "path": "/media/brands/publisher-prime-minister-of-canada-icon-5ff92e52761cc0c0.png",
+      "sourceUrl": "https://www.pm.gc.ca/themes/pm_theme/favicon.ico",
+      "sha256": "5cc94fd44696dde55a704f271904d07aa13ca4216a4a6895fe3da76e1bbf29e8"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-prime-minister-of-canada-icon-5ff92e52761cc0c0.png",
+      "sourceUrl": "https://www.pm.gc.ca/themes/pm_theme/favicon.ico",
+      "sha256": "5cc94fd44696dde55a704f271904d07aa13ca4216a4a6895fe3da76e1bbf29e8"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "msn",
+    "checkedUtc": "2026-11-29T21:41:29.864Z",
+    "icon": {
+      "path": "/media/brands/publisher-msn-icon-855f6b5eea22a22f.png",
+      "sourceUrl": "https://www.msn.com/favicon.ico",
+      "sha256": "0faeb2a21f30b2389103e59b42c2971c4993cee84572bf116242535956093224"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-msn-icon-855f6b5eea22a22f.png",
+      "sourceUrl": "https://www.msn.com/favicon.ico",
+      "sha256": "0faeb2a21f30b2389103e59b42c2971c4993cee84572bf116242535956093224"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "cnn",
+    "checkedUtc": "2026-11-29T21:41:29.869Z",
+    "icon": {
+      "path": "/media/brands/publisher-cnn-icon-0cf453fe1114b59f.png",
+      "sourceUrl": "https://www.cnn.com/favicon.ico",
+      "sha256": "1df0aebc010a4c55d08c290bf5df2f3314bfe3f1889225aa3c004aff01616bbf"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-cnn-icon-0cf453fe1114b59f.png",
+      "sourceUrl": "https://www.cnn.com/favicon.ico",
+      "sha256": "1df0aebc010a4c55d08c290bf5df2f3314bfe3f1889225aa3c004aff01616bbf"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "times-online-business",
+    "checkedUtc": "2026-11-29T21:41:29.917Z",
+    "icon": {
+      "path": "/media/brands/publisher-times-online-business-icon-5edaae9b54059068.png",
+      "sourceUrl": "https://www.times-online.com/content/tncms/site/icon.ico",
+      "sha256": "d2f178571971b2756cce6fff364b582774c71ca2b13dc07b6bd0fe13a3e4889f"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-times-online-business-icon-5edaae9b54059068.png",
+      "sourceUrl": "https://www.times-online.com/content/tncms/site/icon.ico",
+      "sha256": "d2f178571971b2756cce6fff364b582774c71ca2b13dc07b6bd0fe13a3e4889f"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "next-gazeta-pl",
+    "checkedUtc": "2026-11-29T21:41:29.943Z",
+    "icon": {
+      "path": "/media/brands/publisher-next-gazeta-pl-icon-863e76c898d82e75.png",
+      "sourceUrl": "https://next.gazeta.pl/img/gazeta.ico?v=1",
+      "sha256": "04e0286804e9e1fa4ae7697ca3a6531cb939ae12220fa83fe94922e8849b7156"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-next-gazeta-pl-icon-863e76c898d82e75.png",
+      "sourceUrl": "https://next.gazeta.pl/img/gazeta.ico?v=1",
+      "sha256": "04e0286804e9e1fa4ae7697ca3a6531cb939ae12220fa83fe94922e8849b7156"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "cbs-news",
+    "checkedUtc": "2026-11-29T21:45:36.736Z",
+    "icon": {
+      "path": "/media/brands/publisher-cbs-news-icon-27511f86d806a498.png",
+      "sourceUrl": "https://www.cbsnews.com/fly/bundles/cbsnewscore/icons/icon-192x192.png",
+      "sha256": "01b5e671a5c7b306fac1fe4ce27d9208007ef4b9a31c187e99d790d4185cc924"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-cbs-news-icon-27511f86d806a498.png",
+      "sourceUrl": "https://www.cbsnews.com/fly/bundles/cbsnewscore/icons/icon-192x192.png",
+      "sha256": "01b5e671a5c7b306fac1fe4ce27d9208007ef4b9a31c187e99d790d4185cc924"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "the-guardian",
+    "checkedUtc": "2026-11-29T21:45:36.740Z",
+    "icon": {
+      "path": "/media/brands/publisher-the-guardian-icon-6df36ad9a79866d4.png",
+      "sourceUrl": "https://assets.guim.co.uk/static/frontend/icons/homescreen/apple-touch-icon.svg",
+      "sha256": "7bca1837d1d91fdf4d9ec91a1f302e81b55a558a9d7a6a7ebb3e7602a5dc9903"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-the-guardian-icon-6df36ad9a79866d4.png",
+      "sourceUrl": "https://assets.guim.co.uk/static/frontend/icons/homescreen/apple-touch-icon.svg",
+      "sha256": "7bca1837d1d91fdf4d9ec91a1f302e81b55a558a9d7a6a7ebb3e7602a5dc9903"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "the-next-web",
+    "checkedUtc": "2026-11-29T21:45:36.741Z",
+    "icon": {
+      "path": "/media/brands/publisher-the-next-web-icon-742e7327dd3b892e.png",
+      "sourceUrl": "https://static.thenextweb.com/assets/img/favicon/apple-touch-icon-57x57.png",
+      "sha256": "158f8e5ffd41037a07ae4d637789a66cb2464c5b27fb223d89aa73c15097bdb0"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-the-next-web-icon-742e7327dd3b892e.png",
+      "sourceUrl": "https://static.thenextweb.com/assets/img/favicon/apple-touch-icon-57x57.png",
+      "sha256": "158f8e5ffd41037a07ae4d637789a66cb2464c5b27fb223d89aa73c15097bdb0"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "tech-times",
+    "checkedUtc": "2026-11-29T21:45:36.790Z",
+    "icon": {
+      "path": "/media/brands/publisher-tech-times-icon-ed0960c2e62ac119.png",
+      "sourceUrl": "https://g.techtimes.com/themes/favicons/apple-touch-icon.png",
+      "sha256": "a1ecb08099e5f243d65579969fae277fa164cd6d43a3bc35a64f024b50c09bc4"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-tech-times-icon-ed0960c2e62ac119.png",
+      "sourceUrl": "https://g.techtimes.com/themes/favicons/apple-touch-icon.png",
+      "sha256": "a1ecb08099e5f243d65579969fae277fa164cd6d43a3bc35a64f024b50c09bc4"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "pr-newswire",
+    "checkedUtc": "2026-11-29T21:45:36.792Z",
+    "icon": {
+      "path": "/media/brands/publisher-pr-newswire-icon-eb38b6618792d4d3.png",
+      "sourceUrl": "https://www.prnewswire.com/content/dam/prnewswire/icons/2019-Q4-PRN-Icon-32-32.png",
+      "sha256": "7e7a35c5557f1c44edcd53141d8a6fd27d38da555689a7f1b194d5472ef93aec"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-pr-newswire-icon-eb38b6618792d4d3.png",
+      "sourceUrl": "https://www.prnewswire.com/content/dam/prnewswire/icons/2019-Q4-PRN-Icon-32-32.png",
+      "sha256": "7e7a35c5557f1c44edcd53141d8a6fd27d38da555689a7f1b194d5472ef93aec"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "spacetech-gulf",
+    "checkedUtc": "2026-11-29T21:45:37.072Z",
+    "icon": {
+      "path": "/media/brands/publisher-spacetech-gulf-icon-133ef1480445aaec.png",
+      "sourceUrl": "https://spacetech-gulf.com/wp-content/uploads/2023/04/cropped-Spacetech-in-Gulf-01-192x192.png",
+      "sha256": "0652d3b77d63c6fe7e71ad64482ff8233e95c24d9c8e8ae7101b3ab50d485cfb"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-spacetech-gulf-icon-133ef1480445aaec.png",
+      "sourceUrl": "https://spacetech-gulf.com/wp-content/uploads/2023/04/cropped-Spacetech-in-Gulf-01-192x192.png",
+      "sha256": "0652d3b77d63c6fe7e71ad64482ff8233e95c24d9c8e8ae7101b3ab50d485cfb"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "business-wire",
+    "checkedUtc": "2026-11-29T21:45:56.286Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-business-wire-logo-3b022500ef2b92ad.png",
+      "sourceUrl": "https://d1syadtv5cx0g6.cloudfront.net/website/3355166918_business-wire.svg",
+      "sha256": "1c0fe14d3b2a6343837cfbc632fb15f45daea31acad8980c9e475c2968348d4c"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "competitor",
+    "id": "bae",
+    "checkedUtc": "2026-11-29T21:45:56.515Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/competitor-bae-logo-11de3136e48b0284.png",
+      "sourceUrl": "https://www.baesystems.com/.resources/bae-systems/themes/bae-systems-theme/libs/img/logo-red.svg",
+      "sha256": "fa26909acbbfb9b30e58532c4465b6e75bfef8670ea7a2d859e6d0d7b26894c5"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "philippine-news-agency",
+    "checkedUtc": "2026-11-29T21:45:56.967Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-philippine-news-agency-logo-49ab948759392a7b.png",
+      "sourceUrl": "https://nib.gov.ph/wp-content/uploads/2023/03/pna_logo.jpg",
+      "sha256": "fd6b4f3fb704013dcf73992976e28e2c35f8181628b16ceb4aea2f218558d782"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "bae-systems",
+    "checkedUtc": "2026-11-29T21:45:57.609Z",
+    "icon": null,
+    "logo": {
+      "path": "/media/brands/publisher-bae-systems-logo-11de3136e48b0284.png",
+      "sourceUrl": "https://www.baesystems.com/.resources/bae-systems/themes/bae-systems-theme/libs/img/logo-red.svg",
+      "sha256": "fa26909acbbfb9b30e58532c4465b6e75bfef8670ea7a2d859e6d0d7b26894c5"
+    },
+    "logoKind": "official"
+  },
+  {
+    "entity": "publisher",
+    "id": "leonardo",
+    "checkedUtc": "2026-11-29T21:47:33.744Z",
+    "icon": {
+      "path": "/media/brands/publisher-leonardo-icon-9dd2d919c9a0af28.png",
+      "sourceUrl": "https://www.leonardo.com/o/leonardo-restyle-theme/images/favicon.ico",
+      "sha256": "36afe43c63c4100274a3935caadd81aae098d18d727bfa7b77e4836e01b7cc2e"
+    },
+    "logo": {
+      "path": "/media/brands/publisher-leonardo-logo-77bdc37704f94d85.png",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Logo_Leonardo.svg",
+      "sha256": "0f9a80bcc096a81aeb7c9a1773f3bd29f24c4e5bd8932de7942f1b37cf7e4fa3"
+    },
+    "logoKind": "official"
+  }
+]

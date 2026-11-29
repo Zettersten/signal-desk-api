@@ -38,6 +38,7 @@ if (!string.IsNullOrWhiteSpace(builder.Configuration["APPLICATIONINSIGHTS_CONNEC
     }
 }
 builder.Services.AddSingleton<CatalogStore>();
+builder.Services.AddSingleton<ProfileEnrichment>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AiLedger>();
 builder.Services.AddSingleton<AiServiceCatalog>();
@@ -112,6 +113,16 @@ if (database.Configured && (database.LocalSqlite || desk.InitializeDatabase || i
 if (initializeOnly)
 {
     if (!database.Configured) throw new InvalidOperationException("Configure a database before initializing it.");
+    return;
+}
+var enrichmentIndex = Array.IndexOf(args, "--enrich-profiles");
+if (enrichmentIndex >= 0)
+{
+    if (enrichmentIndex + 1 >= args.Length) throw new InvalidOperationException("Supply an enrichment manifest path.");
+    var json = await File.ReadAllTextAsync(args[enrichmentIndex + 1]);
+    var result = await app.Services.GetRequiredService<ProfileEnrichment>().ImportAsync(json,
+        args.Contains("--apply", StringComparer.Ordinal), CancellationToken.None);
+    Console.WriteLine(SignalDesk.Api.Contracts.Wire.Encode(result));
     return;
 }
 if (database.Configured && !await app.Services.GetRequiredService<DatabaseReadiness>().CheckAsync(CancellationToken.None))

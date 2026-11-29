@@ -20,6 +20,23 @@ Set `Desk__EnableCollectors=false` in Azure Environment variables, apply, and le
 
 ## Verification
 
+### Audited profile enrichment
+
+The local research tools fetch public pages with bounded concurrency, retain raw captures under Git-ignored `artifacts/profile-research/`, and produce reviewed manifests under `data/research/`. Brand images are decoded/rasterized locally and stored with source URLs and SHA-256 hashes. Captcha/access-denied pages are recorded as restrictions rather than evidence. Manually reviewed overrides in `scripts/profile-assets.ts` exclude sponsor logos and article illustrations.
+
+Deploy the code, additive `ProfileResearch` migrations, and static media before importing. With the authenticated Fly CLI and a local Debug build:
+
+```sh
+bun scripts/verify-profile-enrichment.ts
+bun scripts/apply-profile-enrichment.ts
+bun scripts/apply-profile-enrichment.ts --apply
+SIGNAL_DESK_API_URL=https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net bun scripts/verify-profile-enrichment.ts
+```
+
+The first import command is a dry run. `--apply` updates the exact production identity set in one transaction under the publication advisory lock. Each changed profile gets a `ProfileRevisions` before/after record and manifest hash. Repeating an identical batch is a no-op; changing an applied batch ID's content or overwriting newer research fails. Existing reviewed facts, current financial values and activities are retained. Collection approvals, schedules and source host permissions stay under the source configuration workflow.
+
+Use a new batch ID for later research updates. Review source dates and current ownership before publishing; do not populate unknown financials or legal incorporation dates with estimates. Evidence-based analysis is timestamped and does not claim independent product-performance validation. For a data rollback, inspect `ProfileRevisions.BeforeJson` and create a separately audited correction rather than reverting unrelated signals or collection state.
+
 Base URL: `https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net`.
 
 ```sh

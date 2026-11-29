@@ -17,6 +17,7 @@ public class DeskDb(DbContextOptions options) : DbContext(options)
     public DbSet<SearchHitRow> SearchHits => Set<SearchHitRow>();
     public DbSet<CollectionRun> Runs => Set<CollectionRun>();
     public DbSet<JobRecord> Jobs => Set<JobRecord>();
+    public DbSet<ProfileRevision> ProfileRevisions => Set<ProfileRevision>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {

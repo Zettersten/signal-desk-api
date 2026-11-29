@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129210132_CollectionReliability";
+    public override string LastMigrationId => "20261129214734_ProfileResearch";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -342,6 +342,43 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Facts");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.ProfileRevision", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("AfterJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("AppliedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("BatchId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("BeforeJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Entity")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("EntityId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ManifestSha256")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("ProfileRevisions");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.PublisherRow", b =>

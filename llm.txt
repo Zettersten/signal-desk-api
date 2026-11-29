@@ -23,6 +23,9 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 
 ## Core concepts
 - Publisher: a news outlet, such as `spacenews`. Has topics and a website.
+- Qualified profiles include `research`: as-of date, source URLs/excerpts, access limitations, operating status, analyst interpretation and brand provenance. Publishers also expose `kind`, `overview`, `topics` and `collectionNotes`. Distributor, platform and company sources are not independent newsrooms.
+- Competitor capabilities include `sourceUrl` and `verifiedUtc`. `Watch` denotes a roadmap, historical capability or capability needing confirmation. Check `research.operatingStatus` before treating a historical entity as an active competitor.
+- `logo` and `icon` are API-relative media paths. Resolve them against the API origin. `logoKind: "sample"` means illustrative initials rather than an official logo. Missing financial values are unknown, not zero.
 - Source: a publisher's collection route. `kind` is `search` (Perplexity discovery) or `rss` (a verified feed URL).
 - Run: one collection pass for one source. Has a `state`, a `step`, and counts.
 - Signal: a published, attributed statement about a competitor. Each one links to source paragraphs (`paragraphs[].id`).

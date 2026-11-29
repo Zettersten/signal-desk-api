@@ -29,6 +29,14 @@ Signal categories are stable: RF Analytics, Spectrum & GNSS, Earth Observation, 
 
 The live watchlist includes 17 companies, including adjacent space-domain-awareness and defense-platform providers LeoLabs, Anduril, Vyoma, Viasat and AST SpaceMobile. New entries start with evidence-pending profiles; reviewed reporting supplies their activity. Government-wide developments without a supported company association remain available as discoveries and review evidence.
 
+## Profile research
+
+All 17 competitor and 98 publisher profiles have a dated qualification package in `data/research/profile-enrichment.json`. Competitor capabilities cite source URLs and review dates. `research` records operating status, competitive relationship, analyst assessment, evidence excerpts/hashes, access limitations and brand provenance. Publisher profiles include `kind`, `overview`, `topics` and `collectionNotes`. Logos and icons are served locally under `/media/brands/`; `logoKind: "sample"` explicitly identifies an illustrative fallback.
+
+The research corrects historical ownership and operating status, including Aurora Insight's transfer to HawkEye 360, Kleos's bankruptcy, and Spire's maritime divestiture. Financial values are period-specific where verified; unknown values remain empty.
+
+Local tools: `scripts/research-profiles.ts`, `scripts/profile-assets.ts`, `scripts/build-profile-enrichment.ts`, and `scripts/verify-profile-enrichment.ts`. Follow the audited import procedure in [OPERATIONS.md](OPERATIONS.md). Research is a dated snapshot; source claims and analyst interpretation remain distinguishable.
+
 ## Collection
 
 The scheduler checks approved sources every minute. Each source has `intervalMinutes`, `lookbackDays`, and `maxDocumentsPerRun`. [The initial source set](data/collection-sources.json) combines direct competitor news feeds, source-scoped search, government space/defense news, and agency reporting.

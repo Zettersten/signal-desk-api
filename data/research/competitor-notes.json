@@ -1,0 +1,215 @@
+[
+  {
+    "id":"airbus","website":"https://www.airbus.com","operatingStatus":"Active diversified aerospace and defence group","relationship":"Sovereign-system supplier and adjacent intelligence competitor",
+    "overview":"Airbus supplies satellite platforms, payloads, ground systems and intelligence services across optical and radar Earth observation, secure communications and military SIGINT. Its CERES participation is directly relevant to space-based RF detection; its sovereign-system and imagery businesses compete for adjacent intelligence budgets. Evaluate Airbus Defence and Space programmes separately from the group's commercial aircraft business.",
+    "implications":"Track sovereign SIGINT procurements, IRIS and other imagery programmes, sensor-to-ground integration, and secure connectivity partnerships. A government-owned constellation is a different commercial model from subscription RF data.",
+    "gaps":["No independently validated current CERES sensitivity or geolocation accuracy in this review.","Group financials are not a proxy for the size of its RF-intelligence business."],
+    "sources":["evidence-airbus-military","evidence-airbus-space"],
+    "capabilities":[
+      ["CERES space-based SIGINT","RF Analytics","Core offering","Airbus describes the French CERES system as detecting and geolocating emissions from communications systems and radars. This is a sovereign military system, not a general commercial RF-data service.","evidence-airbus-military"],
+      ["Optical and radar Earth observation","Earth Observation","Core offering","Military programmes include CSO optical reconnaissance and SARah radar observation, complemented by commercial geospatial imagery offerings.","evidence-airbus-military"],
+      ["Secure military satellite communications","Space Infrastructure","Core offering","Military SATCOM portfolio includes Skynet, Syracuse IV, SATCOMBw and SPAINSAT NG programmes and associated ground/network services.","evidence-airbus-military"],
+      ["End-to-end sovereign systems","Space Infrastructure","Core offering","Offers satellite and ground-station systems plus services supporting customer-operated observation and communication capabilities.","evidence-airbus-space"]
+    ]
+  },
+  {
+    "id":"anduril","website":"https://www.anduril.com","operatingStatus":"Active defence-technology company","relationship":"Autonomy, sensor-fusion and space-domain platform competitor/partner",
+    "overview":"Anduril develops autonomous defence systems and the Lattice software platform. Its space portfolio combines battle management, resilient mesh communications, edge computing and modular sensors. Its published space roadmap includes rendezvous/proximity operations and space-domain-awareness demonstrations with spacecraft partners; announced demonstrations should not be treated as proven operational services.",
+    "implications":"Watch Lattice's role as a customer-facing integration layer for RF and other intelligence feeds, government network modernisation, and the transition of space payload demonstrations into programmes of record.",
+    "gaps":["Published 2026 demonstration targets do not establish successful completion.","No verified commercial wide-area RF-geolocation constellation or service-level performance identified."],
+    "sources":["evidence-anduril-space","evidence-anduril-ssn"],
+    "capabilities":[
+      ["Lattice battle management and data fusion","Space Domain Awareness","Core offering","Space offering describes autonomous management of sensor data, tasking, edge fusion and battle-management workflows.","evidence-anduril-space"],
+      ["Resilient sensor-network transport","Space Infrastructure","Core offering","Anduril reports a Space Surveillance Network programme-of-record award for Lattice mesh-network modernisation. Contract ceiling is not realised revenue.","evidence-anduril-ssn"],
+      ["Modular space payloads","Space Infrastructure","Watch","Markets mission-compute, payload-power and long-wave infrared sensor modules for space surveillance, RPO and missile-defence applications.","evidence-anduril-space"],
+      ["Autonomous orbital operations demonstrations","Space Domain Awareness","Watch","Published partner missions include Impulse Space GEO RPO and LEO/high-energy-orbit sensor demonstrations with Apex and Argo. Completion was not established in this audit.","evidence-anduril-space"]
+    ]
+  },
+  {
+    "id":"ast-spacemobile","website":"https://ast-science.com","operatingStatus":"Active satellite-network developer and operator","relationship":"Adjacent communications infrastructure and government-space participant",
+    "overview":"AST SpaceMobile develops BlueBird satellites and a space-based cellular broadband network designed to connect ordinary mobile phones through mobile-network-operator partnerships. Its main competitive relevance is satellite RF infrastructure, spectrum and government connectivity rather than passive RF intelligence. Global coverage claims describe the intended network, not an independently verified everywhere-available service.",
+    "implications":"Monitor spectrum coordination, large deployable-array manufacturing, operator partnerships, government mission use and network deployment milestones.",
+    "gaps":["Country-specific commercial service availability and licensed spectrum must be checked independently.","No passive RF-geolocation product verified in this review."],
+    "sources":["competitor-ast-spacemobile","evidence-ast-mission"],
+    "capabilities":[
+      ["Direct-to-device cellular broadband","Space Infrastructure","Watch","BlueBird architecture is designed for broadband connectivity to standard smartphones without specialised handset hardware.","competitor-ast-spacemobile"],
+      ["Mobile-operator network integration","Space Infrastructure","Core offering","Company describes integration with terrestrial mobile infrastructure through operator partnerships.","competitor-ast-spacemobile"],
+      ["Remote and government connectivity use cases","Space Infrastructure","Watch","Markets emergency-response, defence, maritime and aviation connectivity applications; individual service availability is deployment- and jurisdiction-dependent.","evidence-ast-mission"]
+    ]
+  },
+  {
+    "id":"aurora","website":"https://www.he360.com","operatingStatus":"Historical business; RF Solutions acquired by HawkEye 360 in December 2023","relationship":"HawkEye 360 acquired capability; not an independent competitor",
+    "overview":"Aurora Insight's spectrum-mapping business became Maxar Intelligence's RF Solutions unit after Maxar's January 2023 acquisition. HawkEye 360 announced the acquisition of RF Solutions on December 18, 2023, including two RF satellites, scanning intellectual property and a multi-year RF archive. This record is retained for historical provenance and acquisition tracking, not as an active independent competitor.",
+    "implications":"Treat historical Aurora references as acquired capability lineage. Avoid attributing Aurora's former RF assets to today's Vantor/Maxar imagery business or counting them as an external competitor.",
+    "gaps":["Historical acquisition specifications do not establish the present health or availability of individual satellites.","No current standalone Aurora brand/logo was verified."],
+    "sources":["evidence-aurora-acquisition"],
+    "capabilities":[
+      ["Historical wideband spectrum scanning","Spectrum & GNSS","Watch","Acquisition announcement describes regional active-frequency mapping and scanning across gigahertz of bandwidth. Capability transferred to HawkEye 360.","evidence-aurora-acquisition"],
+      ["Acquired RF satellites and archive","RF Analytics","Watch","HawkEye 360 reported acquiring Charlie and Delta and historical RF collections spanning 1.4–40 GHz. These are December 2023 acquisition facts, not a current constellation inventory.","evidence-aurora-acquisition"]
+    ]
+  },
+  {
+    "id":"bae","website":"https://www.baesystems.com","operatingStatus":"Active diversified defence group","relationship":"Direct RF/sensor-system and adjacent sovereign intelligence competitor",
+    "overview":"BAE Systems supplies defence electronics, electronic warfare, mission systems and space capabilities. Its Azalea programme is described as a multi-sensor low-Earth-orbit system combining RF and radar data with onboard processing. The corporate site blocked direct retrieval during this audit; Azalea's current operational availability is therefore not asserted.",
+    "implications":"Track Azalea RF mapping, electronic-warfare sensing, sovereign mission integration and government contracts. Separate proposed payload capability from demonstrated operational performance.",
+    "gaps":["Direct website access was blocked; product descriptions below rely on indexed official material.","Current Azalea deployment, coverage, latency and customer service availability require direct confirmation."],
+    "sources":["search-bae-space"],
+    "capabilities":[
+      ["Azalea RF mapping","RF Analytics","Watch","Indexed official product description says Azalea will collect RF and radar data and analyse it with onboard machine learning and edge processors. Current service availability is unverified.","search-bae-space"],
+      ["Multi-sensor space intelligence","Space Infrastructure","Watch","Official indexed space brochure describes a multi-role satellite programme with RF capability. Treat this as programme scope rather than verified constellation performance.","search-bae-space"],
+      ["Space signal processing","Spectrum & GNSS","Watch","Official indexed material describes waveforms, antennas, electronics, digital signal processing and analytics for space applications.","search-bae-space"]
+    ]
+  },
+  {
+    "id":"blacksky","website":"https://blacksky.com","operatingStatus":"Active public space-intelligence company","relationship":"Imagery competitor expanding into RF and multi-source analytics",
+    "overview":"BlackSky combines a proprietary optical imaging constellation with the Spectra tasking and analytics platform for tactical ISR, monitoring and sovereign missions. Its November 2026 acquisition of EpochGeo adds AI/ML, RF/signals and multi-source analytics expertise. The acquisition establishes an analytics expansion; it does not establish ownership of a dedicated RF-collection constellation.",
+    "implications":"Watch imagery-to-RF fusion, Assured subscription wins, sovereign systems and integration of EpochGeo into existing government workflows. This is a material convergence between imagery and RF analytics.",
+    "gaps":["End-to-end latency and revisit vary by tasking location and service agreement.","EpochGeo integration is planned across the portfolio; completion is not established."],
+    "sources":["competitor-blacksky","evidence-blacksky-technology","evidence-blacksky-epochgeo","evidence-blacksky-results"],
+    "financials":[["Revenue","USD 42.8M","Q3 2026","Company-reported quarterly revenue; not annual revenue.","evidence-blacksky-results"],["Earnings","USD 18.5M","Q3 2026 net income","Company-reported net income includes derivative valuation effects; not operating cash flow.","evidence-blacksky-results"]],
+    "capabilities":[
+      ["Time-diverse optical ISR","Earth Observation","Core offering","Company operates and tasks optical satellites for repeated collection over areas of interest; Gen-3 expands its high-resolution imaging offer.","evidence-blacksky-technology"],
+      ["Spectra tasking and analytics","Earth Observation","Core offering","Spectra combines constellation tasking, imagery delivery and automated analysis in customer workflows.","competitor-blacksky"],
+      ["RF/signals and multi-source fusion","RF Analytics","Watch","EpochGeo acquisition adds AI-enabled RF, signals-intelligence and multi-source analytics; BlackSky says it plans portfolio-wide integration.","evidence-blacksky-epochgeo"],
+      ["Assured and sovereign mission access","Space Infrastructure","Core offering","Offers priority tasking capacity and sovereign mission solutions alongside on-demand imagery access.","competitor-blacksky"]
+    ]
+  },
+  {
+    "id":"ghgsat","website":"https://www.ghgsat.com","operatingStatus":"Active emissions-monitoring company","relationship":"Adjacent specialised sensing and analytics provider",
+    "overview":"GHGSat supplies facility-level greenhouse-gas intelligence using satellite and aircraft measurements. Its core sensing is short-wave infrared spectroscopy rather than passive RF interception. Its commercial differentiation centres on targeted methane detection, quantified emissions and analytics delivery to industrial and government users.",
+    "implications":"Relevant for specialised sensing business models, government data procurement, verification workflows and industrial-market expansion; not a direct SIGINT substitute.",
+    "gaps":["Detection thresholds depend on conditions and methodology; vendor thresholds are not universal guarantees.","Private-company valuation and current financial results were not established."],
+    "sources":["competitor-ghgsat","evidence-ghgsat-technology"],
+    "capabilities":[
+      ["Facility-level satellite methane sensing","Earth Observation","Core offering","Uses a patented Fabry-Pérot short-wave infrared imaging spectrometer and atmospheric analysis to identify and quantify methane emissions.","evidence-ghgsat-technology"],
+      ["Targeted airborne emissions monitoring","Earth Observation","Core offering","Aircraft measurements complement satellite observations for source localisation and mitigation verification.","competitor-ghgsat"],
+      ["SPECTRA analytics and API delivery","Earth Observation","Core offering","SPECTRA integrates satellite, airborne and selected third-party observations for facility analysis, reporting and API-based workflows.","evidence-ghgsat-technology"]
+    ]
+  },
+  {
+    "id":"iceye","website":"https://www.iceye.com","operatingStatus":"Active SAR and sovereign-intelligence provider","relationship":"Adjacent all-weather sensing competitor and potential RF tip-and-cue partner",
+    "overview":"ICEYE builds and operates synthetic-aperture-radar satellites, sells SAR data and sovereign ISR systems, and supplies observed catastrophe intelligence. Its November 2026 Gen5 announcement targets finer-resolution imaging and future onboard AI functions. Current product pages, announced specifications and future service rollout must be distinguished.",
+    "implications":"Watch sovereign constellation sales, tactical ground access, onboard processing and SAR/RF fusion. SAR provides complementary all-weather imaging but competes for defence intelligence spending.",
+    "gaps":["Gen5's finest quoted resolution is subject to ITU rules and customer configuration.","AI-ready hardware does not establish deployment of every advertised future inference function."],
+    "sources":["competitor-iceye","evidence-iceye-gen5","evidence-iceye-sovereign"],
+    "capabilities":[
+      ["All-weather SAR imagery","Earth Observation","Core offering","Operates a radar-imaging constellation providing day/night observation independent of cloud illumination conditions.","competitor-iceye"],
+      ["Sovereign ISR systems and tactical access","Space Infrastructure","Core offering","Offers satellites, software, ground segments and training for government-operated systems; ISR Cell is marketed as a deployable collection-to-intelligence unit.","evidence-iceye-sovereign"],
+      ["Gen5 finer-resolution and AI roadmap","Earth Observation","Watch","November 16 release quotes up to 11 cm government imagery subject to ITU compliance and 16 cm at 1,200 MHz; onboard AI functions are described as evolving over time.","evidence-iceye-gen5"],
+      ["Flood and catastrophe intelligence","Earth Observation","Core offering","Delivers observed flood extent/depth and other disaster-impact products to governments and insurance users.","competitor-iceye"]
+    ]
+  },
+  {
+    "id":"kleos","website":"https://kleos.space","operatingStatus":"Historical bankrupt operator; current service not verified","relationship":"Historical direct RF-geolocation competitor",
+    "overview":"Kleos Space developed satellite-based RF geolocation for defence, maritime and commercial users. It announced bankruptcy in 2023 after financing difficulties. Its website returned a site-not-configured response in this audit. The record is retained for historical market and asset lineage; no current operational service is asserted.",
+    "implications":"Monitor only substantiated asset transfers or successor operations. Do not count historical launches, sales plans or constellation targets as active competitive capacity.",
+    "gaps":["No current standalone operating service or successor ownership established.","Historic asset and satellite status has not been revalidated."],
+    "sources":["evidence-kleos-bankruptcy","competitor-kleos"],
+    "capabilities":[
+      ["Historical space-based RF geolocation","RF Analytics","Watch","Historical business focused on locating RF emitters from satellite clusters. Capability is recorded as historical, not available service.","evidence-kleos-bankruptcy"],
+      ["Historical maritime/security intelligence","Maritime Analytics","Watch","Former market proposition served defence and commercial users with RF-derived activity intelligence; current delivery is unverified.","evidence-kleos-bankruptcy"]
+    ]
+  },
+  {
+    "id":"leolabs","website":"https://leolabs.space","operatingStatus":"Active radar and orbital-intelligence provider","relationship":"Space-domain-awareness competitor and complementary sensor provider",
+    "overview":"LeoLabs operates ground-based radar infrastructure and a cloud-based orbital-intelligence platform for detecting, tracking and characterising objects in low Earth orbit. It serves satellite operators and government security users. Its November 2026 FishEye acquisition expands radar engineering and missile-warning/tracking expertise.",
+    "implications":"Track government SDA subscriptions, radar deployment, manoeuvre/threat analytics and expansion into missile-warning missions. Its ground-radar collection is distinct from space-based RF emitter geolocation.",
+    "gaps":["Vendor catalog completeness and tracking accuracy were not independently benchmarked.","Conditional government financing is not cash received, revenue or equity valuation."],
+    "sources":["competitor-leolabs","evidence-leolabs-fisheye"],
+    "capabilities":[
+      ["Ground-radar orbital tracking","Space Domain Awareness","Core offering","Radar network supports persistent detection and tracking of LEO objects and activity.","competitor-leolabs"],
+      ["Orbital catalog and threat alerts","Space Domain Awareness","Core offering","Cloud platform provides object information, operational insights and alerts for government and commercial users.","competitor-leolabs"],
+      ["Collision and mission operations support","Space Domain Awareness","Core offering","Supports post-launch operations, collision avoidance and manoeuvre workflows.","competitor-leolabs"],
+      ["Missile-warning radar expansion","Space Domain Awareness","Watch","FishEye acquisition adds engineering and software expertise intended to accelerate next-generation radars for missile warning and tracking.","evidence-leolabs-fisheye"]
+    ]
+  },
+  {
+    "id":"planet","website":"https://www.planet.com","operatingStatus":"Active public Earth-observation company","relationship":"Adjacent imagery, monitoring and analytics competitor",
+    "overview":"Planet combines broad-area optical satellite monitoring, high-resolution tasking, historical imagery and derived-data products with a cloud platform. Its offering spans government intelligence, mapping, environmental monitoring and commercial operations. Optical imagery complements RF observations; advertised temporal coverage is not an all-weather guarantee.",
+    "implications":"Watch sovereign capacity agreements, high-resolution tasking, automated change detection and analytics packaging. Compare data-access models and customer workflow integration rather than treating optical and RF collection as interchangeable.",
+    "gaps":["Cloud cover, latitude, tasking priorities and product configuration affect usable coverage.","No current market-cap snapshot or fully reconciled fiscal-period financial package included."],
+    "sources":["competitor-planet","evidence-planet-monitoring","evidence-planet-tasking"],
+    "capabilities":[
+      ["Broad-area optical monitoring","Earth Observation","Core offering","Planet Monitoring supplies repeated multispectral observations and archives for change monitoring at scale.","evidence-planet-monitoring"],
+      ["High-resolution satellite tasking","Earth Observation","Core offering","On-demand imagery offerings include standard collections, stereo and video products for targeted areas.","evidence-planet-tasking"],
+      ["Insights platform and derived data","Earth Observation","Core offering","Cloud tools combine imagery, derived variables and analytics to support operational workflows and automated change detection.","competitor-planet"],
+      ["Maritime imagery applications","Maritime Analytics","Core offering","Markets imagery-based vessel detection and maritime activity monitoring; this is not a standalone RF collection service.","competitor-planet"]
+    ]
+  },
+  {
+    "id":"rocket-lab","website":"https://rocketlabcorp.com","operatingStatus":"Active public launch and space-systems company","relationship":"Space-infrastructure supplier and adjacent defence contractor",
+    "overview":"Rocket Lab supplies launch services, configurable spacecraft, components, flight/ground software and mission operations. Its spacecraft family includes Photon, Pioneer, Explorer, Lightning and Flatellite. Electron provides established small-launch capability; Neutron remained described as pre-debut in the reviewed November 2026 announcement.",
+    "implications":"Track responsive launch, sovereign spacecraft, defence constellation contracts, payload integration and vertical-integration economics. It can be an infrastructure partner as well as a competitor for end-to-end mission contracts.",
+    "gaps":["Neutron bookings and target dates do not prove launch readiness or completed flights.","Space-systems revenue and launch revenue should be analysed separately."],
+    "sources":["competitor-rocket-lab","evidence-rocket-spacecraft","evidence-rocket-neutron"],
+    "capabilities":[
+      ["Dedicated small launch and responsive missions","Space Infrastructure","Core offering","Electron underpins dedicated small-satellite launch and integrated launch-plus-spacecraft services.","evidence-rocket-spacecraft"],
+      ["Configurable spacecraft and constellations","Space Infrastructure","Core offering","Builds platforms for LEO through interplanetary missions, including Photon, Pioneer, Explorer, Lightning and Flatellite.","evidence-rocket-spacecraft"],
+      ["Components, software and mission operations","Space Infrastructure","Core offering","In-house portfolio includes propulsion, reaction wheels, solar hardware, avionics, radios and flight/ground software, plus ground-network and on-orbit management support.","evidence-rocket-spacecraft"],
+      ["Neutron medium-launch development","Space Infrastructure","Watch","November 9, 2026 announcement describes launch deals ahead of Neutron's debut. Treat it as a development programme in this snapshot.","evidence-rocket-neutron"]
+    ]
+  },
+  {
+    "id":"spire","website":"https://spire.com","operatingStatus":"Active public satellite-data company; maritime business divested","relationship":"Direct RF/GNSS intelligence competitor and space-services supplier",
+    "overview":"Spire designs and operates satellites, ground infrastructure and data products for government, weather/climate and aviation users. Its current government offer includes RF signal processing, and its GNSS-spoofing intelligence beta combines aviation observations with RF geolocation. Spire completed the sale of its maritime business to Kpler in April 2025; legacy maritime products should not be attributed to the current Spire portfolio without qualification.",
+    "implications":"Track RF geolocation and GNSS interference products, government contracts, hosted payloads, software-defined satellites and progression from beta tools to operational services.",
+    "gaps":["GNSS beta status and future continuous-monitoring plans require deployment-specific verification.","Legacy AIS/maritime market claims need ownership checks after the Kpler sale."],
+    "sources":["competitor-spire","evidence-spire-maritime-sale","evidence-spire-results","live-spire-gnss"],
+    "capabilities":[
+      ["Government RF signal processing","RF Analytics","Core offering","Current government positioning describes converting intercepted signals into actionable intelligence using its satellite and ground infrastructure.","competitor-spire"],
+      ["GNSS spoofing source intelligence","Spectrum & GNSS","Watch","Public beta combines aviation analytics and satellite RF geolocation to identify and locate interference sources; future capabilities remain plans.","live-spire-gnss"],
+      ["Weather and aviation data","Earth Observation","Core offering","Provides radio-occultation-derived weather/climate data and aviation tracking/analytics products.","competitor-spire"],
+      ["Space services and constellation management","Space Infrastructure","Core offering","Offers spacecraft development/operations and constellation management infrastructure for customer missions.","competitor-spire"]
+    ]
+  },
+  {
+    "id":"umbra","website":"https://umbra.space","operatingStatus":"Active US SAR and space-systems company","relationship":"Adjacent radar-imagery competitor and mission-system supplier",
+    "overview":"Umbra designs, builds and operates synthetic-aperture-radar spacecraft and provides SAR data, components and customised mission systems. Its offering includes customer-owned, leased and hybrid mission models. Announced future satellite capabilities should be distinguished from imagery already available through its operating constellation.",
+    "implications":"Track sovereign mission models, radar imagery pricing, tasking responsiveness and high-resolution product roadmaps. SAR complements RF tip-and-cue but competes in persistent intelligence budgets.",
+    "gaps":["Future Freetail performance and launch targets are not treated as operational capability.","Revisit, latency and resolution are configuration- and mission-dependent."],
+    "sources":["competitor-umbra","evidence-umbra-missions"],
+    "capabilities":[
+      ["Commercial SAR data","Earth Observation","Core offering","Operates radar-imaging systems and markets global SAR data for remote-sensing and intelligence applications.","competitor-umbra"],
+      ["Custom sovereign mission systems","Space Infrastructure","Core offering","Offers build-to-own, lease and hybrid mission models, drawing on its own spacecraft operations.","evidence-umbra-missions"],
+      ["Vertically integrated spacecraft and components","Space Infrastructure","Core offering","Company describes in-house design, build, test and operation of sensors and spacecraft, with components and services available to customers.","competitor-umbra"]
+    ]
+  },
+  {
+    "id":"unseenlabs","website":"https://unseenlabs.com","operatingStatus":"Active space-based RF intelligence company","relationship":"Direct RF-geolocation and maritime-intelligence competitor",
+    "overview":"Unseenlabs detects, geolocates and characterises RF emitters from space, with an established maritime focus and expansion toward land and space applications. Its architecture uses satellites designed to operate independently. The October 2026 BRO-23/BRO-32 launch combines Gen-1 maritime sensing with Gen-2 broader-band capability; planned commissioning and new applications are qualified separately.",
+    "implications":"Directly monitor RF band expansion, emitter characterisation, dark-vessel workflows, customer delivery methods and the transition of Gen-2 into repeatable operational services.",
+    "gaps":["No independent geolocation-accuracy, revisit or latency benchmark established.","Launch confirmation alone does not confirm full commissioning or every advertised multi-domain use case."],
+    "sources":["competitor-unseenlabs","evidence-unseenlabs-technology","evidence-unseenlabs-gen2"],
+    "capabilities":[
+      ["Space-based RF detection and geolocation","RF Analytics","Core offering","Detects, locates and characterises RF signatures using satellites designed to work independently.","evidence-unseenlabs-technology"],
+      ["Uncooperative vessel intelligence","Maritime Analytics","Core offering","RF observations support finding vessels that are not visible through cooperative AIS tracking, including maritime-security and infrastructure-monitoring applications.","evidence-unseenlabs-gen2"],
+      ["Gen-2 multi-band sensing","RF Analytics","Watch","BRO-32 is described as detecting L, S, C and X-band signals to expand maritime sensing toward land and space domains. Operational scope must be confirmed after commissioning.","evidence-unseenlabs-gen2"],
+      ["RF data integration","RF Analytics","Core offering","Markets RF data and insights to governments, private users and data integrators for integration with broader intelligence workflows.","competitor-unseenlabs"]
+    ]
+  },
+  {
+    "id":"viasat","website":"https://www.viasat.com","operatingStatus":"Active global satellite-communications company","relationship":"Adjacent connectivity, defence-network and ISR integration provider",
+    "overview":"Viasat provides satellite communications and networking across aviation, maritime, enterprise and government markets. Its government ISR offering focuses on securely collecting, transporting and sharing mission information across sensors, platforms and users. This is a communications and integration role, not evidence of a commercial passive RF-geolocation service.",
+    "implications":"Track resilient multi-orbit networking, government relay contracts, protected data transport and integration layers that can distribute RF intelligence to operators.",
+    "gaps":["Fleet-level marketing does not establish service capacity or availability for a specific mission.","No dedicated passive RF-geolocation product was verified."],
+    "sources":["competitor-viasat","evidence-viasat-isr","evidence-viasat-defense"],
+    "capabilities":[
+      ["Satellite communications services","Space Infrastructure","Core offering","Provides connectivity for government, aviation, maritime, enterprise and residential applications.","competitor-viasat"],
+      ["Secure ISR data transport","Space Infrastructure","Core offering","Integrates communications and networking to move intelligence between sensors, analysts and operational users.","evidence-viasat-isr"],
+      ["Multi-domain defence connectivity","Space Infrastructure","Core offering","Markets resilient communications, information protection and integration across land, air, maritime and space-enabled environments.","evidence-viasat-defense"]
+    ]
+  },
+  {
+    "id":"vyoma","website":"https://www.vyoma.space","operatingStatus":"Active space-domain-awareness company","relationship":"Direct SDA competitor and complementary orbital sensor provider",
+    "overview":"Vyoma combines space-based optical surveillance, partner ground observations and software for space-domain awareness and satellite operations. Its June 2026 release confirmed Flamingo-1 platform commissioning while describing payload commissioning as the next phase. Its November roadmap adds Kepler/Scanway optical sensors targeting deployment by 2028. Current homepage language is broader than the dated commissioning evidence, so lifecycle stages are kept explicit.",
+    "implications":"Track optical sensor deployment, sovereign orbital catalogs, manoeuvre detection and commercial/government data services; compare observation latency and object-class coverage with RF-derived SDA use cases.",
+    "gaps":["Platform commissioning does not prove payload routine operations.","Future Flamingo and hosted-sensor deployment dates are roadmap targets, not completed capacity."],
+    "sources":["competitor-vyoma","evidence-vyoma-technology","evidence-vyoma-flamingo","evidence-vyoma-kepler"],
+    "capabilities":[
+      ["Space-based optical surveillance","Space Domain Awareness","Watch","Flamingo sensors are designed to detect, track and characterise objects; dated evidence confirms platform commissioning and outlines subsequent payload commissioning.","evidence-vyoma-flamingo"],
+      ["Ground/space observation integration","Space Domain Awareness","Core offering","Combines partner ground networks and in-orbit sensing plans with orbit and threat-information services.","evidence-vyoma-technology"],
+      ["Satellite operations and collision-risk support","Space Domain Awareness","Core offering","Markets scalable satellite operations, monitoring, manoeuvre insight and risk mitigation through cloud-based services.","competitor-vyoma"],
+      ["Hosted optical sensor expansion","Space Domain Awareness","Watch","Kepler and Scanway contracts describe expansion of space-based surveillance capabilities by 2028.","evidence-vyoma-kepler"]
+    ]
+  }
+]
