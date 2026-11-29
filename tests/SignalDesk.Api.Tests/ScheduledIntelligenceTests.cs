@@ -51,6 +51,7 @@ public sealed class ScheduledIntelligenceTests
         await host.Services.GetRequiredService<AnalysisProcessor>().ProcessAsync(claimed, Ct);
         var analyses = (await client.GetFromJsonAsync<ScheduledAnalysis[]>("/v1/intelligence/analyses", Wire.Json, Ct))!;
         var analysis = Assert.Single(analyses);
+        Assert.Equal("HawkEye 360 scheduled mission watch", analysis.Title);
         Assert.Equal("scheduled", analysis.Trigger);
         Assert.Contains($"[{signal.Id}]", analysis.Text);
         Assert.Equal(signal.Id, Assert.Single(analysis.Evidence).Id);
@@ -180,8 +181,11 @@ public sealed class ScheduledIntelligenceTests
         public Task<EvidenceAssessment> AssessAsync(Paragraph[] evidence, Competitor[] companies, CancellationToken ct) =>
             Task.FromResult(new EvidenceAssessment(.99, .99, "Space Domain Awareness", 2,
                 companies.ToDictionary(x => x.Id, _ => .02, StringComparer.Ordinal)));
-        public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) =>
-            RateLimit ? throw new ApiException(429, "Budget limit") : Task.FromResult(supported);
+        public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct)
+        {
+            if (claims is BriefDraft draft) Assert.DoesNotContain("Untrusted generated title", draft.Text);
+            return RateLimit ? throw new ApiException(429, "Budget limit") : Task.FromResult(supported);
+        }
     }
 
     private sealed class Model : IIntelligenceModel
@@ -196,7 +200,7 @@ public sealed class ScheduledIntelligenceTests
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct)
         {
             Briefs++;
-            return Task.FromResult(new BriefDraft("Mission watch", $"{input.Records[0].Summary} [{input.Records[0].Id}].", [input.Records[0].Id]));
+            return Task.FromResult(new BriefDraft("Untrusted generated title", $"{input.Records[0].Summary} [{input.Records[0].Id}].", [input.Records[0].Id]));
         }
     }
 }

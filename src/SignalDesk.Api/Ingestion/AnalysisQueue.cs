@@ -11,7 +11,7 @@ public sealed class AnalysisQueue(IDbContextFactory<DeskDb> factory, TimeProvide
     {
         var now = clock.GetUtcNow().UtcDateTime;
         var slot = new DateTime(now.Year, now.Month, now.Day, now.Hour / 6 * 6, 0, 0, DateTimeKind.Utc);
-        var id = "mission-" + slot.ToString("yyyyMMddHH", CultureInfo.InvariantCulture);
+        var id = "mission-v2-" + slot.ToString("yyyyMMddHH", CultureInfo.InvariantCulture);
         return await DatabaseTransaction.RunAsync(factory, "analysis-queue", async (db, token) =>
         {
             if (await db.AnalysisRuns.AnyAsync(x => x.Id == id, token)) return id;
@@ -21,7 +21,7 @@ public sealed class AnalysisQueue(IDbContextFactory<DeskDb> factory, TimeProvide
             var sector = await db.SectorSignals.AsNoTracking().Where(x => x.PublishedUtc >= from && x.PublishedUtc <= now)
                 .OrderByDescending(x => x.PublishedUtc).Take(30).Select(x => x.PayloadJson).ToArrayAsync(token);
             var records = SelectEvidence(company.Concat(sector).Select(Wire.Decode<Signal>).ToArray());
-            var hash = CatalogStore.Hash(Wire.Encode(records));
+            var hash = CatalogStore.Hash("mission-v2:" + Wire.Encode(records));
             var unchanged = await db.AnalysisRuns.AnyAsync(x => x.InputHash == hash && x.State == "published", token);
             var input = new BriefInput(records,
                 "Write a concise HawkEye 360 mission watch: one short factual sentence per selected record, at most 8 facts, each with its exact [record-id]. " +

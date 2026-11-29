@@ -22,8 +22,8 @@ public sealed class AnalysisProcessor(IDbContextFactory<DeskDb> factory, IIntell
             var draft = run.DraftJson is null ? await model.ScheduledBriefAsync(input, deadline.Token) : Wire.Decode<BriefDraft>(run.DraftJson);
             run.DraftJson = Wire.Encode(draft);
             await db.SaveChangesAsync(deadline.Token);
-            if (!AnalysisCitations.Valid(draft, input.Records) || !await decisions.SupportsAsync(input.Records,
-                draft with { Text = draft.Title + "\n\n" + draft.Text }, deadline.Token))
+            var checkedDraft = draft with { Text = string.Join("\n\n", draft.Text.Split('\n', StringSplitOptions.RemoveEmptyEntries)) };
+            if (!AnalysisCitations.Valid(checkedDraft, input.Records) || !await decisions.SupportsAsync(input.Records, checkedDraft, deadline.Token))
             {
                 run.State = "needs-review";
                 run.Error = "Scheduled analysis failed citation or evidence support validation.";
@@ -31,7 +31,7 @@ public sealed class AnalysisProcessor(IDbContextFactory<DeskDb> factory, IIntell
             else
             {
                 run.ResultJson = Wire.Encode(new ScheduledAnalysis(run.Id, clock.GetUtcNow().UtcDateTime, run.WindowStartUtc,
-                    run.WindowEndUtc, draft.Title, draft.Text, input.Records));
+                    run.WindowEndUtc, "HawkEye 360 scheduled mission watch", checkedDraft.Text, input.Records));
                 run.State = "published";
                 run.Error = null;
             }
