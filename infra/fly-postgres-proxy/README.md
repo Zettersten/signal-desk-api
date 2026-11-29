@@ -30,7 +30,7 @@ The Developer database plan has **20 total client connections** and no PgBouncer
 
 ## Npgsql connection
 
-Azure already has a `SIGNAL_DESK_CONNECTION` app setting. Its masked value has not been validated, and the API needs code to read it. Configure that setting with the database credentials from the Fly cluster's Connect page and the public endpoint below. This connection string is a template, with placeholders for the credentials:
+The API reads Azure's `SIGNAL_DESK_CONNECTION` app setting as a PostgreSQL URI or Npgsql connection string. `Desk__DatabaseHost=signal-desk-db-proxy.fly.dev` overrides the private connection hostname while preserving credentials. `Desk__DatabaseTlsServerName=direct.zp2wjrem315odn4q.flympg.net` selects the database's TLS hostname. This equivalent connection string is a template, with placeholders for the credentials:
 
 ```text
 Host=signal-desk-db-proxy.fly.dev;Port=5432;Database=fly-db;Username=<database-user>;Password=<database-password>;SSL Mode=VerifyFull;Timeout=40;Maximum Pool Size=5;Connection Lifetime=600;Connection Idle Lifetime=300
@@ -48,7 +48,7 @@ await using var connection = await dataSource.OpenConnectionAsync();
 
 This exact approach was tested with Npgsql **11.0.0**: authentication succeeded and `SELECT 1, current_database(), current_setting('server_version')` returned `1`, `fly-db`, and PostgreSQL `18.7`. Query cancellation succeeded and the connection remained usable. Separate checks verified the certificate chain/hostname, TLS 1.3 with PostgreSQL ALPN, and rejection of a non-TLS login packet.
 
-The API still needs the Npgsql EF provider, PostgreSQL migrations, and hosted startup integration described in [the Azure checklist](../../AZURE_CHECKLIST.md). The implementation will read `SIGNAL_DESK_CONNECTION` and add `Desk__DatabaseProvider=Postgres` and `Desk__DatabaseTlsServerName=direct.zp2wjrem315odn4q.flympg.net`; this configuration support is not implemented yet.
+The API includes the Npgsql EF provider, PostgreSQL migrations, and hosted startup integration described in [the Azure checklist](../../AZURE_CHECKLIST.md). Set `Desk__DatabaseProvider=Postgres` and initialize the intended dataset before serving traffic.
 
 ### psql
 

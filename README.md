@@ -1,6 +1,6 @@
 # Signal Desk API
 
-.NET 11 / FastEndpoints backend for Signal Desk. Includes Scalar, EF Core SQLite, an offline sample catalog, and an opt-in intelligence pipeline using Perplexity Search, TypeSafe Jev, and OpenAI through Microsoft Agent Framework.
+.NET 11 / FastEndpoints backend for Signal Desk. Includes Scalar, local SQLite and hosted PostgreSQL persistence, an offline sample catalog, and an opt-in intelligence pipeline using Perplexity Search, TypeSafe Jev, and OpenAI through Microsoft Agent Framework.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ On this Mac the stable SDK is already installed under `~/.dotnet`; if your shell
 
 The default **sample** mode makes no provider calls and needs no credentials. It imports the frontend's actual 14 fictional records, 12 competitor profiles, and seven linked publishers. Do not cite sample stories or financials as reporting.
 
-The API has no authentication: documentation and all API operations are anonymous. Source approval, budget limits, and live-feature configuration remain required. Production database-dependent operations remain unavailable while hosted database integration is deferred; this is a persistence guard, not an authentication requirement.
+The API has no authentication: documentation and all API operations are anonymous. Source approval, budget limits, and live-feature configuration remain required. Production uses configured PostgreSQL and never falls back to a local SQLite file.
 
 SQLite files live under `data/runtime/` and are Git-ignored. Sample and live use separate filenames and persisted dataset markers; changing a database's mode in place is rejected. A process-level file lock prevents two local application processes using the same database. EF migrations apply before local readiness; failed migrations stop startup.
 
@@ -146,7 +146,7 @@ dotnet build SignalDesk.slnx -c Release --no-restore
 dotnet publish src/SignalDesk.Api -c Release --no-build -o artifacts/api
 ```
 
-Tests use isolated real SQLite files, HTTP/provider fakes, and no paid APIs. Coverage includes frontend relationships, Scalar/OpenAPI, conditional reads, one-record briefs, source import, SSRF/XXE guards, uncertain decisions, workflow publication, review atomicity, dataset separation, anonymous access, provider request shapes, budget caps and ambiguous-outcome replay protection. Live precision/recall, cost and latency evaluations still require approved representative data and a paid test budget.
+Tests use isolated real SQLite/PostgreSQL databases, HTTP/provider fakes, and no paid APIs. Set `SIGNAL_DESK_TEST_POSTGRES` to a disposable PostgreSQL server with database-create permissions to run the hosted-provider suite; CI supplies PostgreSQL 18 automatically. Each test creates and drops its own database. Coverage includes migrations, hosted readiness/restart, atomic run/job enqueue, competing job claims, cross-instance budget limits, publication transactions, and the existing API/provider contracts. Live precision/recall, cost and latency evaluations use real evidence and a bounded paid test budget.
 
 ## Environment variables and secrets
 
@@ -165,12 +165,17 @@ Configuration is read from `appsettings*.json`, then `appsettings.Local.json` (D
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `Desk__Mode` | `sample` | `sample` (fictional data, no provider calls) or `live` |
-| `Desk__EnableLiveAi` | `false` | Allows paid provider calls. Local development only |
-| `Desk__EnableCollectors` | `false` | Runs the scheduler and collection. Local development only |
+| `Desk__EnableLiveAi` | `false` | Allows paid provider calls after startup validates keys, models, and budgets |
+| `Desk__EnableCollectors` | `false` | Runs the durable scheduler and collection locally or on Azure |
 | `Desk__DailyBudgetUsd` | `0` | Daily spend cap. Work is deferred at the cap. Must be above `0` for live AI |
 | `Desk__DailySearchQueries` | `50` | Daily Perplexity query limit |
 | `Desk__DailyDocuments` | `50` | Daily article limit |
 | `Desk__DatabasePath` | `../../data/runtime/signal-desk.db` | SQLite file (local only; `{mode}` is replaced) |
+| `Desk__DatabaseProvider` | `Auto` | `Postgres`, local `Sqlite`, or automatic PostgreSQL selection when a connection is configured |
+| `SIGNAL_DESK_CONNECTION` | none | PostgreSQL connection string or `postgresql://` URI; runtime secret |
+| `Desk__DatabaseHost` | empty | Optional TCP routing override; Azure uses `signal-desk-db-proxy.fly.dev` |
+| `Desk__DatabaseTlsServerName` | empty | Optional TLS hostname; Azure uses `direct.zp2wjrem315odn4q.flympg.net` |
+| `Desk__InitializeDatabase` | `false` | Apply provider-specific migrations and idempotent seed data before serving requests |
 
 **AI settings.**
 
@@ -186,7 +191,15 @@ Configuration is read from `appsettings*.json`, then `appsettings.Local.json` (D
 
 The reserve values are estimates that count against the daily budget. They are not billing guarantees. Set provider-side spending limits as well.
 
-**Hosted (Azure App Service).** Add provider keys and any settings above under *Configuration > Application settings*. Hosted startup refuses `Desk__EnableLiveAi` or `Desk__EnableCollectors` set to `true`, and `/v1/*` returns 503 until hosted database integration is implemented.
+**Hosted (Azure App Service).** Add runtime settings under *Environment variables > App settings*. Production enforces PostgreSQL `SSL Mode=VerifyFull`, caps each connection pool at five, and uses 40-second connection timeout / 600-second connection lifetime / 300-second idle lifetime. Startup verifies migrations and dataset mode before starting the worker. `/health/ready` checks connectivity, migrations, and dataset mode; `/health/live` is independent of persistence.
+
+For a one-off migration/import, run the published artifact with the migration credentials and intended mode:
+
+```sh
+dotnet SignalDesk.Api.dll --initialize-database
+```
+
+Alternatively, set `Desk__InitializeDatabase=true` for deployment-time initialization. EF serializes migrations and PostgreSQL advisory locks serialize seed/import. Set it back to `false` after the first release and use the one-off command for subsequent schema changes. Separate SQLite and PostgreSQL contexts/migration sets are maintained; specify `--context DeskDb` or `--context PostgresDeskDb` for EF tooling.
 
 **GitHub Actions secrets.**
 
@@ -194,7 +207,7 @@ The reserve values are estimates that count against the daily budget. They are n
 | --- | --- | --- |
 | `AZUREAPPSERVICE_PUBLISHPROFILE_C4B7B610A411455197B49EABBB628FC3` | `.github/workflows/main_he-ai-poc-test.yml` deploy job | Publish profile for the `he-ai-poc-test` App Service. The name is referenced by the workflow, so keep it unchanged |
 
-CI (restore, format, build, and tests) needs no secrets. Tests use fake providers and temporary SQLite files. Do not add provider keys to GitHub secrets. The running app reads them from App Service settings at runtime.
+CI (restore, format, build, and tests) needs no provider secrets. Tests use fake providers and isolated databases. The running app reads provider keys from App Service settings at runtime. CD checks hosted readiness and the live catalog after deployment.
 
 ## Azure status
 
@@ -206,4 +219,4 @@ The existing `he-ai-poc-test` deployment workflow/secret reference is preserved.
 
 The Fly Managed Postgres cluster is also named `he-ai-poc-test`, in `iad`. Its public TCP proxy is deployed at `signal-desk-db-proxy.fly.dev:5432`; see [connection details and deployment configuration](infra/fly-postgres-proxy/README.md). An external Npgsql client has authenticated and queried the database with full TLS certificate validation.
 
-Hosted EF integration remains **pending**: the API still needs Npgsql, PostgreSQL migrations/initialization, and hosted startup wiring that reads `SIGNAL_DESK_CONNECTION`. Authentication is not part of this API. Scalar and OpenAPI are public in Production. In Production, liveness works but readiness and `/v1` data operations return 503; the API never silently creates an ephemeral/network-share SQLite database. The checklist tracks Azure connectivity, backups, concurrency, Health Check, monitoring, and end-to-end validation alongside the remaining implementation.
+Hosted EF integration reads `SIGNAL_DESK_CONNECTION`, applies PostgreSQL-specific migrations, and supports the existing catalog/review/brief/collection contracts in Production. Budget reservations, active-source enqueue, job claims, and publication use database transactions with PostgreSQL advisory locks. Paid calls execute outside retried database transactions; uncertain provider outcomes still require reconciliation. The initial Azure deployment uses one API process; additional processes require the scale/recovery checks in the checklist. Scalar and OpenAPI are public in Production.

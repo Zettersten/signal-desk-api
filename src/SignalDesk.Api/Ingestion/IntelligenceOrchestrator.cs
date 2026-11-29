@@ -33,8 +33,9 @@ public sealed class IntelligenceOrchestrator(
         {
             if (proposal is null) return "held";
             var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
-            if (!PublicationService.ValidDraft(proposal.Draft, paragraphs, companies) ||
-                !proposal.Assessment.Companies.TryGetValue(proposal.Draft.CompetitorId, out var association) || association < .7 ||
+            if (!PublicationService.ValidDraft(proposal.Draft, paragraphs, companies))
+            { await publication.ReviewAsync(document, "Structured proposal failed exact evidence validation; correct its citations before acceptance.", proposal, token); return "review"; }
+            if (!proposal.Assessment.Companies.TryGetValue(proposal.Draft.CompetitorId, out var association) || association < .7 ||
                 !await decisions.SupportsAsync(paragraphs, proposal.Draft, token))
             { await publication.ReviewAsync(document, "Claim support or identity validation failed.", proposal, token); return "review"; }
             if (document.PublishedUtc is null || proposal.Draft.Facts.Length > 0)
@@ -45,6 +46,18 @@ public sealed class IntelligenceOrchestrator(
         var screen = assess.BindAsExecutor("screen-and-transform");
         var check = verify.BindAsExecutor("verify-and-publish");
         var workflow = new WorkflowBuilder(screen).AddEdge(screen, check).WithOutputFrom(check).Build();
-        await InProcessExecution.RunAsync(workflow, document, cancellationToken: ct);
+        await using var run = await InProcessExecution.RunAsync(workflow, document, cancellationToken: ct);
+        ThrowWorkflowError(run);
+    }
+
+    private static void ThrowWorkflowError(Run run)
+    {
+        var error = run.OutgoingEvents.OfType<WorkflowErrorEvent>().FirstOrDefault();
+        if (error?.Exception is { } exception)
+        {
+            while (exception is System.Reflection.TargetInvocationException { InnerException: { } inner }) exception = inner;
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception).Throw();
+        }
+        if (error is not null) throw new InvalidOperationException("Intelligence workflow failed.");
     }
 }

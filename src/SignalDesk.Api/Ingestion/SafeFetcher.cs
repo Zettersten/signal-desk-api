@@ -116,6 +116,7 @@ public sealed class SafeFetcher
             ?.QuerySelectorAll("p").Select(p => p.TextContent.Trim()).Where(p => p.Length > 25)
             .Distinct(StringComparer.Ordinal).Take(80).Select((text, i) => new Paragraph($"p-{i}-{CatalogStore.Hash(text)[..12]}", text)).ToArray() ?? [];
         var rawDate = page.QuerySelector("meta[property='article:published_time']")?.GetAttribute("content") ??
+            page.QuerySelector("meta[name='govuk:first-published-at']")?.GetAttribute("content") ??
             page.QuerySelector("time[datetime]")?.GetAttribute("datetime");
         var hasTime = rawDate?.Contains('T') == true && (rawDate.EndsWith('Z') || rawDate.Contains('+') || rawDate.Length >= 25);
         DateTime? date = hasTime && DateTimeOffset.TryParse(rawDate, CultureInfo.InvariantCulture,

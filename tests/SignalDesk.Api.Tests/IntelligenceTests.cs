@@ -14,6 +14,36 @@ namespace SignalDesk.Api.Tests;
 public sealed class IntelligenceTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task Workflow_provider_failures_reach_the_durable_job_instead_of_becoming_success()
+    {
+        using var host = new DeskFactory("live");
+        _ = host.CreateClient();
+        var factory = host.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
+        var document = new DocumentRow
+        {
+            Id = "provider-failure",
+            SourceId = "iceye",
+            CanonicalUrl = "https://iceye.com/test",
+            ContentHash = "failure",
+            PublishedUtc = DateTime.UtcNow,
+            ParagraphsJson = Wire.Encode(new[] { new Paragraph("p1", "ICEYE announced a commercial imagery product.") })
+        };
+        var orchestrator = new IntelligenceOrchestrator(host.Services.GetRequiredService<CatalogStore>(), new FakeDecisions(),
+            new FailingModel(), host.Services.GetRequiredService<PublicationService>(), factory);
+        await Assert.ThrowsAsync<TimeoutException>(() => orchestrator.ProcessAsync(document, Ct));
+    }
+
+    [Fact]
+    public void Govuk_first_published_timestamp_is_preserved()
+    {
+        var article = SafeFetcher.ParseArticle("""
+            <html><head><meta name="govuk:first-published-at" content="2026-03-30T16:05:34+01:00"></head>
+            <main><p>Spire Global launched an optical inter-satellite link payload.</p></main></html>
+            """, "uk-government", "https://www.gov.uk/news/test", "Test", DateTime.UtcNow);
+        Assert.Equal(new DateTime(2026, 3, 30, 15, 5, 34, DateTimeKind.Utc), article.PublishedUtc);
+    }
     [Theory]
     [InlineData("127.0.0.1")]
     [InlineData("10.0.0.1")]
@@ -223,5 +253,12 @@ public sealed class IntelligenceTests
             Task.FromResult(new SignalDraft("ICEYE announces imagery product", "ICEYE announced a commercial imagery product.", "iceye", ["p1"], []));
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
             Task.FromResult(new BriefDraft("Test", $"Evidence [{input.Records[0].Id}]", [input.Records[0].Id]));
+    }
+
+    private sealed class FailingModel : IIntelligenceModel
+    {
+        public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => throw new TimeoutException();
+        public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) => throw new TimeoutException();
+        public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new TimeoutException();
     }
 }

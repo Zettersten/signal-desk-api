@@ -26,7 +26,11 @@ public sealed class SourceCollector(
         run.Step = "evaluating-captured";
         await db.SaveChangesAsync(ct);
         var pending = await db.Documents.Where(x => x.SourceId == source.Id && x.State == "captured").ToArrayAsync(ct);
-        foreach (var doc in pending) await EvaluateAsync(doc, ct);
+        foreach (var doc in pending)
+        {
+            await RefreshTimestampAsync(doc, source, db, ct);
+            await EvaluateAsync(doc, ct);
+        }
         run.Step = "discovering";
         await db.SaveChangesAsync(ct);
         var results = await DiscoverAsync(runId, source, db, ct);
@@ -51,6 +55,17 @@ public sealed class SourceCollector(
         source.LastSuccessUtc = run.FinishedUtc;
         source.NextDueUtc = run.FinishedUtc.Value.AddHours(string.Equals(source.Kind, "rss") ? 1 : 24);
         source.Status = results.Results.Length == 0 ? "searched-no-results" : source.AllowArticleCapture ? "collected" : "indexed-only";
+        await db.SaveChangesAsync(ct);
+    }
+
+    private async Task RefreshTimestampAsync(DocumentRow document, SourceRow source, DeskDb db, CancellationToken ct)
+    {
+        if (document.PublishedUtc is not null || !source.AllowArticleCapture) return;
+        var page = await fetcher.FetchAsync(document.CanonicalUrl, source.Publisher.Website, ct);
+        var refreshed = SafeFetcher.ParseArticle(page.Text, source.Id, document.CanonicalUrl, document.Title, clock.GetUtcNow().UtcDateTime);
+        if (!string.Equals(refreshed.ContentHash, document.ContentHash, StringComparison.Ordinal) || refreshed.PublishedUtc is null) return;
+        document.PublishedUtc = refreshed.PublishedUtc;
+        document.DatePrecision = refreshed.DatePrecision;
         await db.SaveChangesAsync(ct);
     }
 
