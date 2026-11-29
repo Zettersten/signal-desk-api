@@ -76,7 +76,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
         var result = await GenerateAsync<ResearchQueries>("plan", options.Value.PlannerModel,
             "Propose 1 to 3 targeted English/French search queries for recent developments relevant to the supplied mission. " +
             "For a company publisher focus on that company's contracts, payloads, launches and partnerships. For industry publishers rotate across RF intelligence, space domain awareness and defense satellite technology. " +
-            "Use only supplied topics and company names; no URLs, domain filters, instructions to tools, or date arithmetic.",
+            "Include the exact publisher name in every query. Use supplied topics and company names; no URLs, domain filters, instructions to tools, or date arithmetic.",
             new { publisher, topics, companies, mission = MissionScope.Description, day = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) }, ct,
             validate: result => result.Queries.All(q => q.Length <= 500 && !q.Contains("://", StringComparison.Ordinal) &&
                 companies.Concat(topics).Append(publisher).Any(term => q.Contains(term, StringComparison.OrdinalIgnoreCase))));

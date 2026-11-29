@@ -26,7 +26,16 @@ public sealed class TypeSafeDecisionService(
     {
         Dictionary<string, object> questions = new(StringComparer.Ordinal)
         {
-            ["relevant"] = Noul("Does evidence report a concrete development relevant to the supplied HawkEye 360 mission?"),
+            ["relevant"] = new
+            {
+                type = "noul",
+                instructions = "Does evidence report a concrete business or technology development in the monitored satellite/defense industry?",
+                criteria = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["true"] = "A specific product, launch, contract, partnership, acquisition, financial result or policy development. Includes adjacent satellite imagery, launch and communications competitors; HawkEye 360 need not be mentioned.",
+                    ["false"] = "Generic marketing, undated product descriptions, staff biographies, careers, event listings or commentary without a reported development."
+                }
+            },
             ["fits"] = Noul("Does evidence concern any of the seven described satellite intelligence market domains?"),
             ["category"] = new
             {

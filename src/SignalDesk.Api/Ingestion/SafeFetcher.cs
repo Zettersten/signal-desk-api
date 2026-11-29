@@ -36,10 +36,13 @@ public sealed class SafeFetcher : ISourceFetcher
     {
         if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || !string.Equals(uri.Scheme, "https") ||
             uri.Port != 443 || uri.UserInfo.Length > 0 || Uri.CheckHostName(uri.IdnHost) != UriHostNameType.Dns ||
-            !string.Equals(Host(address), Host(approvedUrl)))
+            !WithinPublisher(Host(address), Host(approvedUrl)))
             throw new ApiException(400, "URL is outside the approved HTTPS source.");
         return uri;
     }
+
+    private static bool WithinPublisher(string host, string approved) => string.Equals(host, approved, StringComparison.Ordinal) ||
+        host.EndsWith("." + approved, StringComparison.Ordinal);
 
     public async Task<FetchedPage> FetchAsync(string address, string approvedUrl, CancellationToken ct)
     {

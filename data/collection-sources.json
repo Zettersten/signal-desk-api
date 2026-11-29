@@ -1,6 +1,6 @@
 [
   { "id": "unseenlabs", "url": "https://unseenlabs.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 120, "lookbackDays": 90, "maxDocumentsPerRun": 5 },
-  { "id": "spire", "url": "https://spire.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 120, "lookbackDays": 90, "maxDocumentsPerRun": 5 },
+  { "id": "spire", "url": "https://spire.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 90, "maxDocumentsPerRun": 8 },
   { "id": "iceye", "url": "https://iceye.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
   { "id": "blacksky", "url": "https://blacksky.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
   { "id": "planet", "url": "https://planet.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
@@ -9,5 +9,8 @@
   { "id": "bae-systems", "url": "https://baesystems.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
   { "id": "uk-government", "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=satellite&order=updated-newest&public_timestamp%5Bfrom%5D=2026-11-01", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 180, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
   { "id": "european-space-agency", "url": "https://esa.int", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
-  { "id": "u-s-space-systems-command", "url": "https://ssc.spaceforce.mil", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 }
+  { "id": "u-s-space-systems-command", "url": "https://ssc.spaceforce.mil", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "spacenews", "url": "https://spacenews.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 8 },
+  { "id": "breaking-defense", "url": "https://breakingdefense.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
+  { "id": "defensescoop", "url": "https://defensescoop.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 5 }
 ]

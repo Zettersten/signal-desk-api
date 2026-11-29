@@ -60,10 +60,18 @@ public sealed class IntelligenceTests
     [InlineData("http://spacenews.com/a")]
     [InlineData("https://127.0.0.1/a")]
     [InlineData("https://spacenews.com.attacker.example/a")]
+    [InlineData("https://notspacenews.com/a")]
     [InlineData("https://user:password@spacenews.com/a")]
     [InlineData("https://spacenews.com:8080/a")]
     public void Fetch_rejects_unapproved_schemes_hosts_and_ports(string url) =>
         Assert.Throws<ApiException>(() => SafeFetcher.Validate(url, "https://spacenews.com"));
+
+    [Fact]
+    public void Publisher_subdomains_are_allowed_without_widening_to_sibling_domains()
+    {
+        Assert.Equal("ir.blacksky.com", SafeFetcher.Validate("https://ir.blacksky.com/news", "https://blacksky.com").Host);
+        Assert.Throws<ApiException>(() => SafeFetcher.Validate("https://other.blacksky.com/news", "https://ir.blacksky.com"));
+    }
 
     [Fact]
     public void Article_capture_preserves_source_paragraphs_and_exact_timestamp()
