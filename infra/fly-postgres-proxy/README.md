@@ -1,6 +1,6 @@
 # Fly Managed Postgres public connection
 
-This TCP proxy provides the public database connection path for Azure App Service. Deployment and authenticated connectivity from an external Npgsql client were verified on **2026-11-29**; Azure-origin verification is still pending.
+This TCP proxy provides the public database connection path for Azure App Service. Deployment, authenticated external Npgsql connectivity, and Azure-origin reads/writes were verified on **2026-11-29**, including collection, reviewed publication, a grounded brief, and persistence through restarts.
 
 | Resource | Value |
 | --- | --- |

@@ -63,7 +63,8 @@ Azure hosts the API and collection worker. Fly hosts PostgreSQL and the public T
 - [x] Create/link Application Insights `he-ai-poc-test` and Log Analytics workspace `signal-desk-logs`; verify ingested requests, dependencies, and traces.
 - [x] Enable `signal-desk-readiness` metric alert and `signal-desk-operations` action group with owner-email notification.
 - [x] Deploy HTTP-5xx, failed-job, stale-job, provider-error, 80%-budget, and missing-monitor alerts through the Bicep template. Verify live snapshots and all 10 synthetic threshold scenarios in Azure Logs.
-- [ ] Complete the owner's Azure email-verification link and verify action-group test delivery. The portal reports **Pending**; a verification email was resent. See [verification evidence](infra/azure/VERIFICATION.md).
+- [x] Complete the owner's Azure email-verification link. The portal reports **Verified** for the owner email.
+- [x] Verify the shared action-group notification test: Azure reported **Test completed successfully** and **Owner email — Success** for Log alert V2, notification `21000675978576`. See [verification evidence](infra/azure/VERIFICATION.md).
 - [x] Verify HTTPS catalog/resources, ETag/304, profile media, and Tauri-origin CORS preflight.
 - [x] Verify the working frontend's workspace, tray, and reader against the live Azure API using `VITE_SIGNAL_DESK_API_URL=azure`; frontend TypeScript validation passes.
 - [x] Inspect the existing frontend production CSP: it permits the exact Azure API/media origin. Pre-existing frontend changes in `/Users/zettersten/he-ca` remain on their existing branch; they are not part of this API repository's commits.
@@ -96,7 +97,7 @@ The original proposal incorrectly mixed company capabilities and shortened quota
 
 - [x] Create and verify a completed full backup (`20261129-183145F`).
 - [x] Create a post-verification full backup containing the live schema/evidence/ledger (`20261129-192053F`).
-- [x] Restore that backup to separate cluster `d1zj5omepy9ryqkv`, wait for ready, and run an authenticated TLS `SELECT 1`.
+- [x] Restore backup `20261129-183145F` to separate cluster `d1zj5omepy9ryqkv`, wait for ready, and run an authenticated TLS `SELECT 1`.
 - [x] Remove the temporary restore cluster after verification.
 - [x] Document Developer-plan constraints: 20 connections, daily backup/one-day retention, no point-in-time restore, and auto-pause wake-up latency.
 - [x] Verify data and ledger persistence through multiple deployments and configuration restarts.

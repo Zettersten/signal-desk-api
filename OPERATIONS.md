@@ -46,7 +46,7 @@ The [Bicep deployment](infra/azure/README.md) creates/reconciles the workspace, 
 
 `OperationsMonitor` emits `SignalDeskOperations` every minute, reading current database state. `customDimensions.SnapshotJson` contains only aggregate counts/limits, plus schema version and timestamp. The alerts use the latest snapshot so reconciliation and the UTC reset clear their conditions. All rules auto-resolve; the state-based alerts avoid issuing a new notification for every failed poll.
 
-**Notification setup:** Azure currently marks the owner email as pending verification. A verification email has been resent. Follow that link, then run the action-group Test operation; Azure does not deliver notifications to unverified email receivers. Configuration and condition checks are recorded in [the monitoring verification report](infra/azure/VERIFICATION.md).
+**Notification setup:** Azure marks the owner email as **Verified**, and the Log alert V2 action-group test returned **Success** (notification `21000675978576`). Use the action-group Test operation when changing a notification receiver, and complete the new recipient's verification link before testing delivery. Configuration, condition, and notification-send results are recorded in [the monitoring verification report](infra/azure/VERIFICATION.md).
 
 Useful Application Insights queries:
 

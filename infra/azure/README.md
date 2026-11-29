@@ -50,4 +50,4 @@ For a query-only drill, replace the `traces`/`dependencies` source with a KQL `d
 
 [`verify-alert-boundaries.kql`](queries/verify-alert-boundaries.kql) exercises healthy, failing, paused-collector, unresolved-call, 80% threshold, and UTC-reset conditions without changing production data.
 
-See [VERIFICATION.md](VERIFICATION.md) for deployed-resource evidence, live signal values, the 10-scenario query result, and the outstanding recipient-email verification step.
+See [VERIFICATION.md](VERIFICATION.md) for deployed-resource evidence, live signal values, the 10-scenario query result, and recipient-verification/delivery results.

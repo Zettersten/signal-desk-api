@@ -24,7 +24,7 @@ The alert-rule JSON confirms `signal-desk-budget` is enabled, scoped to Applicat
 
 The [synthetic boundary query](queries/verify-alert-boundaries.kql) ran in Azure Logs and returned `passed=true` for all **10 scenarios**: healthy, failed run, stale lease, intentionally paused collectors, provider failure, unresolved outcome, 79.99%, 80%, 100%, and UTC reset. PostgreSQL tests independently verify durable-state classification, superseded failures, future deferrals, leased work, reservation accounting, and UTC boundaries.
 
-## Notification routing — manual verification pending
+## Notification routing
 
 All alert rules reference the same enabled `signal-desk-operations` action group. The resource JSON confirms:
 
@@ -42,4 +42,16 @@ All alert rules reference the same enabled `signal-desk-operations` action group
 }
 ```
 
-The portal additionally reports **Email verification: Pending**, and its Test panel states that unverified email recipients will not receive test notifications. A verification email was resent; Azure displayed **“Verification email sent.”** The recipient must follow that email's verification link. Then run **Action group > Test** and confirm its receiver result is successful. End-to-end email delivery is not yet verified.
+The recipient completed Azure's verification link on **2026-11-29**. The portal reports **Email verification: Verified** for `erik.zettersten@highspring.com`.
+
+The **Log alert V2** action-group test completed with the following Azure results:
+
+| Field | Observed result |
+| --- | --- |
+| Overall result | **Test completed successfully** |
+| Receiver | Owner email (`erik.zettersten@highspring.com`) |
+| Notification status | **Success** |
+| Notification ID | `21000675978576` |
+| Start / end, as displayed by the portal | 2026-11-29 15:43:10 / 15:43:11 |
+
+This verifies Azure's notification-send result through the shared action group used by all seven alert rules. It does not independently establish inbox placement or whether the message was read.
