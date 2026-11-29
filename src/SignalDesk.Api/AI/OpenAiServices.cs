@@ -86,7 +86,8 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
     public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) =>
         GenerateAsync<SignalDraft>("transform", options.Value.TransformerModel,
             "Write a short attributed title and a factual summary of at most 60 words for business analysts tracking the supplied mission. " +
-            "Select the primary competitor from the supplied IDs. Focus on one concrete development and preserve test/planned/announced qualifiers. " +
+            "Select the primary competitor from the supplied IDs. If companies is empty, this is sector-wide news: return competitorId as an empty string and never invent a company association. " +
+            "Focus on one concrete development and preserve test/planned/announced qualifiers. " +
             "Return supporting paragraph IDs in paragraphIds, never embedded in title or summary. Prefer a short verbatim source sentence when it is already clear. " +
             "Return facts as an empty array: this stage publishes news, not permanent company-profile assertions. Do not add strategic speculation or infer contract amounts.",
             new
@@ -98,12 +99,18 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
             }, ct);
 
     public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
+        WriteBriefAsync(input, false, ct);
+
+    public Task<BriefDraft> ScheduledBriefAsync(BriefInput input, CancellationToken ct) =>
+        WriteBriefAsync(input, true, ct);
+
+    private Task<BriefDraft> WriteBriefAsync(BriefInput input, bool cache, CancellationToken ct) =>
         GenerateAsync<BriefDraft>("brief", options.Value.BriefModel,
             "Audit the selected evidence, then write the requested analysis for HawkEye 360 in <=800 words. " +
             "Use plain text or Markdown headings/lists; no HTML or images. Write each factual statement as one short sentence that closely follows the wording of a single cited record, and end it with that record's [recordId]. Never combine two facts in one sentence. Do not add figures, dates, names or causes that the cited record does not state. " +
             "Clearly label interpretation, evidence gaps, and next verification steps: start each such paragraph with 'Interpretation:', 'Evidence gap:', or 'Next verification:'. Every other paragraph must be a factual statement supported by the cited records. Do not browse or add sources. " +
             "Commentary may express implications or questions but cannot introduce new factual claims. Distinguish launched hardware from completed commissioning and operational service. " +
             "Return recordIds listing all cited IDs. If any input is sample, label the entire analysis fictional.",
-            input, ct, cache: false, validate: draft => draft.Text.Length <= 16000 &&
+            input, ct, cache: cache, validate: draft => draft.Text.Length <= 16000 &&
                 !draft.Text.Contains('<') && draft.RecordIds.All(id => input.Records.Any(r => string.Equals(r.Id, id))));
 }

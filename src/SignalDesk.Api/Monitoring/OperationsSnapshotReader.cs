@@ -25,6 +25,10 @@ public sealed class OperationsSnapshotReader(IDbContextFactory<DeskDb> factory, 
         var orphaned = await db.Runs.CountAsync(run =>
             (run.State == "queued" || run.State == "running" || run.State == "retry") && run.CreatedUtc <= overdue &&
             (run.JobTrackingId == null || !db.Jobs.Any(job => job.TrackingID == run.JobTrackingId)), ct);
+        failed += await db.AnalysisRuns.CountAsync(x => (x.State == "failed" || x.State == "needs-review") && x.CreatedUtc >= failureCutoff &&
+            !db.AnalysisRuns.Any(next => next.CreatedUtc > x.CreatedUtc && next.State == "published"), ct);
+        stale += await db.AnalysisRuns.CountAsync(x => (x.State == "queued" || x.State == "retry" || x.State == "running") &&
+            x.NextAttemptUtc <= overdue && (x.LeaseUntilUtc == null || x.LeaseUntilUtc <= leaseGrace), ct);
         var providerErrors = await db.AiExecutions.CountAsync(x => x.Status == "failed-or-unknown" && x.CreatedUtc >= providerCutoff, ct);
         var unresolved = await db.AiExecutions.CountAsync(x => x.CreatedUtc <= leaseGrace &&
             (x.Status == "reserved" || x.Status == "dispatched" || x.Status == "failed-or-unknown"), ct);

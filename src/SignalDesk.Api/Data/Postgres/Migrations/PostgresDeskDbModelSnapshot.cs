@@ -16,7 +16,7 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129214739_ProfileResearch";
+    public override string LastMigrationId => "20261129215811_ScheduledIntelligence";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -112,6 +112,64 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.HasIndex("Provider", "Operation", "InputHash", "CreatedUtc");
 
                 b.ToTable("AiExecutions");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.AnalysisRun", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<int>("Attempts")
+                    .HasColumnType("integer");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("DraftJson")
+                    .HasColumnType("text");
+
+                b.Property<string>("Error")
+                    .HasColumnType("text");
+
+                b.Property<DateTime?>("FinishedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("InputHash")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("InputJson")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime?>("LeaseUntilUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("NextAttemptUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("ResultJson")
+                    .HasColumnType("text");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Trigger")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("WindowEndUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("WindowStartUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("State", "NextAttemptUtc");
+
+                b.ToTable("AnalysisRuns");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.CollectionRun", b =>
@@ -460,6 +518,12 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("text");
 
+                b.Property<bool>("SectorRecheckComplete")
+                    .HasColumnType("boolean");
+
+                b.Property<DateTime?>("SectorRecheckedUtc")
+                    .HasColumnType("timestamp with time zone");
+
                 b.Property<string>("State")
                     .IsRequired()
                     .HasColumnType("text");
@@ -524,6 +588,39 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                 b.HasIndex("SourceId");
 
                 b.ToTable("SearchHits");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.SectorSignalRow", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("DocumentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("PayloadJson")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("PublishedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("DocumentId")
+                    .IsUnique();
+
+                b.HasIndex("PublishedUtc");
+
+                b.ToTable("SectorSignals");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.SignalRow", b =>
@@ -709,6 +806,17 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Source");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.SectorSignalRow", b =>
+            {
+                b.HasOne("SignalDesk.Api.Data.DocumentRow", "Document")
+                    .WithMany()
+                    .HasForeignKey("DocumentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Document");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.SignalRow", b =>

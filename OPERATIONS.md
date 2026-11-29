@@ -18,6 +18,12 @@ Retain the last successful `.net-app` GitHub Actions artifact. Redeploy that art
 
 Set `Desk__EnableCollectors=false` in Azure Environment variables, apply, and let the app restart. Live briefs may remain available with `Desk__EnableLiveAi=true`. Set both flags false to stop paid work. Resume collectors only after readiness succeeds. A running job interrupted by restart remains persisted and becomes claimable after its ten-minute lease. Handler execution is bounded to five minutes.
 
+### Scheduled mission analysis
+
+Live collection also enables `AnalysisScheduler`. Every minute it rechecks up to four recent held relevance/association documents, enqueues the current six-hour UTC analysis slot if absent, and claims one due analysis run. `AnalysisRuns` persists inputs, drafts, state, attempts, due time, a five-minute lease and the final result. Database advisory locks deduplicate slots and claims across instances. Calls are bounded to two minutes; an expired lease is recoverable after restart. Completed scheduled model calls are cached in the AI ledger, and saved drafts are reused after support-check deferral.
+
+Read `/v1/intelligence/analysis-runs` for `queued`, `running`, `retry`, `deferred`, `published`, `skipped`, `failed` or `needs-review`. Failed/review analysis runs and stale claims contribute to existing operational alerts. No client POST is needed to trigger this worker. Each six-hour slot uses a 30-day evidence window; unchanged evidence causes a skipped run. `/v1/intelligence/analyses` returns only published analyses, their explicit window and their frozen cited signal summaries. `/v1/intelligence/sectors` returns original source paragraphs for sector signals. Neither represents a guarantee of exhaustive coverage.
+
 ## Verification
 
 ### Audited profile enrichment

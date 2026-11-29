@@ -3,10 +3,11 @@ using SignalDesk.Api.AI;
 using SignalDesk.Api.Configuration;
 using SignalDesk.Api.Contracts;
 using SignalDesk.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace SignalDesk.Api.Features;
 
-public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, IDecisionService decisions) : Endpoint<BriefInput, Brief>
+public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, IDecisionService decisions, IDbContextFactory<DeskDb> factory) : Endpoint<BriefInput, Brief>
 {
     public static readonly string[] Modes = ["Strategic brief", "Summarize", "Explain"];
     public static readonly string[] Audiences = ["Strategy leadership", "Business development", "Executive team", "Product and partnerships"];
@@ -60,7 +61,11 @@ public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, 
     public override async Task HandleAsync(BriefInput req, CancellationToken ct)
     {
         var catalog = await store.LoadAsync(ct);
-        var records = req.Records.Select(r => catalog.Records.FirstOrDefault(x => string.Equals(x.Id, r.Id))
+        var ids = req.Records.Select(x => x.Id).ToArray();
+        await using var db = await factory.CreateDbContextAsync(ct);
+        var sectors = (await db.SectorSignals.Where(x => ids.Contains(x.Id)).Select(x => x.PayloadJson).ToArrayAsync(ct)).Select(Wire.Decode<Signal>);
+        var available = catalog.Records.Concat(sectors).ToArray();
+        var records = req.Records.Select(r => available.FirstOrDefault(x => string.Equals(x.Id, r.Id))
             ?? throw new ApiException(400, "A selected record is not in the current catalog.")).ToArray();
         if (records.Select(r => r.Sample).Distinct().Count() != 1) ThrowError("Mixed sample/live evidence is not allowed.");
         if (string.Equals(catalog.Mode, "sample"))

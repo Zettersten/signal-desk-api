@@ -18,6 +18,9 @@ An evidence-backed competitive intelligence API for HawkEye 360 business and str
 | `GET /v1/signals/{id}` | Immutable source paragraphs and the published signal |
 | `GET /v1/competitors` | Evidence-backed profiles and activity |
 | `GET /v1/intelligence/coverage` | Topic/company coverage, collection freshness and review backlog |
+| `GET /v1/intelligence/sectors` | Supported sector-wide developments without a fabricated company link |
+| `GET /v1/intelligence/analyses` | Automatically generated, cited six-hour mission watches and evidence snapshots |
+| `GET /v1/intelligence/analysis-runs` | Durable analysis progress, deferrals, failures and review outcomes |
 | `GET /v1/discoveries` | Source links/excerpts and capture/retry/quarantine outcomes; not verified signals |
 | `GET /v1/ingestion/runs` | Recent collection outcomes, including partial article failures |
 | `GET /v1/ingestion/runs/{id}/status` | Durable job progress |
@@ -40,6 +43,10 @@ Local tools: `scripts/research-profiles.ts`, `scripts/profile-assets.ts`, `scrip
 ## Collection
 
 The scheduler checks approved sources every minute. Each source has `intervalMinutes`, `lookbackDays`, and `maxDocumentsPerRun`. [The initial source set](data/collection-sources.json) combines direct competitor news feeds, source-scoped search, government space/defense news, and agency reporting.
+
+A second worker checks the durable analysis queue every minute when live collection is enabled. It schedules one mission watch per six-hour UTC window, combining up to eight recent company and sector signals. Each run persists its exact input and generated draft before validation; published analyses retain the cited evidence snapshot. Unchanged evidence is skipped. Budget exhaustion defers work until the next UTC day; uncertain provider executions require reconciliation. Citation and support failures remain visible as `needs-review`.
+
+Sector signals require the same high relevance/domain thresholds, explicit publication dates, valid paragraph citations and support checks as company news. They use `scope: "sector"` and an empty `competitorId`, and are available through `/v1/intelligence/sectors`. The company catalog retains its linked-company contract. Both kinds can be submitted to `/v1/briefs` using stored IDs. The worker rechecks a bounded batch of recent pending relevance/association reviews to recover supported sector reporting.
 
 1. Verified feeds or Perplexity Search discover candidates. OpenAI plans bounded source/mission-specific queries.
 2. All discoveries are persisted before article processing. Tracking parameters are removed from canonical URLs.

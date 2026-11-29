@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129214734_ProfileResearch";
+    public override string LastMigrationId => "20261129215806_ScheduledIntelligence";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -106,6 +106,64 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.HasIndex("Provider", "Operation", "InputHash", "CreatedUtc");
 
                 b.ToTable("AiExecutions");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.AnalysisRun", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Attempts")
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("DraftJson")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Error")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime?>("FinishedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("InputHash")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("InputJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime?>("LeaseUntilUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("NextAttemptUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ResultJson")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Trigger")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("WindowEndUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("WindowStartUtc")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("State", "NextAttemptUtc");
+
+                b.ToTable("AnalysisRuns");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.CollectionRun", b =>
@@ -438,6 +496,12 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("TEXT");
 
+                b.Property<bool>("SectorRecheckComplete")
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTime?>("SectorRecheckedUtc")
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("State")
                     .IsRequired()
                     .HasColumnType("TEXT");
@@ -502,6 +566,39 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.HasIndex("SourceId");
 
                 b.ToTable("SearchHits");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.SectorSignalRow", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("DocumentId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("PayloadJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("PublishedUtc")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("DocumentId")
+                    .IsUnique();
+
+                b.HasIndex("PublishedUtc");
+
+                b.ToTable("SectorSignals");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.SignalRow", b =>
@@ -681,6 +778,17 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Source");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.SectorSignalRow", b =>
+            {
+                b.HasOne("SignalDesk.Api.Data.DocumentRow", "Document")
+                    .WithMany()
+                    .HasForeignKey("DocumentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Document");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.SignalRow", b =>

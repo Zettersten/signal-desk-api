@@ -27,6 +27,8 @@ public sealed class CoverageEndpoint(IDbContextFactory<DeskDb> factory, TimeProv
             await db.SearchHits.CountAsync(ct), await db.Signals.MaxAsync(x => (DateTime?)x.PublishedUtc, ct),
             await db.Sources.MaxAsync(x => x.LastSuccessUtc, ct),
             categories.ToDictionary(x => x.Name, x => x.Count, StringComparer.Ordinal),
-            competitors.ToDictionary(x => x.Name, x => x.Count, StringComparer.Ordinal)), ct);
+            competitors.ToDictionary(x => x.Name, x => x.Count, StringComparer.Ordinal),
+            await db.SectorSignals.CountAsync(ct), await db.AnalysisRuns.CountAsync(x => x.State == "published", ct),
+            await db.AnalysisRuns.Where(x => x.State == "published").MaxAsync(x => x.FinishedUtc, ct)), ct);
     }
 }

@@ -17,4 +17,6 @@ public sealed class ReviewRow
     public DateTime? DecidedUtc { get; set; }
     public string? DecidedBy { get; set; }
     public string? DecisionNote { get; set; }
+    public DateTime? SectorRecheckedUtc { get; set; }
+    public bool SectorRecheckComplete { get; set; }
 }

@@ -66,6 +66,10 @@ builder.Services.AddTransient<IntelligenceOrchestrator>();
 builder.Services.AddTransient<SourceCollector>();
 builder.Services.AddSingleton<RunQueue>();
 builder.Services.AddHostedService<CollectionScheduler>();
+builder.Services.AddSingleton<AnalysisQueue>();
+builder.Services.AddTransient<AnalysisProcessor>();
+builder.Services.AddTransient<SectorReviewRecovery>();
+builder.Services.AddHostedService<AnalysisScheduler>();
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1_000_000);
 builder.Services.AddFastEndpoints().AddJobQueues<JobRecord, JobStorage>().OpenApiDocument(o =>
 {

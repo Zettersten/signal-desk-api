@@ -34,6 +34,8 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - Review item: a held article waiting for a human decision.
 - AI execution: a recorded provider call, including its budget reservation.
 - Brief: a grounded write-up of selected signals.
+- Sector signal: supported news without a watched-company association; `scope` is `sector`, `competitorId` is empty. Retrieve from `/v1/intelligence/sectors` rather than interpreting it as a company profile.
+- Scheduled analysis: automatically produced six-hour mission watch with a 30-day window and immutable cited evidence summaries. Retrieve `/v1/intelligence/analyses`; inspect `/v1/intelligence/analysis-runs` for durable execution status. Unsupported drafts are not returned as published analysis.
 
 ## Ingestion: order of operations
 1. Confirm the mode and spend. `GET /health/ready` shows `mode`. `GET /v1/ai/executions` shows recent spend against the daily budget.
@@ -77,6 +79,7 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - Sources: `GET /v1/sources`, `PATCH /v1/sources/{id}`
 - Ingestion: `POST /v1/ingestion/runs`, `GET /v1/ingestion/runs/{id}`, `GET /v1/ingestion/runs/{id}/status`, `POST /v1/ingestion/runs/{id}/retry`
 - Collection health: `GET /v1/intelligence/coverage`, `GET /v1/ingestion/runs`, `GET /v1/discoveries`. The latter two accept `sourceId`, `state`, `limit` (1–100).
+- Sector and scheduled analysis: `GET /v1/intelligence/sectors`, `GET /v1/intelligence/analyses`, `GET /v1/intelligence/analysis-runs`. All accept `limit` (1–100). Sector feed also accepts `category` and `after`; analyses accept `after`. Brief requests may include stored sector signals.
 - Review: `GET /v1/review/items`, `POST /v1/review/items/{id}/decision`
 - AI: `GET /v1/ai/services`, `GET /v1/ai/executions`, `POST /v1/ai/executions/{id}/allow-retry`
 - Briefs: `POST /v1/briefs`
