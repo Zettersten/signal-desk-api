@@ -94,7 +94,10 @@ jobs:
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --max-time 45 "$API_BASE_URL/v1/catalog" -o catalog.json &&
               jq -e '.mode == "live" and (.competitors | length) >= 17 and (.publishers | length) == 98' catalog.json; then
-              exit 0
+              if curl --fail --silent --show-error --max-time 45 "$API_BASE_URL/v1/intelligence/analysis-runs" -o analysis-runs.json &&
+                jq -e 'type == "array"' analysis-runs.json; then
+                exit 0
+              fi
             fi
             sleep 10
           done

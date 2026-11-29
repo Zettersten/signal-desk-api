@@ -24,6 +24,8 @@ Live collection also enables `AnalysisScheduler`. Every minute it rechecks up to
 
 Read `/v1/intelligence/analysis-runs` for `queued`, `running`, `retry`, `deferred`, `published`, `skipped`, `failed` or `needs-review`. Failed/review analysis runs and stale claims contribute to existing operational alerts. No client POST is needed to trigger this worker. Each six-hour slot uses a 30-day evidence window; unchanged evidence causes a skipped run. `/v1/intelligence/analyses` returns only published analyses, their explicit window and their frozen cited signal summaries. `/v1/intelligence/sectors` returns original source paragraphs for sector signals. Neither represents a guarantee of exhaustive coverage.
 
+Run `bun scripts/verify-scheduled-intelligence.ts` after a scheduled cycle to check sector identities, published-run provenance, citations resolving to the saved evidence, company/sector mix and Tauri CORS. This verifier makes only GET requests and cannot trigger ingestion or analysis. Deployment smoke checks wait for the analysis-runs endpoint as well as the catalog, avoiding false success from the previous ready instance during package restart.
+
 ## Verification
 
 ### Audited profile enrichment
