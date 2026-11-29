@@ -198,6 +198,8 @@ CI (restore, format, build, and tests) needs no secrets. Tests use fake provider
 
 ## Azure status
 
+See [the Azure readiness checklist](AZURE_CHECKLIST.md) for the implementation sequence, runtime settings, and end-to-end acceptance checks.
+
 The existing `he-ai-poc-test` deployment workflow/secret reference is preserved. Its build now restores locked dependencies, audits packages, checks formatting, runs offline tests and explicitly publishes the API project. No local database or local configuration file is published.
 
 Hosted database selection/provisioning remains **deferred**. Authentication is not part of this API. Scalar and OpenAPI are public in Production. In Production, liveness works but readiness and `/v1` data operations return 503; the API never silently creates an ephemeral/network-share SQLite database. Do not treat a successful CD deployment as a production intelligence service until the hosted EF provider, migration/data-import strategy, secure connectivity, backups, concurrency and operational evaluations are completed.
