@@ -4,7 +4,7 @@
 
 ## Existing production environment
 
-The default parameters target `he-ai-poc-test`, `signal-desk-logs`, and `signal-desk-operations` in `rg-mbm-dev`, West US 3. Existing-hosting mode leaves web app settings/secrets intact and reconciles monitoring resources and alerts.
+The default parameters target `he-ai-poc-test`, `signal-desk-logs`, and `signal-desk-operations` in `rg-mbm-dev`. The app/workspace are in West US 3; the existing action group is regional in East US (`actionGroupLocation`). Existing-hosting mode leaves web app settings/secrets intact and reconciles monitoring resources and alerts.
 
 ```sh
 az account set --subscription 16d94bd4-fce2-47b4-a63f-5c4d943b72c9
@@ -47,3 +47,7 @@ Stale jobs must be more than 15 minutes overdue and more than 5 minutes past the
 CI compiles Bicep and runs PostgreSQL-backed operational-signal tests. In Application Insights Logs, run each compiled query from the template and verify its `value`, then inspect alert rules for enabled status, scope, threshold, and action group. Use the action group's **Test** operation to verify the notification route; the portal reports each receiver's delivery result.
 
 For a query-only drill, replace the `traces`/`dependencies` source with a KQL `datatable` containing synthetic states. Do not mutate the production ledger, consume budget, or generate live provider failures to exercise an alert.
+
+[`verify-alert-boundaries.kql`](queries/verify-alert-boundaries.kql) exercises healthy, failing, paused-collector, unresolved-call, 80% threshold, and UTC-reset conditions without changing production data.
+
+See [VERIFICATION.md](VERIFICATION.md) for deployed-resource evidence, live signal values, the 10-scenario query result, and the outstanding recipient-email verification step.

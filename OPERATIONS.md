@@ -30,7 +30,23 @@ curl --fail https://he-ai-poc-test-dhgdawetauctbffa.westus3-01.azurewebsites.net
 
 Readiness checks database connectivity, migration state, and the `live` dataset marker. Azure Health Check uses `/health/ready`. Liveness is `/health/live` and does not depend on PostgreSQL.
 
-The application emits Azure Monitor OpenTelemetry when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set. Application Insights `he-ai-poc-test` is linked to workspace `signal-desk-logs`. The `signal-desk-readiness` metric alert monitors average Health Check status below 100 and notifies action group `signal-desk-operations` (owner email).
+The application emits Azure Monitor OpenTelemetry when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set. Application Insights `he-ai-poc-test` is linked to workspace `signal-desk-logs`. All operational alerts route to action group `signal-desk-operations` (owner email, common alert schema).
+
+The [Bicep deployment](infra/azure/README.md) creates/reconciles the workspace, Application Insights, action group, readiness and HTTP-5xx metric alerts, and failed-job, stale-job, provider-error, budget, and missing-monitor log alerts. It also includes optional App Service and runtime-settings modules for reproducing the entire Azure environment. The `runtimeSecrets` parameter is secure and existing app settings are merged by default.
+
+| Alert | Condition / first response |
+| --- | --- |
+| Readiness | Average health status below 100 for the five-minute window; check database connectivity and migration state. |
+| HTTP 5xx | At least one server error in five minutes; correlate failed request traces before retrying paid work. |
+| Failed jobs | Unrecovered failed run in the last day; inspect the run and any unresolved AI execution. A newer successful source run clears it. |
+| Stale jobs | Incomplete job over 15 minutes overdue and over five minutes past its lease, or an old active run without a job; inspect scheduler/worker health. Future retries and budget deferrals are excluded. |
+| Provider errors | Provider HTTP failure in 15 minutes or an unresolved execution beyond its timeout; inspect dependencies and reconcile ledger records. |
+| Budget | USD reservations, search queries, or documents at 80% of a UTC daily limit; work defers at the cap. |
+| Monitor missing | No healthy durable-state snapshot in ten minutes; inspect application, database, and telemetry availability. |
+
+`OperationsMonitor` emits `SignalDeskOperations` every minute, reading current database state. `customDimensions.SnapshotJson` contains only aggregate counts/limits, plus schema version and timestamp. The alerts use the latest snapshot so reconciliation and the UTC reset clear their conditions. All rules auto-resolve; the state-based alerts avoid issuing a new notification for every failed poll.
+
+**Notification setup:** Azure currently marks the owner email as pending verification. A verification email has been resent. Follow that link, then run the action-group Test operation; Azure does not deliver notifications to unverified email receivers. Configuration and condition checks are recorded in [the monitoring verification report](infra/azure/VERIFICATION.md).
 
 Useful Application Insights queries:
 

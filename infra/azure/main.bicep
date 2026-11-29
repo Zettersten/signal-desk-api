@@ -6,6 +6,7 @@ param planName string = 'ASP-rgmbmdev-8095'
 param workspaceName string = 'signal-desk-logs'
 param insightsName string = appName
 param actionGroupName string = 'signal-desk-operations'
+param actionGroupLocation string = 'eastus'
 param notificationEmail string = 'erik.zettersten@highspring.com'
 
 @description('Enable for a new environment or when deliberately reconciling the App Service plan and web app configuration.')
@@ -67,7 +68,7 @@ module runtime 'runtime.bicep' = if (configureRuntime) {
 
 resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
   name: actionGroupName
-  location: 'global'
+  location: actionGroupLocation
   properties: {
     groupShortName: 'SignalDesk'
     enabled: true

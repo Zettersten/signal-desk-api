@@ -53,7 +53,7 @@ Azure hosts the API and collection worker. Fly hosts PostgreSQL and the public T
 
 ## 4. Deployment, client, and monitoring
 
-- [x] Run 58 offline tests, including real PostgreSQL migrations, hosted HTTP/restart behavior, concurrent ledgers, job claims, atomic publication, audited corrections, workflow errors, and all existing contracts.
+- [x] Run 61 offline tests, including real PostgreSQL migrations, hosted HTTP/restart behavior, concurrent ledgers, job claims, atomic publication, audited corrections, workflow errors, operational-signal classification, and all existing contracts.
 - [x] Pass Release build, formatting, locked restore, and EF pending-model checks.
 - [x] Add PostgreSQL 18 to CI, serialize deployments, and add bounded hosted-readiness/catalog smoke checks.
 - [x] Deploy from `main`; [run 46300327620](https://github.com/Zettersten/signal-desk-api/actions/runs/46300327620) passed build, tests, deployment, and hosted smoke checks for `cfd4395`.
@@ -62,6 +62,8 @@ Azure hosts the API and collection worker. Fly hosts PostgreSQL and the public T
 - [x] Configure App Service Health Check at `/health/ready`.
 - [x] Create/link Application Insights `he-ai-poc-test` and Log Analytics workspace `signal-desk-logs`; verify ingested requests, dependencies, and traces.
 - [x] Enable `signal-desk-readiness` metric alert and `signal-desk-operations` action group with owner-email notification.
+- [x] Deploy HTTP-5xx, failed-job, stale-job, provider-error, 80%-budget, and missing-monitor alerts through the Bicep template. Verify live snapshots and all 10 synthetic threshold scenarios in Azure Logs.
+- [ ] Complete the owner's Azure email-verification link and verify action-group test delivery. The portal reports **Pending**; a verification email was resent. See [verification evidence](infra/azure/VERIFICATION.md).
 - [x] Verify HTTPS catalog/resources, ETag/304, profile media, and Tauri-origin CORS preflight.
 - [x] Verify the working frontend's workspace, tray, and reader against the live Azure API using `VITE_SIGNAL_DESK_API_URL=azure`; frontend TypeScript validation passes.
 - [x] Inspect the existing frontend production CSP: it permits the exact Azure API/media origin. Pre-existing frontend changes in `/Users/zettersten/he-ca` remain on their existing branch; they are not part of this API repository's commits.
@@ -106,6 +108,7 @@ These do not block the verified single-instance service:
 - [ ] Review provider-account billing limits in the provider dashboards; the application cap is not an exact billing guarantee.
 - [ ] Expand source coverage and the initial conservative collection budget after reviewing relevance/latency/cost.
 - [ ] Select longer backup/archive retention before increasing data volume; the current policy retains evidence and audit rows without automatic deletion.
-- [ ] Add workload-specific job/provider/budget alerts as traffic establishes useful thresholds.
+- [x] Implement durable failed/stale-job, provider-error, and UTC budget monitoring signals with PostgreSQL-backed tests; codify alert thresholds/routing in Bicep alongside HTTP-5xx and missing-monitor alerts.
+- [x] Add reproducible Azure App Service, workspace, Application Insights, action group, runtime-settings, and alert provisioning; compile Bicep in CI.
 - [ ] Validate multiple active API processes and a distributed brief-concurrency limit before enabling scale-out.
 - [ ] Release the pre-existing frontend branch separately when its unrelated desktop changes are ready.

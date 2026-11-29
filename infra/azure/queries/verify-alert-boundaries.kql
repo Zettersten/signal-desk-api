@@ -1,0 +1,20 @@
+datatable(scenario:string, failedRuns:int, staleJobs:int, collectionEnabled:bool, providerErrors:int, unresolved:int, usage:real, expectedFailed:bool, expectedStale:bool, expectedProvider:bool, expectedBudget:bool)
+[
+  "healthy", 0, 0, true, 0, 0, 30.0, false, false, false, false,
+  "failed run", 1, 0, true, 0, 0, 30.0, true, false, false, false,
+  "stale lease", 0, 1, true, 0, 0, 30.0, false, true, false, false,
+  "paused collectors", 0, 1, false, 0, 0, 30.0, false, false, false, false,
+  "provider failure", 0, 0, true, 1, 0, 30.0, false, false, true, false,
+  "unresolved outcome", 0, 0, true, 0, 1, 30.0, false, false, true, false,
+  "below warning", 0, 0, true, 0, 0, 79.99, false, false, false, false,
+  "at warning", 0, 0, true, 0, 0, 80.0, false, false, false, true,
+  "at cap", 0, 0, true, 0, 0, 100.0, false, false, false, true,
+  "UTC reset", 0, 0, true, 0, 0, 0.0, false, false, false, false
+]
+| extend failedAlert = failedRuns >= 1,
+         staleAlert = collectionEnabled and staleJobs >= 1,
+         providerAlert = max_of(providerErrors, unresolved) >= 1,
+         budgetAlert = usage >= 80
+| extend passed = failedAlert == expectedFailed and staleAlert == expectedStale
+    and providerAlert == expectedProvider and budgetAlert == expectedBudget
+| project scenario, failedAlert, staleAlert, providerAlert, budgetAlert, passed
