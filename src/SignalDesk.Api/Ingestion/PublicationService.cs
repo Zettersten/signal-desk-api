@@ -24,80 +24,84 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
 
     public async Task ReviewAsync(DocumentRow document, string reason, PublicationProposal? proposal, CancellationToken ct)
     {
-        await using var db = await factory.CreateDbContextAsync(ct);
-        if (!await db.Reviews.AnyAsync(x => x.DocumentId == document.Id, ct))
-            db.Reviews.Add(new()
-            {
-                Id = $"review-{document.Id}",
-                DocumentId = document.Id,
-                Reason = reason,
-                ProposalJson = proposal is null ? null : Wire.Encode(proposal),
-                CreatedUtc = clock.GetUtcNow().UtcDateTime
-            });
-        var saved = await db.Documents.FindAsync([document.Id], ct);
-        if (saved is not null) saved.State = "review";
-        await db.SaveChangesAsync(ct);
+        await DatabaseTransaction.RunAsync(factory, "publication", async (db, token) =>
+        {
+            if (!await db.Reviews.AnyAsync(x => x.DocumentId == document.Id, ct))
+                db.Reviews.Add(new()
+                {
+                    Id = $"review-{document.Id}",
+                    DocumentId = document.Id,
+                    Reason = reason,
+                    ProposalJson = proposal is null ? null : Wire.Encode(proposal),
+                    CreatedUtc = clock.GetUtcNow().UtcDateTime
+                });
+            var saved = await db.Documents.FindAsync([document.Id], ct);
+            if (saved is not null) saved.State = "review";
+            await db.SaveChangesAsync(ct);
+            return true;
+        }, ct);
     }
 
     public async Task PublishAsync(string documentId, PublicationProposal proposal, bool approveFacts, CancellationToken ct,
         string? reviewId = null, string? reviewer = null, string? note = null)
     {
-        await using var db = await factory.CreateDbContextAsync(ct);
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        ReviewRow? review = reviewId is null ? null : await LoadPendingReviewAsync(db, reviewId, documentId, ct);
-        var document = await db.Documents.Include(d => d.Source).ThenInclude(s => s.Publisher)
-            .SingleAsync(x => x.Id == documentId, ct);
-        if (document.PublishedUtc is null || document.PublishedUtc > clock.GetUtcNow().UtcDateTime.AddMinutes(5))
-            throw new ApiException(400, "A supported publication timestamp is required.");
-        var companies = (await db.Competitors.ToArrayAsync(ct)).Select(c => Wire.Decode<Competitor>(c.ProfileJson)).ToArray();
-        var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
-        var draft = proposal.Draft;
-        if (!ValidDraft(draft, paragraphs, companies) || !Wire.Categories.Contains(proposal.Assessment.Category))
-            throw new ApiException(400, "Proposal lacks valid identity, content, or exact evidence.");
-        if (await db.Signals.AnyAsync(s => s.DocumentId == documentId, ct))
+        await DatabaseTransaction.RunAsync(factory, "publication", async (db, token) =>
         {
-            if (review is not null) throw new ApiException(409, "Evidence has already been published.");
-            return;
-        }
-        var company = companies.Single(c => string.Equals(c.Id, draft.CompetitorId));
-        var date = DateTime.SpecifyKind(document.PublishedUtc.Value, DateTimeKind.Utc);
-        var age = (clock.GetUtcNow().UtcDateTime - date).TotalDays;
-        var importance = Math.Clamp(25 + proposal.Assessment.Significance * 20 + (age <= 2 ? 15 : age <= 7 ? 5 : 0), 0, 100);
-        var signal = new Signal($"live-{document.Id}", company.Id, document.Source.PublisherId,
-            company.Name, document.Source.Publisher.Name, draft.Title, draft.Summary, paragraphs,
-            date.ToString("O"), proposal.Assessment.Category, importance, date.ToString("HH:mm", CultureInfo.InvariantCulture),
-            company.Mark, company.Tone, false, document.CanonicalUrl);
-        db.Signals.Add(new()
-        {
-            Id = signal.Id,
-            CompetitorId = company.Id,
-            PublisherId = signal.PublisherId,
-            DocumentId = documentId,
-            PublishedUtc = date,
-            Category = signal.Category,
-            Importance = importance,
-            PayloadJson = Wire.Encode(signal)
-        });
-        if (approveFacts) await ApplyApprovedFactsAsync(db, document, company, draft, date, signal.Category, ct);
-        db.Activities.Add(new()
-        {
-            Id = $"activity-{signal.Id}",
-            CompetitorId = company.Id,
-            CreatedUtc = clock.GetUtcNow().UtcDateTime,
-            PayloadJson = Wire.Encode(new ProfileActivity(date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                approveFacts && draft.Facts.Length > 0 ? "Reviewed profile evidence added" : "Evidence added",
-                signal.Title, signal.Id))
-        });
-        document.State = "published";
-        if (review is not null)
-        {
-            review.State = "accepted";
-            review.DecidedUtc = clock.GetUtcNow().UtcDateTime;
-            review.DecidedBy = reviewer;
-            review.DecisionNote = note;
-        }
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
+            ReviewRow? review = reviewId is null ? null : await LoadPendingReviewAsync(db, reviewId, documentId, ct);
+            var document = await db.Documents.Include(d => d.Source).ThenInclude(s => s.Publisher)
+                .SingleAsync(x => x.Id == documentId, ct);
+            if (document.PublishedUtc is null || document.PublishedUtc > clock.GetUtcNow().UtcDateTime.AddMinutes(5))
+                throw new ApiException(400, "A supported publication timestamp is required.");
+            var companies = (await db.Competitors.ToArrayAsync(ct)).Select(c => Wire.Decode<Competitor>(c.ProfileJson)).ToArray();
+            var paragraphs = Wire.Decode<Paragraph[]>(document.ParagraphsJson);
+            var draft = proposal.Draft;
+            if (!ValidDraft(draft, paragraphs, companies) || !Wire.Categories.Contains(proposal.Assessment.Category))
+                throw new ApiException(400, "Proposal lacks valid identity, content, or exact evidence.");
+            if (await db.Signals.AnyAsync(s => s.DocumentId == documentId, ct))
+            {
+                if (review is not null) throw new ApiException(409, "Evidence has already been published.");
+                return false;
+            }
+            var company = companies.Single(c => string.Equals(c.Id, draft.CompetitorId));
+            var date = DateTime.SpecifyKind(document.PublishedUtc.Value, DateTimeKind.Utc);
+            var age = (clock.GetUtcNow().UtcDateTime - date).TotalDays;
+            var importance = Math.Clamp(25 + proposal.Assessment.Significance * 20 + (age <= 2 ? 15 : age <= 7 ? 5 : 0), 0, 100);
+            var signal = new Signal($"live-{document.Id}", company.Id, document.Source.PublisherId,
+                company.Name, document.Source.Publisher.Name, draft.Title, draft.Summary, paragraphs,
+                date.ToString("O"), proposal.Assessment.Category, importance, date.ToString("HH:mm", CultureInfo.InvariantCulture),
+                company.Mark, company.Tone, false, document.CanonicalUrl);
+            db.Signals.Add(new()
+            {
+                Id = signal.Id,
+                CompetitorId = company.Id,
+                PublisherId = signal.PublisherId,
+                DocumentId = documentId,
+                PublishedUtc = date,
+                Category = signal.Category,
+                Importance = importance,
+                PayloadJson = Wire.Encode(signal)
+            });
+            if (approveFacts) await ApplyApprovedFactsAsync(db, document, company, draft, date, signal.Category, ct);
+            db.Activities.Add(new()
+            {
+                Id = $"activity-{signal.Id}",
+                CompetitorId = company.Id,
+                CreatedUtc = clock.GetUtcNow().UtcDateTime,
+                PayloadJson = Wire.Encode(new ProfileActivity(date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    approveFacts && draft.Facts.Length > 0 ? "Reviewed profile evidence added" : "Evidence added",
+                    signal.Title, signal.Id))
+            });
+            document.State = "published";
+            if (review is not null)
+            {
+                review.State = "accepted";
+                review.DecidedUtc = clock.GetUtcNow().UtcDateTime;
+                review.DecidedBy = reviewer;
+                review.DecisionNote = note;
+            }
+            await db.SaveChangesAsync(ct);
+            return true;
+        }, ct);
     }
 
     private static async Task<ReviewRow> LoadPendingReviewAsync(DeskDb db, string reviewId, string documentId, CancellationToken ct)

@@ -18,18 +18,22 @@ public sealed class JobStorage(IDbContextFactory<DeskDb> factory) : IJobStorageP
 
     public async Task<ICollection<JobRecord>> GetNextBatchAsync(PendingJobSearchParams<JobRecord> parameters)
     {
-        var ct = parameters.CancellationToken;
-        await using var db = await factory.CreateDbContextAsync(ct);
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var records = await db.Jobs.Where(parameters.Match).Take(parameters.Limit).ToArrayAsync(ct);
-        foreach (var record in records)
+        return await ClaimAsync(parameters.Match, parameters.Limit, parameters.CancellationToken);
+    }
+
+    public async Task<ICollection<JobRecord>> ClaimAsync(System.Linq.Expressions.Expression<Func<JobRecord, bool>> match, int limit, CancellationToken ct)
+    {
+        return await DatabaseTransaction.RunAsync(factory, "job-claims", async (db, token) =>
         {
-            record.DequeueAfter = DateTime.UtcNow.AddMinutes(10);
-            record.State = "running";
-        }
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
-        return records;
+            var records = await db.Jobs.Where(match).OrderBy(x => x.ExecuteAfter).Take(limit).ToArrayAsync(ct);
+            foreach (var record in records)
+            {
+                record.DequeueAfter = DateTime.UtcNow.AddMinutes(10);
+                record.State = "running";
+            }
+            await db.SaveChangesAsync(ct);
+            return (ICollection<JobRecord>)records;
+        }, ct);
     }
 
     public async Task MarkJobAsCompleteAsync(JobRecord record, CancellationToken ct)

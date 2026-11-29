@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace SignalDesk.Api.Data;
 
-public sealed class DeskDb(DbContextOptions<DeskDb> options) : DbContext(options)
+public class DeskDb(DbContextOptions options) : DbContext(options)
 {
     public DbSet<DatasetRow> Dataset => Set<DatasetRow>();
     public DbSet<CompetitorRow> Competitors => Set<CompetitorRow>();

@@ -8,6 +8,7 @@ using SignalDesk.Api.Configuration;
 using SignalDesk.Api.Data;
 using SignalDesk.Api.AI;
 using SignalDesk.Api.Ingestion;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 if (builder.Environment.IsDevelopment()) builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
@@ -16,16 +17,18 @@ builder.Services.Configure<DeskOptions>(builder.Configuration.GetSection("Desk")
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("AiServices"));
 var desk = builder.Configuration.GetSection("Desk").Get<DeskOptions>() ?? new();
 if (desk.Mode is not ("sample" or "live")) throw new InvalidOperationException("Desk:Mode must be sample or live.");
-var local = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
-if (!local && (desk.EnableCollectors || desk.EnableLiveAi))
-    throw new InvalidOperationException("Hosted database integration is deferred. Hosted collection is disabled.");
-var databasePath = Path.GetFullPath(desk.DatabasePath.Replace("{mode}", desk.Mode), builder.Environment.ContentRootPath);
-if (local) Directory.CreateDirectory(Path.GetDirectoryName(databasePath)!);
-using var databaseLock = builder.Environment.IsDevelopment()
-    ? new FileStream(databasePath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None)
+var database = DatabaseConfiguration.Register(builder, desk);
+builder.Services.AddSingleton(database);
+builder.Services.AddSingleton<DatabaseReadiness>();
+if (!database.Configured && (desk.EnableCollectors || desk.EnableLiveAi))
+    throw new InvalidOperationException("Configure hosted PostgreSQL before enabling live features.");
+if (!builder.Environment.IsEnvironment("Testing"))
+    LiveConfiguration.Validate(desk, builder.Configuration.GetSection("AiServices").Get<AiOptions>() ?? new(), builder.Configuration);
+using var databaseLock = database.LocalSqlite && builder.Environment.IsDevelopment()
+    ? new FileStream(database.DatabasePath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None)
     : null;
-builder.Services.AddPooledDbContextFactory<DeskDb>(o => o.UseSqlite(
-    $"Data Source={databasePath};Foreign Keys=True;Default Timeout=10"));
+if (!string.IsNullOrWhiteSpace(builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]))
+    builder.Services.AddOpenTelemetry().UseAzureMonitor();
 builder.Services.AddSingleton<CatalogStore>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AiLedger>();
@@ -90,12 +93,27 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(desk.Allowed
     .WithExposedHeaders("ETag")));
 
 var app = builder.Build();
+var initializeOnly = args.Contains("--initialize-database", StringComparer.Ordinal);
+if (database.Configured && (database.LocalSqlite || desk.InitializeDatabase || initializeOnly))
+{
+    var factory = app.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
+    await using var db = await factory.CreateDbContextAsync();
+    await SeedData.InitializeAsync(db, desk.Mode);
+    app.Logger.LogInformation("Database initialized for {Mode} mode using {Provider}", desk.Mode, db.Database.ProviderName);
+}
+if (initializeOnly)
+{
+    if (!database.Configured) throw new InvalidOperationException("Configure a database before initializing it.");
+    return;
+}
+if (database.Configured && !await app.Services.GetRequiredService<DatabaseReadiness>().CheckAsync(CancellationToken.None))
+    throw new InvalidOperationException("Initialize the database and verify Desk:Mode before starting the API.");
 app.Use(async (context, next) =>
 {
     try
     {
-        if (!local && context.Request.Path.StartsWithSegments("/v1", StringComparison.OrdinalIgnoreCase))
-            throw new ApiException(503, "Hosted database configuration is deferred. Use local development.");
+        if (!database.Configured && context.Request.Path.StartsWithSegments("/v1", StringComparison.OrdinalIgnoreCase))
+            throw new ApiException(503, "Hosted PostgreSQL is not configured.");
         await next(context);
     }
     catch (ApiException error)
@@ -121,24 +139,16 @@ app.UseFastEndpoints(o =>
     o.Endpoints.Configurator = ep => ep.DontAutoTag();
 });
 app.MapGet("/health/live", () => Results.Ok(new { status = "alive" })).AllowAnonymous().WithTags("Health");
-app.MapGet("/health/ready", async (IDbContextFactory<DeskDb> factory, CancellationToken ct) =>
+app.MapGet("/health/ready", async (DatabaseReadiness readiness, CancellationToken ct) =>
 {
-    if (!local) return Results.Problem(statusCode: 503, title: "Hosted persistence not configured.");
-    await using var db = await factory.CreateDbContextAsync(ct);
-    return await db.Database.CanConnectAsync(ct) && !(await db.Database.GetPendingMigrationsAsync(ct)).Any()
-        ? Results.Ok(new { status = "ready", mode = desk.Mode }) : Results.Problem(statusCode: 503);
+    return await readiness.CheckAsync(ct)
+        ? Results.Ok(new { status = "ready", mode = desk.Mode })
+        : Results.Problem(statusCode: 503, title: "Database is unavailable, uninitialized, or has a different dataset mode.");
 }).AllowAnonymous().WithTags("Health");
 app.MapOpenApi().AllowAnonymous();
 app.MapScalarApiReference(o => o.WithTitle("Signal Desk API").AddDocument("v1").DisableAgent()).AllowAnonymous();
 app.MapGet("/", () => Results.Redirect("/scalar/v1")).AllowAnonymous();
-if (local)
-{
-    await using var scope = app.Services.CreateAsyncScope();
-    var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<DeskDb>>();
-    await using var db = await factory.CreateDbContextAsync();
-    await SeedData.InitializeAsync(db, desk.Mode);
-}
-if (local && desk.EnableCollectors)
+if (database.Configured && desk.EnableCollectors)
     app.UseJobQueues(o => { o.MaxConcurrency = 1; o.ExecutionTimeLimit = TimeSpan.FromMinutes(5); });
 app.Run();
 

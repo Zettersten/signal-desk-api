@@ -56,9 +56,10 @@ public sealed class ReviewDecisionEndpoint(IDbContextFactory<DeskDb> factory, Pu
             return;
         }
         var reviewer = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "anonymous";
-        var changed = await db.Reviews.Where(x => x.Id == review.Id && x.State == "pending").ExecuteUpdateAsync(s =>
-            s.SetProperty(x => x.State, "rejected").SetProperty(x => x.DecidedUtc, DateTime.UtcNow)
-                .SetProperty(x => x.DecidedBy, reviewer).SetProperty(x => x.DecisionNote, req.Note), ct);
+        var changed = await DatabaseTransaction.RunAsync(factory, "publication", (transactionDb, token) =>
+            transactionDb.Reviews.Where(x => x.Id == review.Id && x.State == "pending").ExecuteUpdateAsync(s =>
+                s.SetProperty(x => x.State, "rejected").SetProperty(x => x.DecidedUtc, DateTime.UtcNow)
+                    .SetProperty(x => x.DecidedBy, reviewer).SetProperty(x => x.DecisionNote, req.Note), token), ct);
         if (changed != 1) { await Send.ResultAsync(TypedResults.Conflict()); return; }
         await Send.NoContentAsync(ct);
     }

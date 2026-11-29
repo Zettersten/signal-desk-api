@@ -48,39 +48,45 @@ public sealed class AiLedger(IDbContextFactory<DeskDb> factory, IOptions<DeskOpt
         await gate.WaitAsync(ct);
         try
         {
-            await using var db = await factory.CreateDbContextAsync(ct);
-            var now = clock.GetUtcNow().UtcDateTime;
-            if (cache)
+            var reservationId = Guid.NewGuid().ToString("N");
+            return await DatabaseTransaction.RunAsync(factory, "ai-budget", async (db, token) =>
             {
-                var cached = await db.AiExecutions.AsNoTracking().Where(x =>
-                    x.Provider == provider && x.Operation == operation && x.Model == model &&
-                    x.InputHash == hash && x.Status == "complete" && x.ResultJson != null)
-                    .OrderByDescending(x => x.CreatedUtc).FirstOrDefaultAsync(ct);
-                if (cached?.ResultJson is not null) return new(cached.ResultJson, null);
-            }
-            if (await db.AiExecutions.AnyAsync(x => x.Provider == provider && x.Operation == operation &&
-                x.Model == model && x.InputHash == hash &&
-                (x.Status == "reserved" || x.Status == "dispatched" || x.Status == "failed-or-unknown"), ct))
-                throw new ApiException(409, "An earlier AI request has an uncertain outcome. Reconcile it in AI executions before explicitly allowing retry.");
-            var today = await db.AiExecutions.Where(x => x.CreatedUtc >= now.Date).ToArrayAsync(ct);
-            if (today.Sum(x => x.ReservedUsd) + reserve > options.Value.DailyBudgetUsd ||
-                (string.Equals(provider, "perplexity") &&
-                    today.Where(x => string.Equals(x.Provider, provider)).Sum(x => x.Units) + units > options.Value.DailySearchQueries) ||
-                (string.Equals(operation, "transform") && today.Count(x => string.Equals(x.Operation, operation)) >= options.Value.DailyDocuments))
-                throw new ApiException(429, "Daily intelligence budget reached; work is deferred.");
-            var row = new AiExecution
-            {
-                Provider = provider,
-                Operation = operation,
-                Model = model,
-                InputHash = hash,
-                CreatedUtc = now,
-                ReservedUsd = reserve,
-                Units = units
-            };
-            db.AiExecutions.Add(row);
-            await db.SaveChangesAsync(ct);
-            return new(null, row);
+                var committed = await db.AiExecutions.FindAsync([reservationId], token);
+                if (committed is not null) return new Reservation(null, committed);
+                var now = clock.GetUtcNow().UtcDateTime;
+                if (cache)
+                {
+                    var cached = await db.AiExecutions.AsNoTracking().Where(x =>
+                        x.Provider == provider && x.Operation == operation && x.Model == model &&
+                        x.InputHash == hash && x.Status == "complete" && x.ResultJson != null)
+                        .OrderByDescending(x => x.CreatedUtc).FirstOrDefaultAsync(ct);
+                    if (cached?.ResultJson is not null) return new Reservation(cached.ResultJson, null);
+                }
+                if (await db.AiExecutions.AnyAsync(x => x.Provider == provider && x.Operation == operation &&
+                    x.Model == model && x.InputHash == hash &&
+                    (x.Status == "reserved" || x.Status == "dispatched" || x.Status == "failed-or-unknown"), ct))
+                    throw new ApiException(409, "An earlier AI request has an uncertain outcome. Reconcile it in AI executions before explicitly allowing retry.");
+                var today = await db.AiExecutions.Where(x => x.CreatedUtc >= now.Date).ToArrayAsync(ct);
+                if (today.Sum(x => x.ReservedUsd) + reserve > options.Value.DailyBudgetUsd ||
+                    (string.Equals(provider, "perplexity") &&
+                        today.Where(x => string.Equals(x.Provider, provider)).Sum(x => x.Units) + units > options.Value.DailySearchQueries) ||
+                    (string.Equals(operation, "transform") && today.Count(x => string.Equals(x.Operation, operation)) >= options.Value.DailyDocuments))
+                    throw new ApiException(429, "Daily intelligence budget reached; work is deferred.");
+                var row = new AiExecution
+                {
+                    Id = reservationId,
+                    Provider = provider,
+                    Operation = operation,
+                    Model = model,
+                    InputHash = hash,
+                    CreatedUtc = now,
+                    ReservedUsd = reserve,
+                    Units = units
+                };
+                db.AiExecutions.Add(row);
+                await db.SaveChangesAsync(ct);
+                return new Reservation(null, row);
+            }, ct);
         }
         finally { gate.Release(); }
     }

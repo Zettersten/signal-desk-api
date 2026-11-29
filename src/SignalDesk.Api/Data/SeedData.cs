@@ -8,10 +8,23 @@ public static class SeedData
     public static async Task InitializeAsync(DeskDb db, string mode, CancellationToken ct = default)
     {
         await db.Database.MigrateAsync(ct);
-        await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;", ct);
+        if (db.Database.IsSqlite()) await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;", ct);
+        await db.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        {
+            db.ChangeTracker.Clear();
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            if (db.Database.IsNpgsql())
+                await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(73184001)", ct);
+            await ImportAsync(db, mode, ct);
+            await transaction.CommitAsync(ct);
+        });
+    }
+
+    private static async Task ImportAsync(DeskDb db, string mode, CancellationToken ct)
+    {
         var dataset = await db.Dataset.FindAsync([1], ct);
         if (dataset is not null && !string.Equals(dataset.Mode, mode))
-            throw new InvalidOperationException("Database mode differs from Desk:Mode. Choose a separate database file.");
+            throw new InvalidOperationException("Database mode differs from Desk:Mode. Choose a separate database.");
         if (dataset is null)
         {
             if (await db.Signals.AnyAsync(ct))

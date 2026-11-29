@@ -12,25 +12,25 @@ public sealed class CatalogStore(IDbContextFactory<DeskDb> factory, IOptions<Des
 {
     public async Task<Catalog> LoadAsync(CancellationToken ct)
     {
-        await using var db = await factory.CreateDbContextAsync(ct);
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var records = await db.Signals.AsNoTracking().OrderByDescending(x => x.PublishedUtc)
-            .ThenBy(x => x.Id).Select(x => x.PayloadJson).ToArrayAsync(ct);
-        var competitors = await db.Competitors.AsNoTracking().OrderBy(x => x.Name).ToArrayAsync(ct);
-        var activity = await db.Activities.AsNoTracking().OrderByDescending(x => x.CreatedUtc).ToArrayAsync(ct);
-        var publishers = await db.Publishers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.ProfileJson).ToArrayAsync(ct);
-        var profiles = competitors.Select(row =>
+        return await DatabaseTransaction.RunAsync(factory, null, async (db, token) =>
         {
-            var profile = Wire.Decode<Competitor>(row.ProfileJson);
-            return profile with
+            var records = await db.Signals.AsNoTracking().OrderByDescending(x => x.PublishedUtc)
+                .ThenBy(x => x.Id).Select(x => x.PayloadJson).ToArrayAsync(ct);
+            var competitors = await db.Competitors.AsNoTracking().OrderBy(x => x.Name).ToArrayAsync(ct);
+            var activity = await db.Activities.AsNoTracking().OrderByDescending(x => x.CreatedUtc).ToArrayAsync(ct);
+            var publishers = await db.Publishers.AsNoTracking().OrderBy(x => x.Name).Select(x => x.ProfileJson).ToArrayAsync(ct);
+            var profiles = competitors.Select(row =>
             {
-                Activity = [.. activity.Where(a => string.Equals(a.CompetitorId, row.Id))
+                var profile = Wire.Decode<Competitor>(row.ProfileJson);
+                return profile with
+                {
+                    Activity = [.. activity.Where(a => string.Equals(a.CompetitorId, row.Id))
                     .Select(a => Wire.Decode<ProfileActivity>(a.PayloadJson)), .. profile.Activity]
-            };
-        }).ToArray();
-        await transaction.CommitAsync(ct);
-        return new(records.Select(Wire.Decode<Signal>).ToArray(), profiles,
-            publishers.Select(Wire.Decode<Publisher>).ToArray(), options.Value.Mode);
+                };
+            }).ToArray();
+            return new Catalog(records.Select(Wire.Decode<Signal>).ToArray(), profiles,
+                publishers.Select(Wire.Decode<Publisher>).ToArray(), options.Value.Mode);
+        }, ct, System.Data.IsolationLevel.RepeatableRead);
     }
 
     public static string Hash(string value) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
