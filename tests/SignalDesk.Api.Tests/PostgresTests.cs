@@ -127,7 +127,7 @@ public sealed class PostgresTests
         await using var db = factory.CreateDbContext();
         await SeedData.InitializeAsync(db, "live", Ct);
         Assert.Empty(await db.Database.GetPendingMigrationsAsync(Ct));
-        Assert.Equal(12, await db.Competitors.CountAsync(Ct));
+        Assert.Equal(17, await db.Competitors.CountAsync(Ct));
         Assert.Equal(98, await db.Sources.CountAsync(Ct));
         Assert.Empty(await db.Signals.ToArrayAsync(Ct));
         await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, "sample", Ct));

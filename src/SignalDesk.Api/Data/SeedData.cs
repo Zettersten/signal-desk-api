@@ -39,6 +39,7 @@ public static class SeedData
             Path.Combine(AppContext.BaseDirectory, "data/seeds/sample-catalog.json"), ct));
         if (!await db.Competitors.AnyAsync(ct)) SeedCompetitors(db, sample, mode);
         if (!await db.Publishers.AnyAsync(ct)) await SeedPublishersAsync(db, sample, mode, ct);
+        if (string.Equals(mode, "live", StringComparison.Ordinal)) await MarketCompanyRegistry.ImportAsync(db, ct);
         if (string.Equals(mode, "sample") && !await db.Signals.AnyAsync(ct))
             db.Signals.AddRange(sample.Records.Select(s => new SignalRow
             {

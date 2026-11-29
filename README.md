@@ -27,6 +27,8 @@ An evidence-backed competitive intelligence API for HawkEye 360 business and str
 
 Signal categories are stable: RF Analytics, Spectrum & GNSS, Earth Observation, Maritime Analytics, Space Domain Awareness, Space Infrastructure, and Market & Policy. Importance is a versioned prioritization heuristic, not a truth probability. Date-only publications carry `datePrecision: "day"`; no precise publication time is invented.
 
+The live watchlist includes 17 companies, including adjacent space-domain-awareness and defense-platform providers LeoLabs, Anduril, Vyoma, Viasat and AST SpaceMobile. New entries start with evidence-pending profiles; reviewed reporting supplies their activity. Government-wide developments without a supported company association remain available as discoveries and review evidence.
+
 ## Collection
 
 The scheduler checks approved sources every minute. Each source has `intervalMinutes`, `lookbackDays`, and `maxDocumentsPerRun`. [The initial source set](data/collection-sources.json) combines direct competitor news feeds, source-scoped search, government space/defense news, and agency reporting.

@@ -53,6 +53,14 @@ public sealed class CollectionResilienceTests
         Assert.Equal("https://iceye.com/news?id=5", SourceSchedule.CanonicalUrl(new Uri("https://iceye.com/news?id=5&utm_source=test&fbclid=test#section")));
     }
 
+    [Theory]
+    [InlineData("https://spacenews.com/author/editor/", true)]
+    [InlineData("https://spacenews.com/?eventDisplay=past", true)]
+    [InlineData("https://planet.com/pulse/category/stories/page/2/", true)]
+    [InlineData("https://ir.spire.com/news-events/press-releases/detail/316/results", false)]
+    public void Listing_pages_are_indexed_without_article_analysis(string url, bool listing) =>
+        Assert.Equal(listing, SourceSchedule.IsListing(new Uri(url)));
+
     [Fact]
     public async Task Failed_article_does_not_abort_batch_and_repeated_discoveries_are_not_reprocessed()
     {

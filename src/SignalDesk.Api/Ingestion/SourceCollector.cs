@@ -86,7 +86,8 @@ public sealed class SourceCollector(
                 Snippet = hit.Snippet,
                 Date = hit.Date,
                 DiscoveredUtc = now,
-                State = date < now.AddDays(-source.LookbackDays) ? "outside-lookback" : source.AllowArticleCapture ? "discovered" : "indexed-only"
+                State = SourceSchedule.IsListing(uri) ? "indexed-listing" : date < now.AddDays(-source.LookbackDays)
+                    ? "outside-lookback" : source.AllowArticleCapture ? "discovered" : "indexed-only"
             });
             run.Discovered++;
         }
@@ -129,6 +130,7 @@ public sealed class SourceCollector(
 
     private async Task ProcessHitAsync(SearchHitRow hit, SourceRow source, DeskDb db, CancellationToken ct)
     {
+        if (SourceSchedule.IsListing(new Uri(hit.Url))) { hit.State = "indexed-listing"; return; }
         var existing = await db.Documents.Where(x => x.SourceId == source.Id && x.CanonicalUrl == hit.Url)
             .OrderByDescending(x => x.FetchedUtc).FirstOrDefaultAsync(ct);
         if (existing is not null && existing.State is "published" or "review" or "irrelevant") { hit.State = "processed"; return; }

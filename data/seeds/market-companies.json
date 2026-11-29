@@ -1,0 +1,7 @@
+[
+  { "id": "leolabs", "name": "LeoLabs", "mark": "L", "tone": "blue", "website": "https://leolabs.space" },
+  { "id": "anduril", "name": "Anduril", "mark": "A", "tone": "blue", "website": "https://www.anduril.com" },
+  { "id": "vyoma", "name": "Vyoma", "mark": "V", "tone": "blue", "website": "https://www.vyoma.space" },
+  { "id": "viasat", "name": "Viasat", "mark": "V", "tone": "blue", "website": "https://www.viasat.com" },
+  { "id": "ast-spacemobile", "name": "AST SpaceMobile", "mark": "AS", "tone": "blue", "website": "https://ast-science.com" }
+]

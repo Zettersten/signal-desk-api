@@ -16,4 +16,12 @@ public static class SourceSchedule
             .SelectMany(p => p.Value.Select(value => new KeyValuePair<string, string?>(p.Key, value)));
         return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(builder.Uri.AbsoluteUri, retained);
     }
+
+    public static bool IsListing(Uri uri)
+    {
+        var segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        return segments.Any(s => new[] { "author", "tag", "category", "search", "events" }.Contains(s, StringComparer.OrdinalIgnoreCase)) ||
+            Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query).Keys.Any(k =>
+                new[] { "s", "eventDisplay", "tribe_organizer", "tribe-bar-date" }.Contains(k, StringComparer.OrdinalIgnoreCase));
+    }
 }

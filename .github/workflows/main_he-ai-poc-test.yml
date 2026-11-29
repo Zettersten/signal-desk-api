@@ -92,4 +92,4 @@ jobs:
           curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 10 --max-time 45 "$API_BASE_URL/health/ready" -o ready.json
           jq -e '.status == "ready" and .mode == "live"' ready.json
           curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 10 --max-time 45 "$API_BASE_URL/v1/catalog" -o catalog.json
-          jq -e '.mode == "live" and (.competitors | length) == 12 and (.publishers | length) == 98' catalog.json
+          jq -e '.mode == "live" and (.competitors | length) >= 17 and (.publishers | length) == 98' catalog.json

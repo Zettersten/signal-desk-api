@@ -87,7 +87,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
         GenerateAsync<SignalDraft>("transform", options.Value.TransformerModel,
             "Write a short attributed title and a factual summary of at most 60 words for business analysts tracking the supplied mission. " +
             "Select the primary competitor from the supplied IDs. Focus on one concrete development and preserve test/planned/announced qualifiers. " +
-            "Cite the paragraph IDs that support every statement. Prefer a short verbatim source sentence when it is already clear. " +
+            "Return supporting paragraph IDs in paragraphIds, never embedded in title or summary. Prefer a short verbatim source sentence when it is already clear. " +
             "Return facts as an empty array: this stage publishes news, not permanent company-profile assertions. Do not add strategic speculation or infer contract amounts.",
             new
             {
@@ -102,6 +102,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
             "Audit the selected evidence, then write the requested analysis for HawkEye 360 in <=800 words. " +
             "Use plain text or Markdown headings/lists; no HTML or images. Write each factual statement as one short sentence that closely follows the wording of a single cited record, and end it with that record's [recordId]. Never combine two facts in one sentence. Do not add figures, dates, names or causes that the cited record does not state. " +
             "Clearly label interpretation, evidence gaps, and next verification steps: start each such paragraph with 'Interpretation:', 'Evidence gap:', or 'Next verification:'. Every other paragraph must be a factual statement supported by the cited records. Do not browse or add sources. " +
+            "Commentary may express implications or questions but cannot introduce new factual claims. Distinguish launched hardware from completed commissioning and operational service. " +
             "Return recordIds listing all cited IDs. If any input is sample, label the entire analysis fictional.",
             input, ct, cache: false, validate: draft => draft.Text.Length <= 16000 &&
                 !draft.Text.Contains('<') && draft.RecordIds.All(id => input.Records.Any(r => string.Equals(r.Id, id))));
