@@ -8,8 +8,8 @@ public sealed class ApproveSourceValidator : Validator<ApproveSourceRequest>
     public ApproveSourceValidator()
     {
         RuleFor(x => x.Kind)
-            .Must(k => k is "search" or "rss")
-            .WithMessage("Choose search or rss.");
+            .Must(k => k is "search" or "rss" or "newsroom")
+            .WithMessage("Choose search, rss or newsroom.");
         RuleFor(x => x.RightsAcknowledgement)
             .NotEmpty().MaximumLength(4000)
             .Must(r => r is not null && r.Trim().Length >= 20)

@@ -1,0 +1,1995 @@
+[
+  {
+    "id": "aerospacelab",
+    "name": "Aerospacelab",
+    "kind": "company",
+    "website": "https://aerospacelab.com",
+    "observedUrl": "https://www.ectro.space/",
+    "checkedUtc": "2026-11-30T19:17:06.877Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Ectro",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "ainvest",
+    "name": "AInvest",
+    "kind": "financial-platform",
+    "website": "https://ainvest.com",
+    "observedUrl": "https://ainvest.com",
+    "checkedUtc": "2026-11-30T19:17:05.807Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "air-space-forces-magazine",
+    "name": "Air & Space Forces Magazine",
+    "kind": "trade-publication",
+    "website": "https://airandspaceforces.com",
+    "observedUrl": "https://www.airandspaceforces.com/",
+    "checkedUtc": "2026-11-30T19:17:05.847Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Home | Air &amp; Space Forces Magazine",
+    "feeds": [
+      {
+        "url": "https://www.airandspaceforces.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 9
+      }
+    ],
+    "newsrooms": [
+      "https://www.airandspaceforces.com/news",
+      "https://www.airandspaceforces.com/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "airbus",
+    "name": "Airbus",
+    "kind": "company",
+    "website": "https://airbus.com",
+    "observedUrl": "https://www.airbus.com/en",
+    "checkedUtc": "2026-11-30T19:17:05.928Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Pioneering sustainable aerospace | AirbusLinkedInXFacebookInstagramYouTubeTikTok",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.airbus.com/en/newsroom",
+      "https://www.airbus.com/en/newsroom/stories/2026-11-airbus-space-technology-facilitates-scientific-research-in-antarctica",
+      "https://www.airbus.com/en/newsroom/stories/2026-11-performance-and-precision-in-action-shaping-future-utility-helicopter-missions",
+      "https://www.airbus.com/en/newsroom/stories/2026-10-amid-the-flames",
+      "https://www.airbus.com/en/newsroom/stories/2026-09-saving-lives-with-ecuadors-h145-arpias",
+      "https://www.airbus.com/en/newsroom/stories/2026-09-delivering-relief-when-it-counts",
+      "https://www.airbus.com/en/newsroom/stories/2026-11-sky-aviation-rising-to-the-ultimate-cinematic-challenge-with-the-h125",
+      "https://www.airbus.com/en/newsroom/stories/2026-11-the-dutch-touch-sharpening-the-h225ms-combat-edge-for-the-rnlasf"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "apple-stocks",
+    "name": "Apple Stocks",
+    "kind": "aggregator",
+    "website": "https://stocks.apple.com",
+    "observedUrl": "https://stocks.apple.com/",
+    "checkedUtc": "2026-11-30T19:17:05.971Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Stocks",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "arab-times",
+    "name": "Arab Times",
+    "kind": "news-publication",
+    "website": "https://arabtimesonline.com",
+    "observedUrl": "https://www.arabtimesonline.com/",
+    "checkedUtc": "2026-11-30T19:17:06.016Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Arab Times Kuwait News | Leading English News and Newspaper of Kuwait",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "bae-systems",
+    "name": "BAE Systems",
+    "kind": "company",
+    "website": "https://baesystems.com",
+    "observedUrl": "https://baesystems.com",
+    "checkedUtc": "2026-11-30T19:17:06.016Z",
+    "approved": true,
+    "sourceStatus": "indexed-only",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "blacksky",
+    "name": "BlackSky",
+    "kind": "company",
+    "website": "https://blacksky.com",
+    "observedUrl": "https://blacksky.com/",
+    "checkedUtc": "2026-11-30T19:17:06.009Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "BlackSky - Space-Based Intelligence via Real Time Low Orbit Satellite Imagery",
+    "feeds": [],
+    "newsrooms": [
+      "https://blacksky.com/company/news/",
+      "https://blacksky.com/press-releases/blacksky-named-first-satellite-imagery-provider-for-skyfi-satellite-intelligence-on-robinhood-agent-apps/",
+      "https://blacksky.com/press-releases/blackskys-fifth-gen-3-attains-first-light-in-hours-expanding-constellation-capacity-and-decision-making-speed-for-customers/",
+      "https://blacksky.com/press-releases/blacksky-named-exclusive-provider-of-very-high-resolution-electro-optical-constellation-for-new-international-initiative-to-build-the-worlds-largest-artificial-intelligence-infrastructure-in/",
+      "https://blacksky.com/press-releases/blacksky-acquires-epochgeo-to-expand-real-time-intelligence-capabilities-with-ai-enabled-rf-signals-and-multi-source-analytics/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "bloomberg",
+    "name": "Bloomberg",
+    "kind": "news-publication",
+    "website": "https://bloomberg.com",
+    "observedUrl": "https://bloomberg.com",
+    "checkedUtc": "2026-11-30T19:17:06.136Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "breaking-defense",
+    "name": "Breaking Defense",
+    "kind": "trade-publication",
+    "website": "https://breakingdefense.com",
+    "observedUrl": "https://breakingdefense.com/",
+    "checkedUtc": "2026-11-30T19:17:06.320Z",
+    "approved": true,
+    "sourceStatus": "failed",
+    "sourceError": "HTTP 409: An earlier AI request has an uncertain outcome. Reconcile it in AI executions before explicitly allowing retry.",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Breaking Defense - Defense technology, policy and national security news",
+    "feeds": [
+      {
+        "url": "https://breakingdefense.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 15
+      },
+      {
+        "url": "https://breakingdefense.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "business-wire",
+    "name": "Business Wire",
+    "kind": "press-release-distributor",
+    "website": "https://businesswire.com",
+    "observedUrl": "https://businesswire.com",
+    "checkedUtc": "2026-11-30T19:17:21.017Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "error": "TimeoutError",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "c4isrnet",
+    "name": "C4ISRNET",
+    "kind": "trade-publication",
+    "website": "https://c4isrnet.com",
+    "observedUrl": "https://www.c4isrnet.com/",
+    "checkedUtc": "2026-11-30T19:17:06.148Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "C4ISRNet - Media for the Intelligence-Age Military | C4ISRNET",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "cbs-news",
+    "name": "CBS News",
+    "kind": "news-publication",
+    "website": "https://cbsnews.com",
+    "observedUrl": "https://www.cbsnews.com/",
+    "checkedUtc": "2026-11-30T19:17:06.275Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "CBS News | Breaking News, Top Stories &amp; Exclusive Coverage",
+    "feeds": [
+      {
+        "url": "https://www.cbsnews.com/latest/rss/main/",
+        "status": 404,
+        "error": "HTTP 404",
+        "feedRoot": false,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "china-daily",
+    "name": "China Daily",
+    "kind": "news-publication",
+    "website": "https://chinadaily.com.cn",
+    "observedUrl": "https://www.chinadaily.com.cn/",
+    "checkedUtc": "2026-11-30T19:17:07.259Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "China Daily Website - Connecting China Connecting the World",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "cnn",
+    "name": "CNN",
+    "kind": "news-publication",
+    "website": "https://cnn.com",
+    "observedUrl": "https://cnn.com",
+    "checkedUtc": "2026-11-30T19:17:06.424Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 200,
+    "error": "size-limit",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "defense-news",
+    "name": "Defense News",
+    "kind": "trade-publication",
+    "website": "https://defensenews.com",
+    "observedUrl": "https://www.defensenews.com/",
+    "checkedUtc": "2026-11-30T19:17:06.456Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Defense News - Covering the politics, business and technology of defense | Defense News",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.defensenews.com/press-release/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "defensescoop",
+    "name": "DefenseScoop",
+    "kind": "trade-publication",
+    "website": "https://defensescoop.com",
+    "observedUrl": "https://defensescoop.com/",
+    "checkedUtc": "2026-11-30T19:17:06.769Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "DefenseScoop | Breaking US Military Tech News, Modern Defense News",
+    "feeds": [
+      {
+        "url": "https://defensescoop.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://defensescoop.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "drop-site-news",
+    "name": "Drop Site News",
+    "kind": "news-publication",
+    "website": "https://dropsitenews.com",
+    "observedUrl": "https://www.dropsitenews.com/",
+    "checkedUtc": "2026-11-30T19:17:06.926Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Drop Site News | Substack",
+    "feeds": [
+      {
+        "url": "https://www.dropsitenews.com/feed",
+        "status": 200,
+        "feedRoot": true,
+        "items": 20
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "ein-news",
+    "name": "EIN News",
+    "kind": "aggregator",
+    "website": "https://semiconductors.einnews.com",
+    "observedUrl": "https://semiconductors.einnews.com/",
+    "checkedUtc": "2026-11-30T19:17:06.911Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 200,
+    "title": "Please verify you are human.",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "era",
+    "name": "ERA",
+    "kind": "company",
+    "website": "https://era.aero",
+    "observedUrl": "https://www.era.aero/cs",
+    "checkedUtc": "2026-11-30T19:17:08.321Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "ERA a.s.",
+    "feeds": [
+      {
+        "url": "https://www.era.aero/cs/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 7
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "european-space-agency",
+    "name": "European Space Agency",
+    "kind": "agency",
+    "website": "https://esa.int",
+    "observedUrl": "https://www.esa.int/",
+    "checkedUtc": "2026-11-30T19:17:07.393Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Homepage",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.esa.int/news-media/news"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "european-spaceflight",
+    "name": "European Spaceflight",
+    "kind": "trade-publication",
+    "website": "https://europeanspaceflight.com",
+    "observedUrl": "https://europeanspaceflight.com/",
+    "checkedUtc": "2026-11-30T19:17:08.009Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "European Spaceflight | European Space News &amp; Analysis",
+    "feeds": [
+      {
+        "url": "https://europeanspaceflight.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://europeanspaceflight.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [
+      "https://europeanspaceflight.com/category/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "globenewswire",
+    "name": "GlobeNewswire",
+    "kind": "press-release-distributor",
+    "website": "https://globenewswire.com",
+    "observedUrl": "https://globenewswire.com",
+    "checkedUtc": "2026-11-30T19:17:07.650Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "gomspace",
+    "name": "GomSpace",
+    "kind": "company",
+    "website": "https://gomspace.com",
+    "observedUrl": "https://gomspace.com/",
+    "checkedUtc": "2026-11-30T19:17:07.496Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Frontpage - GomSpace",
+    "feeds": [],
+    "newsrooms": [
+      "https://gomspace.com/investor/news/press-releases/",
+      "https://gomspace.com/news/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "grosswald",
+    "name": "Grosswald",
+    "kind": "specialist-analysis",
+    "website": "https://grosswald.org",
+    "observedUrl": "https://www.grosswald.org/",
+    "checkedUtc": "2026-11-30T19:17:08.935Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Großwald | European Defence Intelligence",
+    "feeds": [
+      {
+        "url": "https://www.grosswald.org/rss/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 15
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "haaretz",
+    "name": "Haaretz",
+    "kind": "news-publication",
+    "website": "https://haaretz.com",
+    "observedUrl": "https://www.haaretz.com/",
+    "checkedUtc": "2026-11-30T19:17:07.830Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Haaretz | Israel News, the Middle East and the Jewish World - Haaretz",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "hawkeye-360",
+    "name": "HawkEye 360",
+    "kind": "company",
+    "website": "https://investors.he360.com",
+    "observedUrl": "https://investors.he360.com/",
+    "checkedUtc": "2026-11-30T19:17:07.960Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "HawkEye 360, Inc. (HAWK)",
+    "feeds": [
+      {
+        "url": "https://investors.he360.com/news-events/press-releases/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [
+      "https://investors.he360.com/news-events/press-releases",
+      "https://investors.he360.com/news-events/press-releases/detail/248/hawkeye-360-announces-third-quarter-2026-financial-results",
+      "https://investors.he360.com/news-events/press-releases/detail/249/hawkeye-360-announces-agreement-to-support-nato-space-operations"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "iceye",
+    "name": "ICEYE",
+    "kind": "company",
+    "website": "https://iceye.com",
+    "observedUrl": "https://www.iceye.com/",
+    "checkedUtc": "2026-11-30T19:17:08.168Z",
+    "approved": true,
+    "sourceStatus": "failed",
+    "sourceError": "HTTP 409: An earlier AI request has an uncertain outcome. Reconcile it in AI executions before explicitly allowing retry.",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "ICEYE",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.iceye.com/newsroom?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/iceye-unveils-gen5-the-sharpest-commercially-built-sar-satellite?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/civil-security-hub-poland-adds-iceye-flood-and-wildfire-monitoring?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/iceye-and-nokia-partner-with-the-ministry-of-defence-of-ukraine-to-develop-sovereign-satcom-capability?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/iceye-partners-with-ororatech-to-deliver-full-lifecycle-wildfire-intelligence?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/iceye-launches-four-new-satellites-aboard-bandwagon-5-rideshare-mission?hsLang=en",
+      "https://www.iceye.com/newsroom/press-releases/state-of-california-launches-partnership-with-iceye-to-strengthen-disaster-response-capabilities?hsLang=en"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "il-sole-24-ore",
+    "name": "Il Sole 24 Ore",
+    "kind": "news-publication",
+    "website": "https://en.ilsole24ore.com",
+    "observedUrl": "https://en.ilsole24ore.com/",
+    "checkedUtc": "2026-11-30T19:17:08.888Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Il Sole 24 Ore: news on economics, finance, stock exchange, tax, Italian and foreign news - Il Sole 24 ORE",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "intelligence-community-news",
+    "name": "Intelligence Community News",
+    "kind": "trade-publication",
+    "website": "https://intelligencecommunitynews.com",
+    "observedUrl": "https://intelligencecommunitynews.com/",
+    "checkedUtc": "2026-11-30T19:17:11.581Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Intelligence Community News - Intelligence Community News",
+    "feeds": [
+      {
+        "url": "https://intelligencecommunitynews.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://intelligencecommunitynews.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "interesting-engineering",
+    "name": "Interesting Engineering",
+    "kind": "technology-publication",
+    "website": "https://interestingengineering.com",
+    "observedUrl": "https://interestingengineering.com/",
+    "checkedUtc": "2026-11-30T19:17:08.429Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Interesting Engineering | Engineering, Tech and Science News",
+    "feeds": [],
+    "newsrooms": [
+      "https://interestingengineering.com/news"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "investing-com",
+    "name": "Investing.com",
+    "kind": "financial-platform",
+    "website": "https://investing.com",
+    "observedUrl": "https://www.investing.com/",
+    "checkedUtc": "2026-11-30T19:17:08.688Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Investing.com - Stock Market Quotes &amp; Financial NewsInvesting.com - Financial Markets Worldwide",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.investing.com/news/",
+      "https://www.investing.com/news/press-releases",
+      "https://www.investing.com/news"
+    ],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "iridium",
+    "name": "Iridium",
+    "kind": "company",
+    "website": "https://investor.iridium.com",
+    "observedUrl": "https://investor.iridium.com",
+    "checkedUtc": "2026-11-30T19:17:08.846Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "isar-aerospace",
+    "name": "Isar Aerospace",
+    "kind": "company",
+    "website": "https://isaraerospace.com",
+    "observedUrl": "https://isaraerospace.com/",
+    "checkedUtc": "2026-11-30T19:17:09.339Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Home - Isar AerospaceInstagramFacebookLinkedInTwitter",
+    "feeds": [],
+    "newsrooms": [
+      "https://isaraerospace.com/newsroom"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "isr-university",
+    "name": "ISR University",
+    "kind": "training-provider",
+    "website": "https://isruniversity.com",
+    "observedUrl": "https://isruniversity.com/",
+    "checkedUtc": "2026-11-30T19:17:09.059Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "ISR UNIVERSITY",
+    "feeds": [
+      {
+        "url": "https://isruniversity.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      },
+      {
+        "url": "https://isruniversity.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "kpler",
+    "name": "Kpler",
+    "kind": "company",
+    "website": "https://kpler.com",
+    "observedUrl": "https://www.kpler.com/",
+    "checkedUtc": "2026-11-30T19:17:09.189Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Kpler | Real-Time Trade Intelligence Tools for Global Markets",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "kuwait-times",
+    "name": "Kuwait Times",
+    "kind": "news-publication",
+    "website": "https://kuwaittimes.com",
+    "observedUrl": "https://kuwaittimes.com/",
+    "checkedUtc": "2026-11-30T19:17:09.151Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Kuwait Times Newspaper - The Leading Independent Daily Kuwait News",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "l-essentiel-de-l-eco",
+    "name": "L’Essentiel de l’Éco",
+    "kind": "business-publication",
+    "website": "https://lessentieldeleco.fr",
+    "observedUrl": "https://lessentieldeleco.fr/",
+    "checkedUtc": "2026-11-30T19:17:10.456Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "L&#039;Essentiel de l&#039;Éco - Toute l&#039;actualité sur l&#039;économie et les entreprises",
+    "feeds": [
+      {
+        "url": "https://lessentieldeleco.fr/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "la-tribune",
+    "name": "La Tribune",
+    "kind": "news-publication",
+    "website": "https://latribune.fr",
+    "observedUrl": "https://www.latribune.fr/",
+    "checkedUtc": "2026-11-30T19:17:09.350Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "La Tribune - Actualité Économique et Financière",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "leonardo",
+    "name": "Leonardo",
+    "kind": "company",
+    "website": "https://leonardo.com",
+    "observedUrl": "https://www.leonardo.com/en/",
+    "checkedUtc": "2026-11-30T19:17:10.951Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Aerospace, Defence and Security",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.leonardo.com/en/press-release-detail/-/detail/05-11-2026-leonardo-board-of-directors-approves-9m2026-results?_com_leonardocompany_list_content_viewer_portlet_ListContentViewerPortlet_f=%2Fhome",
+      "https://www.leonardo.com/en/press-release-detail/-/detail/03-11-2026-leonardo-improves-its-esg-performance-in-s-p-global-and-ecovadis-assessments?_com_leonardocompany_list_content_viewer_portlet_ListContentViewerPortlet_f=%2Fhome",
+      "https://www.leonardo.com/en/media-hub/press-releases",
+      "https://www.leonardo.com/en/press-release-detail/-/detail/01-09-2026-first-serial-production-contract-for-the-centauro-ii-signed-for-the-brazilian-army",
+      "https://www.leonardo.com/it/press-release-detail/-/detail/30-07-2026-leonardo-h1-q2-2026-financial-results",
+      "https://www.leonardo.com/en/press-release-detail/-/detail/26-11-2026-leonardo-roll-out-of-the-first-m-346-pan-for-the-italian-air-force-s-frecce-tricolori-aerobatic-team?_com_leonardocompany_list_content_viewer_portlet_ListContentViewerPortlet_f=%2Fhome",
+      "https://www.leonardo.com/en/press-release-detail/-/detail/23-11-2026-leonardo-and-the-peruvian-air-force-sign-long-term-c-27j-spartan-logistics-support-agreement?_com_leonardocompany_list_content_viewer_portlet_ListContentViewerPortlet_f=%2Fhome",
+      "https://www.leonardo.com/en/press-release-detail/-/detail/bulgarian-air-force-launches-major-c-27j-spartan-fleet-upgrade%25C2%25A0?_com_leonardocompany_list_content_viewer_portlet_ListContentViewerPortlet_f=%2Fhome"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "les-echos",
+    "name": "Les Échos",
+    "kind": "news-publication",
+    "website": "https://lesechos.fr",
+    "observedUrl": "https://lesechos.fr",
+    "checkedUtc": "2026-11-30T19:17:09.505Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "kind": "social-platform",
+    "website": "https://www.linkedin.com",
+    "observedUrl": "https://www.linkedin.com/",
+    "checkedUtc": "2026-11-30T19:17:10.335Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Log In or Sign Up | LinkedIn",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "loft-orbital",
+    "name": "Loft Orbital",
+    "kind": "company",
+    "website": "https://loftorbital.com",
+    "observedUrl": "https://loftorbital.com/",
+    "checkedUtc": "2026-11-30T19:17:10.489Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Loft Orbital: Space Made Simple - Loft Orbital",
+    "feeds": [
+      {
+        "url": "https://loftorbital.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [
+      "https://loftorbital.com/newsroom/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "mda-space",
+    "name": "MDA Space",
+    "kind": "company",
+    "website": "https://mda.space",
+    "observedUrl": "https://mda.space/",
+    "checkedUtc": "2026-11-30T19:17:10.685Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Your Trusted Space Mission Partner | MDA SpaceMDA Logo",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "msn",
+    "name": "MSN",
+    "kind": "aggregator",
+    "website": "https://msn.com",
+    "observedUrl": "https://www.msn.com/",
+    "checkedUtc": "2026-11-30T19:17:10.728Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "MSN",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "naval-news",
+    "name": "Naval News",
+    "kind": "trade-publication",
+    "website": "https://navalnews.com",
+    "observedUrl": "https://www.navalnews.com/",
+    "checkedUtc": "2026-11-30T19:17:13.115Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Naval News",
+    "feeds": [
+      {
+        "url": "https://www.navalnews.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://www.navalnews.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "news-am",
+    "name": "NEWS.am",
+    "kind": "news-publication",
+    "website": "https://news.am",
+    "observedUrl": "https://news.am/hy",
+    "checkedUtc": "2026-11-30T19:17:11.528Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Լուրեր Հայաստանից - NEWS.am",
+    "feeds": [
+      {
+        "url": "https://news.am/hy/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 100
+      }
+    ],
+    "newsrooms": [
+      "https://news.am/hy/news"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "newsnreleases",
+    "name": "NewsnReleases",
+    "kind": "business-publication",
+    "website": "https://newsnreleases.com",
+    "observedUrl": "https://newsnreleases.com/",
+    "checkedUtc": "2026-11-30T19:17:12.013Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "NewsnReleases",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "next-gazeta-pl",
+    "name": "Next Gazeta.pl",
+    "kind": "business-publication",
+    "website": "https://next.gazeta.pl",
+    "observedUrl": "https://next.gazeta.pl/next/0,0.html",
+    "checkedUtc": "2026-11-30T19:17:12.705Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Next Gazeta.pl - Biznes, Nowe Technologie i Pieniądze",
+    "feeds": [
+      {
+        "url": "https://next.gazeta.pl/pub/rss/rssnext.xml",
+        "status": 200,
+        "feedRoot": true,
+        "items": 15
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "nordic-defence-sector",
+    "name": "Nordic Defence Sector",
+    "kind": "trade-publication",
+    "website": "https://nordicdefencesector.com",
+    "observedUrl": "https://nordicdefencesector.com/en",
+    "checkedUtc": "2026-11-30T19:17:12.052Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Nordic Defence Sector - Defence News &amp; Analysis",
+    "feeds": [
+      {
+        "url": "https://nordicdefencesector.com/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 40
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "north-american-clean-energy",
+    "name": "North American Clean Energy",
+    "kind": "trade-publication",
+    "website": "https://nacleanenergy.com",
+    "observedUrl": "https://www.nacleanenergy.com/",
+    "checkedUtc": "2026-11-30T19:17:12.339Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Renewable Energy Magazine | North American Clean Energy",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "nxtbook",
+    "name": "Nxtbook",
+    "kind": "publishing-platform",
+    "website": "https://www.nxtbookmedia.com",
+    "observedUrl": "https://www.nxtbookmedia.com/",
+    "checkedUtc": "2026-11-30T19:17:12.118Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Digital Content Experience Platform | Nxtbook",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "opexnews",
+    "name": "OpexNews",
+    "kind": "specialist-analysis",
+    "website": "https://opexnews.fr",
+    "observedUrl": "https://opexnews.fr/",
+    "checkedUtc": "2026-11-30T19:17:14.578Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "OpexNews - Le média indépendant sur la défense et la BITD",
+    "feeds": [
+      {
+        "url": "https://opexnews.fr/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://opexnews.fr/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "outer-space-today",
+    "name": "Outer Space Today",
+    "kind": "specialist-analysis",
+    "website": "https://outerspacetoday.com",
+    "observedUrl": "https://outerspacetoday.com/",
+    "checkedUtc": "2026-11-30T19:17:12.650Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Outer Space Today - News, Research, &amp; Insights for the Space Economy",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "pandaily",
+    "name": "PanDaily",
+    "kind": "technology-publication",
+    "website": "https://pandaily.com",
+    "observedUrl": "https://pandaily.com/",
+    "checkedUtc": "2026-11-30T19:17:14.272Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Pandaily - China Tech News, AI &amp; Electric Vehicle Insights",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "payload",
+    "name": "Payload",
+    "kind": "trade-publication",
+    "website": "https://payloadspace.com",
+    "observedUrl": "https://payloadspace.com/",
+    "checkedUtc": "2026-11-30T19:17:13.167Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Payload Space - We cover the business and policy of space.",
+    "feeds": [
+      {
+        "url": "https://payloadspace.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 13
+      },
+      {
+        "url": "https://payloadspace.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [
+      "https://payloadspace.com/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "philippine-news-agency",
+    "name": "Philippine News Agency",
+    "kind": "government-news-agency",
+    "website": "https://pna.gov.ph",
+    "observedUrl": "https://pna.gov.ph",
+    "checkedUtc": "2026-11-30T19:17:13.679Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "planet",
+    "name": "Planet",
+    "kind": "company",
+    "website": "https://planet.com",
+    "observedUrl": "https://www.planet.com/",
+    "checkedUtc": "2026-11-30T19:17:13.297Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Planet Labs: Satellite Imagery &amp; Earth Data AnalyticsMenu",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "politico-europe",
+    "name": "Politico Europe",
+    "kind": "news-publication",
+    "website": "https://politico.eu",
+    "observedUrl": "https://www.politico.eu/",
+    "checkedUtc": "2026-11-30T19:17:13.506Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "POLITICO &#8211; European Politics, Policy, Government News",
+    "feeds": [
+      {
+        "url": "https://www.politico.eu/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "pr-newswire",
+    "name": "PR Newswire",
+    "kind": "press-release-distributor",
+    "website": "https://prnewswire.com",
+    "observedUrl": "https://www.prnewswire.com/",
+    "checkedUtc": "2026-11-30T19:17:13.832Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "PR Newswire: press release distribution, targeting, monitoring and marketing | PR Newswire",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.prnewswire.com/ai-press-release/",
+      "https://www.prnewswire.com/ai-press-release/#create",
+      "https://www.prnewswire.com/news-releases/pr-newswire-report-reveals-how-ai-powered-search-is-reshaping-press-release-strategies-worldwide-302941525.html",
+      "https://www.prnewswire.com/resources/white-papers/press-release-beginners-guide/",
+      "https://www.prnewswire.com/ru/press-releases/"
+    ],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "prime-minister-of-canada",
+    "name": "Prime Minister of Canada",
+    "kind": "government",
+    "website": "https://pm.gc.ca",
+    "observedUrl": "https://www.pm.gc.ca/",
+    "checkedUtc": "2026-11-30T19:17:17.361Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Prime Minister of Canada / Premier ministre du Canada",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "project-geospatial",
+    "name": "Project Geospatial",
+    "kind": "nonprofit-media",
+    "website": "https://projectgeospatial.org",
+    "observedUrl": "https://projectgeospatial.org/",
+    "checkedUtc": "2026-11-30T19:17:14.107Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Project Geospatial",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "reuters",
+    "name": "Reuters",
+    "kind": "news-agency",
+    "website": "https://reuters.com",
+    "observedUrl": "https://reuters.com",
+    "checkedUtc": "2026-11-30T19:17:14.344Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 401,
+    "error": "HTTP 401",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "rheinmetall",
+    "name": "Rheinmetall",
+    "kind": "company",
+    "website": "https://rheinmetall.com",
+    "observedUrl": "https://www.rheinmetall.com/de",
+    "checkedUtc": "2026-11-30T19:17:15.088Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Der Technologiekonzern für Sicherheit und Verteidigung | Rheinmetall",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "rocket-lab",
+    "name": "Rocket Lab",
+    "kind": "company",
+    "website": "https://rocketlabcorp.com",
+    "observedUrl": "https://rocketlabcorp.com/",
+    "checkedUtc": "2026-11-30T19:17:14.432Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Rocket Lab | The Space Company | Rocket Lab",
+    "feeds": [],
+    "newsrooms": [
+      "https://rocketlabcorp.com/updates/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "saildrone",
+    "name": "Saildrone",
+    "kind": "company",
+    "website": "https://saildrone.com",
+    "observedUrl": "https://www.saildrone.com/",
+    "checkedUtc": "2026-11-30T19:17:14.649Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Saildrone | Autonomous Maritime Defense &amp; Ocean IntelligenceArrow Right",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.saildrone.com/news"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "satnow",
+    "name": "SatNow",
+    "kind": "industry-directory",
+    "website": "https://satnow.com",
+    "observedUrl": "https://www.satnow.com/",
+    "checkedUtc": "2026-11-30T19:17:14.900Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "\r\n\tSatellite Components | Space Components - SatNow\r\n",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.satnow.com/news"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "sierra-nevada-corporation",
+    "name": "Sierra Nevada Corporation",
+    "kind": "company",
+    "website": "https://sncorp.com",
+    "observedUrl": "https://www.sncorp.com/",
+    "checkedUtc": "2026-11-30T19:17:14.857Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "SNC – Mission‑Ready Aerospace &amp; Defense Solutions",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "skai-data-services",
+    "name": "SkAI Data Services",
+    "kind": "company",
+    "website": "https://skai-data-services.com",
+    "observedUrl": "https://skai-data-services.com/",
+    "checkedUtc": "2026-11-30T19:17:15.065Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "SkAI Data Services | Aviation data, AI and machine learning",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "south-china-morning-post",
+    "name": "South China Morning Post",
+    "kind": "news-publication",
+    "website": "https://scmp.com",
+    "observedUrl": "https://www.scmp.com/",
+    "checkedUtc": "2026-11-30T19:17:15.641Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Breaking China, Asia, HK News, Opinions and Insights | South China Morning Post",
+    "feeds": [
+      {
+        "url": "https://www.scmp.com/rss/feed",
+        "status": 200,
+        "feedRoot": true,
+        "items": 50
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "spacenews",
+    "name": "SpaceNews",
+    "kind": "trade-publication",
+    "website": "https://spacenews.com",
+    "observedUrl": "https://spacenews.com/",
+    "checkedUtc": "2026-11-30T19:17:15.201Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "SpaceNews: The space industry&#039;s source",
+    "feeds": [
+      {
+        "url": "https://spacenews.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 13
+      },
+      {
+        "url": "https://spacenews.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "spacetech-gulf",
+    "name": "SpaceTech Gulf",
+    "kind": "consultancy-publication",
+    "website": "https://spacetech-gulf.com",
+    "observedUrl": "https://spacetech-gulf.com/",
+    "checkedUtc": "2026-11-30T19:17:20.559Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Spacetech Engineering Consultancy Services",
+    "feeds": [
+      {
+        "url": "https://spacetech-gulf.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://spacetech-gulf.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      }
+    ],
+    "newsrooms": [
+      "https://spacetech-gulf.com/category/news/",
+      "https://spacetech-gulf.com/category/press-releases/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "spacewatch-global",
+    "name": "SpaceWatch.Global",
+    "kind": "trade-publication",
+    "website": "https://spacewatch.global",
+    "observedUrl": "https://spacewatch.global/",
+    "checkedUtc": "2026-11-30T19:17:15.383Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "SpaceWatch.GLOBAL - SpaceWatch.GLOBAL",
+    "feeds": [
+      {
+        "url": "https://spacewatch.global/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 20
+      }
+    ],
+    "newsrooms": [
+      "https://spacewatch.global/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "spire",
+    "name": "Spire",
+    "kind": "company",
+    "website": "https://spire.com",
+    "observedUrl": "https://spire.com/",
+    "checkedUtc": "2026-11-30T19:17:15.465Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Government, Weather &amp; Aviation Intelligence from Space - Spire Global",
+    "feeds": [],
+    "newsrooms": [
+      "https://spire.com/press-release/spire-global-awarded-3-million-noaa-contract-extension-for-hyperspectral-microwave-sounder-data/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "stock-titan",
+    "name": "Stock Titan",
+    "kind": "financial-platform",
+    "website": "https://stocktitan.net",
+    "observedUrl": "https://www.stocktitan.net/",
+    "checkedUtc": "2026-11-30T19:17:15.631Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Stock Titan: AI-Powered Tools for Smarter Trading &amp; Investing",
+    "feeds": [
+      {
+        "url": "https://www.stocktitan.net/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 99
+      }
+    ],
+    "newsrooms": [
+      "https://www.stocktitan.net/articles/category/news"
+    ],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "streetinsider",
+    "name": "StreetInsider",
+    "kind": "financial-platform",
+    "website": "https://streetinsider.com",
+    "observedUrl": "https://streetinsider.com",
+    "checkedUtc": "2026-11-30T19:17:16.105Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "restricted-or-unavailable",
+    "httpStatus": 403,
+    "error": "HTTP 403",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "synmax",
+    "name": "SynMax",
+    "kind": "company",
+    "website": "https://synmax.com",
+    "observedUrl": "https://synmax.com/",
+    "checkedUtc": "2026-11-30T19:17:16.251Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "SynMax Intelligence &#8211; See the truth. Seize the edge.",
+    "feeds": [
+      {
+        "url": "https://synmax.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      },
+      {
+        "url": "https://synmax.com/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [
+      "https://synmax.com/news/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "tech-times",
+    "name": "Tech Times",
+    "kind": "technology-publication",
+    "website": "https://techtimes.com",
+    "observedUrl": "https://www.techtimes.com/",
+    "checkedUtc": "2026-11-30T19:17:17.300Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Tech Times | Tech News, Science, Health, Reviews",
+    "feeds": [
+      {
+        "url": "https://www.techtimes.com/rss/archives/archives.xml",
+        "status": 200,
+        "feedRoot": true,
+        "items": 20
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "techcrunch",
+    "name": "TechCrunch",
+    "kind": "technology-publication",
+    "website": "https://techcrunch.com",
+    "observedUrl": "https://techcrunch.com/",
+    "checkedUtc": "2026-11-30T19:17:16.223Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "TechCrunch | Startup and Technology News",
+    "feeds": [
+      {
+        "url": "https://techcrunch.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 20
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "tfx-capital",
+    "name": "TFX Capital",
+    "kind": "investment-firm",
+    "website": "https://tfxcap.com",
+    "observedUrl": "https://tfxcap.com/",
+    "checkedUtc": "2026-11-30T19:17:16.574Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "TFX Capital | Partnering with Resilient Leaders to Do Hard Things",
+    "feeds": [
+      {
+        "url": "https://tfxcap.com/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 15
+      }
+    ],
+    "newsrooms": [
+      "https://tfxcap.com/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "the-guardian",
+    "name": "The Guardian",
+    "kind": "news-publication",
+    "website": "https://theguardian.com",
+    "observedUrl": "https://www.theguardian.com/us",
+    "checkedUtc": "2026-11-30T19:17:16.790Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Latest news, sport and opinion from the Guardiandouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markGuardian Labsdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation markdouble quotation mark",
+    "feeds": [
+      {
+        "url": "https://www.theguardian.com/us/rss",
+        "status": 200,
+        "feedRoot": true,
+        "items": 127
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "the-next-web",
+    "name": "The Next Web",
+    "kind": "technology-publication",
+    "website": "https://thenextweb.com",
+    "observedUrl": "https://thenextweb.com/",
+    "checkedUtc": "2026-11-30T19:17:16.973Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "TNW | The heart of tech™",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "times-online-business",
+    "name": "Times-Online Business",
+    "kind": "aggregator",
+    "website": "https://business.times-online.com",
+    "observedUrl": "http://business.times-online.com/times-online/markets",
+    "checkedUtc": "2026-11-30T19:17:17.546Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "User | times-online.com - Stock Market Summary for Today  |  NASDAQ, NYSE and AMEX  Stock Market Summaries",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "trophees-des-futures-licornes",
+    "name": "Trophées des Futures Licornes",
+    "kind": "awards-programme",
+    "website": "https://tropheesdesfutureslicornes.fr",
+    "observedUrl": "https://tropheesdesfutureslicornes.fr/",
+    "checkedUtc": "2026-11-30T19:17:19.586Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Accueil - Trophées des Futures Licornes",
+    "feeds": [
+      {
+        "url": "https://tropheesdesfutureslicornes.fr/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 10
+      },
+      {
+        "url": "https://tropheesdesfutureslicornes.fr/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "u-s-space-systems-command",
+    "name": "U.S. Space Systems Command",
+    "kind": "government",
+    "website": "https://ssc.spaceforce.mil",
+    "observedUrl": "https://ssc.spaceforce.mil",
+    "checkedUtc": "2026-11-30T19:17:18.907Z",
+    "approved": true,
+    "sourceStatus": "indexed-only",
+    "access": "restricted-or-unavailable",
+    "error": "Error",
+    "title": "",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; use accessible official or independently attributed reporting"
+  },
+  {
+    "id": "ua-news",
+    "name": "UA.News",
+    "kind": "news-publication",
+    "website": "https://ua.news",
+    "observedUrl": "https://ua.news/ua/",
+    "checkedUtc": "2026-11-30T19:17:18.062Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Останні новини України та світу | UA.NEWS",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "uae-weeklys",
+    "name": "UAE Weeklys",
+    "kind": "regional-publication",
+    "website": "https://uaeweeklys.com",
+    "observedUrl": "https://uaeweeklys.com/",
+    "checkedUtc": "2026-11-30T19:17:20.165Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "UAE Weeklys - Dubai &amp; UAE News, Travel, Lifestyle &amp; Business Guide",
+    "feeds": [],
+    "newsrooms": [
+      "https://uaeweeklys.com/news/",
+      "https://uaeweeklys.com/category/news/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "uk-government",
+    "name": "UK Government",
+    "kind": "government",
+    "website": "https://gov.uk",
+    "observedUrl": "https://www.gov.uk/",
+    "checkedUtc": "2026-11-30T19:17:18.164Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Welcome to GOV.UKGOV.UK",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "unseenlabs",
+    "name": "Unseenlabs",
+    "kind": "company",
+    "website": "https://unseenlabs.com",
+    "observedUrl": "https://unseenlabs.com/en/",
+    "checkedUtc": "2026-11-30T19:17:18.502Z",
+    "approved": true,
+    "sourceStatus": "collected",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Unseenlabs | Satellite RF Detection, Surveillance &amp; Intelligence",
+    "feeds": [],
+    "newsrooms": [
+      "https://unseenlabs.com/en/news/"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "vantor",
+    "name": "Vantor",
+    "kind": "company",
+    "website": "https://vantor.com",
+    "observedUrl": "https://vantor.com/",
+    "checkedUtc": "2026-11-30T19:17:19.114Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Vantor: Forging the new frontier of spatial intelligence",
+    "feeds": [
+      {
+        "url": "https://vantor.com/blog/rss.xml",
+        "status": 200,
+        "feedRoot": true,
+        "items": 111
+      }
+    ],
+    "newsrooms": [],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "via-satellite",
+    "name": "Via Satellite",
+    "kind": "trade-publication",
+    "website": "https://satellitetoday.com",
+    "observedUrl": "https://www.satellitetoday.com/",
+    "checkedUtc": "2026-11-30T19:17:19.297Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Via Satellite - The Access You Need. The Insight You Require.SearchSearchSearch",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "domain-scoped search; retain attribution and evidence checks"
+  },
+  {
+    "id": "vimeo",
+    "name": "Vimeo",
+    "kind": "video-platform",
+    "website": "https://vimeo.com",
+    "observedUrl": "https://vimeo.com/watch-home?lohp=1",
+    "checkedUtc": "2026-11-30T19:17:19.508Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "VimeoVimeoInstagramXFacebookLinkedIn",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "windward",
+    "name": "Windward",
+    "kind": "company",
+    "website": "https://windward.ai",
+    "observedUrl": "https://windward.ai/",
+    "checkedUtc": "2026-11-30T19:17:19.817Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Power Your Organization with Windward Maritime AI™",
+    "feeds": [
+      {
+        "url": "https://windward.ai/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 12
+      },
+      {
+        "url": "https://windward.ai/comments/feed/",
+        "status": 200,
+        "feedRoot": true,
+        "items": 0
+      }
+    ],
+    "newsrooms": [
+      "https://windward.ai/news/",
+      "https://windward.ai/news/press-releases/",
+      "https://windward.ai/news/news/"
+    ],
+    "recommendation": "verify XML and prefer publisher feed; bounded search fallback"
+  },
+  {
+    "id": "wqow-market-minute",
+    "name": "WQOW Market Minute",
+    "kind": "aggregator",
+    "website": "https://wqow.marketminute.com",
+    "observedUrl": "https://wqow.marketminute.com/stocks",
+    "checkedUtc": "2026-11-30T19:17:19.745Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Stocks | WQOW",
+    "feeds": [],
+    "newsrooms": [
+      "https://wqow.marketminute.com/news"
+    ],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "x",
+    "name": "X",
+    "kind": "social-platform",
+    "website": "https://x.com",
+    "observedUrl": "https://x.com/",
+    "checkedUtc": "2026-11-30T19:17:19.871Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "X. It’s what’s happening / X",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "xona-space-systems",
+    "name": "Xona Space Systems",
+    "kind": "company",
+    "website": "https://xonaspace.com",
+    "observedUrl": "https://www.xonaspace.com/",
+    "checkedUtc": "2026-11-30T19:17:20.027Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Next Era Navigational Intelligence | Xona",
+    "feeds": [],
+    "newsrooms": [
+      "https://www.xonaspace.com/news"
+    ],
+    "recommendation": "approved newsroom link discovery plus domain-scoped search"
+  },
+  {
+    "id": "yahoo-finance",
+    "name": "Yahoo Finance",
+    "kind": "aggregator",
+    "website": "https://finance.yahoo.com",
+    "observedUrl": "https://finance.yahoo.com/",
+    "checkedUtc": "2026-11-30T19:17:20.292Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "Yahoo Finance - Stock Market Live, Quotes, Business &amp; Finance News",
+    "feeds": [],
+    "newsrooms": [
+      "https://finance.yahoo.com/news/"
+    ],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "kind": "video-platform",
+    "website": "https://youtube.com",
+    "observedUrl": "https://www.youtube.com/",
+    "checkedUtc": "2026-11-30T19:17:20.385Z",
+    "approved": false,
+    "sourceStatus": "pending-approval",
+    "access": "retrieved",
+    "httpStatus": 200,
+    "title": "YouTube",
+    "feeds": [],
+    "newsrooms": [],
+    "recommendation": "discovery-only; attribute the original issuer/publisher"
+  }
+]

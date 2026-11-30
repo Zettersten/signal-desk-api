@@ -23,6 +23,7 @@ public sealed class AiExecutionsEndpoint(IDbContextFactory<DeskDb> factory) : En
                 - `dispatched`: the call was sent and has no recorded result yet.
                 - `complete`: the call finished and its result was saved.
                 - `failed-or-unknown`: the outcome is uncertain. The provider may still have charged for it.
+                - `response-rejected`: a response arrived but failed local validation. The response ID/hash and validation code are retained; identical input is not automatically replayed.
                 - `retry-authorized`: an operator approved another billable attempt.
 
                 `reservedUsd` is an estimate that counts against the daily budget. It is not the provider's bill.
@@ -39,6 +40,6 @@ public sealed class AiExecutionsEndpoint(IDbContextFactory<DeskDb> factory) : En
         await using var db = await factory.CreateDbContextAsync(ct);
         await Send.OkAsync(await db.AiExecutions.AsNoTracking().OrderByDescending(x => x.CreatedUtc).Take(100)
             .Select(x => new AiExecutionInfo(x.Id, x.Provider, x.Operation, x.Model, x.Status, x.CreatedUtc,
-                x.ReservedUsd, x.RequestId, x.InputTokens, x.OutputTokens, x.ResolutionNote)).ToArrayAsync(ct), ct);
+                x.ReservedUsd, x.RequestId, x.InputTokens, x.OutputTokens, x.ResolutionNote, x.ErrorCode, x.ResponseSha256)).ToArrayAsync(ct), ct);
     }
 }

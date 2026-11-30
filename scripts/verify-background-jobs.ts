@@ -35,6 +35,7 @@ const recurring = approved.flatMap((source: any) => {
   })
 })
 const failures = [
+  ...approved.filter((s:any)=>s.consecutiveFailures>0||['failed','degraded','partial'].includes(s.status)).map((s:any)=>`Source requires attention: ${s.id} (${s.status}): ${s.lastError??'partial collection'}`),
   ...overdue.map((s: any) => `Unclaimed overdue source: ${s.id}`),
   ...staleCollection.map((r: any) => `Stale collection run: ${r.id}`),
   ...staleAnalysis.map((r: any) => `Stale analysis run: ${r.id}`),

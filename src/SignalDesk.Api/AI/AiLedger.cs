@@ -33,6 +33,19 @@ public sealed class AiLedger(IDbContextFactory<DeskDb> factory, IOptions<DeskOpt
             await CompleteAsync(row, result, cache, ct);
             return result;
         }
+        catch (RejectedProviderResponse error)
+        {
+            await using var db = await factory.CreateDbContextAsync(CancellationToken.None);
+            var saved = await db.AiExecutions.SingleAsync(x => x.Id == row.Id, CancellationToken.None);
+            saved.Status = "response-rejected";
+            saved.ErrorCode = error.Code;
+            saved.RequestId = error.RequestId;
+            saved.ResponseSha256 = error.ResponseHash;
+            saved.InputTokens = error.InputTokens;
+            saved.OutputTokens = error.OutputTokens;
+            await db.SaveChangesAsync(CancellationToken.None);
+            throw new ApiException(422, "Provider response was received but rejected; inspect the recorded validation code. Reservation retained.");
+        }
         catch
         {
             await using var db = await factory.CreateDbContextAsync(CancellationToken.None);
@@ -66,6 +79,9 @@ public sealed class AiLedger(IDbContextFactory<DeskDb> factory, IOptions<DeskOpt
                     x.Model == model && x.InputHash == hash &&
                     (x.Status == "reserved" || x.Status == "dispatched" || x.Status == "failed-or-unknown"), ct))
                     throw new ApiException(409, "An earlier AI request has an uncertain outcome. Reconcile it in AI executions before explicitly allowing retry.");
+                if (await db.AiExecutions.AnyAsync(x => x.Provider == provider && x.Operation == operation && x.Model == model &&
+                    x.InputHash == hash && x.Status == "response-rejected", ct))
+                    throw new ApiException(422, "This input already produced a rejected response. Correct the input or validator before another paid attempt.");
                 var today = await db.AiExecutions.Where(x => x.CreatedUtc >= now.Date).ToArrayAsync(ct);
                 if (today.Sum(x => x.ReservedUsd) + reserve > options.Value.DailyBudgetUsd ||
                     (string.Equals(provider, "perplexity") &&

@@ -61,13 +61,11 @@ public sealed class PostgresTests
     {
         await using var database = new PostgresFixture();
         await database.InitializeAsync("live", Ct);
-        var planner = new BlockingPlanner();
+        var search = new BlockingSearch();
         using var host = new HostedDeskFactory(database, "live", collectors: true, customize: services =>
         {
-            services.RemoveAll<IIntelligenceModel>();
             services.RemoveAll<ISearchService>();
-            services.AddSingleton<IIntelligenceModel>(planner);
-            services.AddSingleton<ISearchService, EmptySearch>();
+            services.AddSingleton<ISearchService>(search);
         });
         using var client = host.CreateClient();
         await using (var db = database.CreateDbContext())
@@ -83,7 +81,7 @@ public sealed class PostgresTests
             Assert.Single(await db.Runs.ToArrayAsync(Ct));
             Assert.Single(await db.Jobs.ToArrayAsync(Ct));
         }
-        planner.Release.TrySetResult();
+        search.Release.TrySetResult();
         for (var attempt = 0; attempt < 100; attempt++)
         {
             await using var db = database.CreateDbContext();
@@ -240,27 +238,19 @@ public sealed class PostgresTests
         ParagraphsJson = Wire.Encode(new[] { new Paragraph("p1", "ICEYE announced a commercial imagery product.") })
     };
 
-    private sealed class EmptySearch : ISearchService
-    {
-        public Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct) =>
-            Task.FromResult(new SearchResult("offline-postgres", []));
-    }
-
     private sealed class SupportedDecisions : IDecisionService
     {
         public Task<EvidenceAssessment> AssessAsync(Paragraph[] evidence, Competitor[] companies, CancellationToken ct) => throw new InvalidOperationException("Not used.");
         public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) => Task.FromResult(true);
     }
 
-    private sealed class BlockingPlanner : IIntelligenceModel
+    private sealed class BlockingSearch : ISearchService
     {
         public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        public async Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct)
+        public async Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct)
         {
             await Release.Task.WaitAsync(ct);
-            return new(["ICEYE imagery"]);
+            return new("offline-postgres", []);
         }
-        public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) => throw new InvalidOperationException("Offline test.");
-        public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new InvalidOperationException("Offline test.");
     }
 }

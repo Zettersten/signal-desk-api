@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129215806_ScheduledIntelligence";
+    public override string LastMigrationId => "20261130191952_DiscoveryResilience";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -53,6 +53,9 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("CreatedUtc")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("ErrorCode")
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("InputHash")
                     .IsRequired()
                     .HasColumnType("TEXT");
@@ -85,6 +88,9 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<string>("ResolvedBy")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ResponseSha256")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("ResultJson")
@@ -177,6 +183,12 @@ partial class DeskDbModelSnapshot : ModelSnapshot
 
                 b.Property<int>("Discovered")
                     .HasColumnType("INTEGER");
+
+                b.Property<string>("DiscoveryError")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("DiscoveryMethod")
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Error")
                     .HasColumnType("TEXT");

@@ -26,7 +26,7 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - Qualified profiles include `research`: as-of date, source URLs/excerpts, access limitations, operating status, analyst interpretation and brand provenance. Publishers also expose `kind`, `overview`, `topics` and `collectionNotes`. Distributor, platform and company sources are not independent newsrooms.
 - Competitor capabilities include `sourceUrl` and `verifiedUtc`. `Watch` denotes a roadmap, historical capability or capability needing confirmation. Check `research.operatingStatus` before treating a historical entity as an active competitor.
 - `logo` and `icon` are API-relative media paths. Resolve them against the API origin. `logoKind: "sample"` means illustrative initials rather than an official logo. Missing financial values are unknown, not zero.
-- Source: a publisher's collection route. `kind` is `search` (Perplexity discovery) or `rss` (a verified feed URL).
+- Source: a publisher's collection route. `kind` is `search` (Perplexity discovery using bounded deterministic queries), `rss` (a verified feed URL), or `newsroom` (an approved article-link index). Direct discovery can fall back to domain-scoped search.
 - Run: one collection pass for one source. Has a `state`, a `step`, and counts.
 - Signal: a published, attributed statement about a competitor. Each one links to source paragraphs (`paragraphs[].id`).
 - Date precision: `datePrecision: "day"` means only the calendar date is known. Do not infer a time. `evidenceKind` identifies article capture.
@@ -41,7 +41,7 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 1. Confirm the mode and spend. `GET /health/ready` shows `mode`. `GET /v1/ai/executions` shows recent spend against the daily budget.
 2. Find a source. `GET /v1/sources` lists sources with `approved`, `allowArticleCapture`, `nextDueUtc`, and `status`.
 3. Approve it. `PATCH /v1/sources/{id}` with:
-   - `kind`: `search` or `rss`.
+   - `kind`: `search`, `rss`, or `newsroom`.
    - `url`: the source URL. It must pass the API's URL checks for the publisher (HTTPS and a public host, on the publisher's own domain).
    - `approved`: `true`.
    - `allowArticleCapture`: `false` keeps discovery metadata only, which is the safer default. `true` also stores article text.
@@ -67,6 +67,8 @@ Errors: RFC 9457 problem details. Validation errors list the failing fields.
 - A call in the `reserved`, `dispatched`, or `failed-or-unknown` state blocks automatic replay of the same request.
 - To resolve one, check the provider dashboard, then call `POST /v1/ai/executions/{id}/allow-retry` with a note of at least 20 characters. Responses: `204`, `404`, or `409` (if the request is still running or was not in an unresolved state).
 - Reservations are estimates, not provider bills.
+- `response-rejected` means a response arrived but local validation rejected it. Inspect `errorCode`, `requestId`, and `responseSha256`; identical inputs are blocked with 422. Correct the input/validator instead of treating it as an uncertain transport retry. Reservations remain counted.
+- Runs include `discoveryMethod` and `discoveryError`. `search-fallback` records a successful alternative after direct discovery failed. A discovery failure can coexist with published backlog items; inspect all counters and source status.
 
 ## Brief workflow
 1. Choose 1-20 signals from `GET /v1/signals`. They must all be sample or all be live.

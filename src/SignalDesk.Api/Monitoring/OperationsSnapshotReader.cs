@@ -29,7 +29,7 @@ public sealed class OperationsSnapshotReader(IDbContextFactory<DeskDb> factory, 
             !db.AnalysisRuns.Any(next => next.CreatedUtc > x.CreatedUtc && next.State == "published"), ct);
         stale += await db.AnalysisRuns.CountAsync(x => (x.State == "queued" || x.State == "retry" || x.State == "running") &&
             x.NextAttemptUtc <= overdue && (x.LeaseUntilUtc == null || x.LeaseUntilUtc <= leaseGrace), ct);
-        var providerErrors = await db.AiExecutions.CountAsync(x => x.Status == "failed-or-unknown" && x.CreatedUtc >= providerCutoff, ct);
+        var providerErrors = await db.AiExecutions.CountAsync(x => (x.Status == "failed-or-unknown" || x.Status == "response-rejected") && x.CreatedUtc >= providerCutoff, ct);
         var unresolved = await db.AiExecutions.CountAsync(x => x.CreatedUtc <= leaseGrace &&
             (x.Status == "reserved" || x.Status == "dispatched" || x.Status == "failed-or-unknown"), ct);
         var usage = await db.AiExecutions.AsNoTracking().Where(x => x.CreatedUtc >= today && x.CreatedUtc < tomorrow)

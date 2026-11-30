@@ -22,4 +22,6 @@ public sealed class AiExecution
     public string? ResultJson { get; set; }
     public string? ResolutionNote { get; set; }
     public string? ResolvedBy { get; set; }
+    public string? ErrorCode { get; set; }
+    public string? ResponseSha256 { get; set; }
 }

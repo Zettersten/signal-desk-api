@@ -7,7 +7,7 @@ using SignalDesk.Api.Data;
 namespace SignalDesk.Api.Ingestion;
 
 public sealed class SourceCollector(
-    IDbContextFactory<DeskDb> factory, ISearchService search, IIntelligenceModel model,
+    IDbContextFactory<DeskDb> factory, ISearchService search,
     ISourceFetcher fetcher, IntelligenceOrchestrator orchestrator, PublicationService publication, TimeProvider clock)
 {
     public async Task CollectAsync(Guid runId, CancellationToken ct)
@@ -18,6 +18,8 @@ public sealed class SourceCollector(
         if (!source.Approved) throw new ApiException(400, "Source is disabled.");
         run.State = "running";
         run.Error = null;
+        run.DiscoveryMethod = null;
+        run.DiscoveryError = null;
         source.LastAttemptUtc = clock.GetUtcNow().UtcDateTime;
         var publishedBefore = await DocumentIdsAsync(db, source.Id, "published", ct);
         var reviewBefore = await DocumentIdsAsync(db, source.Id, "review", ct);
@@ -26,11 +28,9 @@ public sealed class SourceCollector(
         try
         {
             await EvaluatePendingAsync(source, db, ct);
-            run.Step = "discovering";
-            await db.SaveChangesAsync(ct);
-            var discoveries = await DiscoverAsync(runId, source, db, ct);
-            await StoreDiscoveriesAsync(discoveries, run, source, db, ct);
+            var discoveryFailure = await DiscoverAndStoreAsync(run, source, db, ct);
             await ProcessBatchAsync(run, source, db, ct);
+            if (discoveryFailure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(discoveryFailure).Throw();
         }
         finally
         {
@@ -49,20 +49,50 @@ public sealed class SourceCollector(
         await db.SaveChangesAsync(ct);
     }
 
-    private async Task<SearchResult> DiscoverAsync(Guid runId, SourceRow source, DeskDb db, CancellationToken ct)
+    private async Task<Exception?> DiscoverAndStoreAsync(CollectionRun run, SourceRow source, DeskDb db, CancellationToken ct)
     {
-        if (string.Equals(source.Kind, "rss", StringComparison.Ordinal))
+        run.Step = "discovering";
+        await db.SaveChangesAsync(ct);
+        try
         {
-            var page = await fetcher.FetchAsync(source.Url, source.Publisher.Website, ct);
-            return new($"feed-{runId}", SafeFetcher.ParseFeed(page.Text.TrimStart()));
+            var discoveries = await DiscoverAsync(run, source, ct);
+            await StoreDiscoveriesAsync(discoveries, run, source, db, ct);
+            return null;
         }
-        var companies = await db.Competitors.OrderBy(x => x.Name).Select(x => x.Name).ToArrayAsync(ct);
-        var queries = await model.PlanAsync(source.Publisher.Name, Wire.Decode<string[]>(source.Publisher.TopicsJson), companies, ct);
+        catch (Exception error) when (Recoverable(error, ct) || error is System.Xml.XmlException)
+        {
+            run.DiscoveryError = Failure(error);
+            run.Error = "Discovery unavailable; stored backlog processed where possible.";
+            return error;
+        }
+    }
+
+    private async Task<SearchResult> DiscoverAsync(CollectionRun run, SourceRow source, CancellationToken ct)
+    {
+        if (source.Kind is "rss" or "newsroom")
+        {
+            try
+            {
+                var page = await fetcher.FetchAsync(source.Url, source.Publisher.Website, ct);
+                var hits = string.Equals(source.Kind, "rss", StringComparison.Ordinal) ? SafeFetcher.ParseFeed(page.Text.TrimStart()) :
+                    NewsroomDiscovery.Parse(page.Text, source.Url, source.Publisher.Website);
+                if (hits.Length > 0 || string.Equals(source.Kind, "rss", StringComparison.Ordinal))
+                { run.DiscoveryMethod = source.Kind; return new($"{source.Kind}-{run.Id}", hits); }
+                run.DiscoveryError = "Direct source returned no article links; used bounded search fallback.";
+            }
+            catch (Exception error) when (Recoverable(error, ct) || error is System.Xml.XmlException)
+            { run.DiscoveryError = Failure(error); }
+        }
         var now = clock.GetUtcNow().UtcDateTime;
+        var queries = DiscoveryQueries.Build(source.Publisher.Name, Wire.Decode<string[]>(source.Publisher.TopicsJson), now);
         var since = source.LastSuccessUtc?.AddDays(-2) ?? now.AddDays(-source.LookbackDays);
         if (since < now.AddDays(-source.LookbackDays)) since = now.AddDays(-source.LookbackDays);
-        return await search.SearchAsync(queries.Queries, [new Uri(source.Publisher.Website).IdnHost], since, ct);
+        var result = await search.SearchAsync(queries, [new Uri(source.Publisher.Website).IdnHost], since, ct);
+        run.DiscoveryMethod = source.Kind is "rss" or "newsroom" ? "search-fallback" : "search";
+        return result;
     }
+
+    private static string Failure(Exception error) => error is ApiException api ? $"HTTP {api.Status}: {api.Message}" : error.GetType().Name;
 
     private async Task StoreDiscoveriesAsync(SearchResult results, CollectionRun run, SourceRow source, DeskDb db, CancellationToken ct)
     {

@@ -70,8 +70,8 @@ public sealed class JobStorage(IDbContextFactory<DeskDb> factory) : IJobStorageP
         }
         saved.Attempts++;
         saved.Error = exception is ApiException api ? $"HTTP {api.Status}: {api.Message}" : exception.GetType().Name;
-        saved.State = saved.Attempts >= 3 ? "failed" : "retry";
-        saved.IsComplete = saved.Attempts >= 3;
+        saved.IsComplete = saved.Attempts >= 3 || exception is ApiException { Status: 409 or 422 };
+        saved.State = saved.IsComplete ? "failed" : "retry";
         saved.ExecuteAfter = DateTime.UtcNow.AddMinutes(Math.Pow(2, saved.Attempts));
         saved.DequeueAfter = saved.ExecuteAfter;
         if (run is not null) { run.State = saved.State; run.Error = saved.Error; if (saved.IsComplete) run.FinishedUtc = DateTime.UtcNow; }

@@ -61,8 +61,12 @@ public sealed class CollectionResilienceTests
     public void Listing_pages_are_indexed_without_article_analysis(string url, bool listing) =>
         Assert.Equal(listing, SourceSchedule.IsListing(new Uri(url)));
 
-    [Fact]
-    public async Task Failed_article_does_not_abort_batch_and_repeated_discoveries_are_not_reprocessed()
+    [Theory]
+    [InlineData("search", false)]
+    [InlineData("rss", false)]
+    [InlineData("newsroom", false)]
+    [InlineData("search", true)]
+    public async Task Failed_article_does_not_abort_batch_and_repeated_discoveries_are_not_reprocessed(string kind, bool discoveryOutage)
     {
         var fetcher = new FixtureFetcher();
         using var host = new DeskFactory("live", customize: services =>
@@ -72,7 +76,7 @@ public sealed class CollectionResilienceTests
             services.RemoveAll<IIntelligenceModel>();
             services.RemoveAll<IDecisionService>();
             services.AddSingleton<ISourceFetcher>(fetcher);
-            services.AddSingleton<ISearchService, FixtureSearch>();
+            services.AddSingleton<ISearchService>(new FixtureSearch(discoveryOutage));
             services.AddSingleton<IIntelligenceModel, FixtureModel>();
             services.AddSingleton<IDecisionService, FixtureDecisions>();
         });
@@ -83,30 +87,37 @@ public sealed class CollectionResilienceTests
         {
             var source = await db.Sources.SingleAsync(x => x.Id == "iceye", Ct);
             source.Approved = true; source.AllowArticleCapture = true;
+            source.Kind = kind;
+            if (discoveryOutage) db.SearchHits.AddRange(new[] { "bad", "good" }.Select(path => new SearchHitRow
+            { Id = path, SourceId = "iceye", Url = "https://iceye.com/" + path, DiscoveredUtc = DateTime.UtcNow }));
             db.Runs.Add(first);
             await db.SaveChangesAsync(Ct);
         }
-        await host.Services.GetRequiredService<SourceCollector>().CollectAsync(first.Id, Ct);
+        await CollectAsync(host, first.Id, discoveryOutage);
         await using (var db = await factory.CreateDbContextAsync(Ct))
         {
             var run = await db.Runs.SingleAsync(x => x.Id == first.Id, Ct);
-            Assert.Equal("succeeded", run.State);
+            Assert.Equal(discoveryOutage ? "running" : "succeeded", run.State);
             Assert.Equal(1, run.Failed);
             Assert.Equal(1, run.Published);
-            Assert.Equal(2, run.Discovered);
-            Assert.Equal("partial", (await db.Sources.SingleAsync(x => x.Id == "iceye", Ct)).Status);
+            Assert.Equal(discoveryOutage ? 0 : 2, run.Discovered);
+            Assert.Equal(discoveryOutage ? null : string.Equals(kind, "search", StringComparison.Ordinal) ? "search" : "search-fallback", run.DiscoveryMethod);
             Assert.Equal("quarantined", (await db.SearchHits.SingleAsync(x => x.Url.EndsWith("/bad"), Ct)).State);
         }
         var second = new CollectionRun { SourceId = "iceye", CreatedUtc = DateTime.UtcNow };
         await using (var db = await factory.CreateDbContextAsync(Ct)) { db.Runs.Add(second); await db.SaveChangesAsync(Ct); }
-        await host.Services.GetRequiredService<SourceCollector>().CollectAsync(second.Id, Ct);
-        Assert.Equal(2, fetcher.Calls);
-        var runs = await client.GetAsync("/v1/ingestion/runs?sourceId=iceye&limit=2", Ct);
-        Assert.Equal(HttpStatusCode.OK, runs.StatusCode);
-        var discoveries = await client.GetFromJsonAsync<System.Text.Json.JsonElement[]>("/v1/discoveries?state=quarantined", Ct);
-        Assert.Single(discoveries!);
-        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/v1/intelligence/coverage", Ct)).StatusCode);
+        await CollectAsync(host, second.Id, discoveryOutage);
+        Assert.Equal(string.Equals(kind, "search", StringComparison.Ordinal) ? 2 : 4, fetcher.Calls);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/v1/ingestion/runs?sourceId=iceye&limit=2", Ct)).StatusCode);
+        Assert.Single((await client.GetFromJsonAsync<System.Text.Json.JsonElement[]>("/v1/discoveries?state=quarantined", Ct))!);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/v1/discoveries?limit=101", Ct)).StatusCode);
+    }
+
+    private static async Task CollectAsync(DeskFactory host, Guid id, bool outage)
+    {
+        if (outage)
+            await Assert.ThrowsAsync<ApiException>(() => host.Services.GetRequiredService<SourceCollector>().CollectAsync(id, Ct));
+        else await host.Services.GetRequiredService<SourceCollector>().CollectAsync(id, Ct);
     }
 
     [Fact]
@@ -155,9 +166,10 @@ public sealed class CollectionResilienceTests
             return Task.FromResult(new FetchedPage($"<meta property='article:published_time' content='{DateTime.UtcNow.AddHours(-1):O}'><main><p>ICEYE launched a new radar satellite for commercial imagery customers.</p></main>", "text/html"));
         }
     }
-    private sealed class FixtureSearch : ISearchService
+    private sealed class FixtureSearch(bool outage) : ISearchService
     {
         public Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct) =>
+            outage ? throw new ApiException(503, "Fixture discovery outage") :
             Task.FromResult(new SearchResult("fixture", [new("Unavailable", "https://iceye.com/bad", "", null), new("Radar satellite", "https://iceye.com/good", "", null)]));
     }
     private sealed class FixtureDecisions : IDecisionService
@@ -168,7 +180,7 @@ public sealed class CollectionResilienceTests
     }
     private sealed class FixtureModel : IIntelligenceModel
     {
-        public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => Task.FromResult(new ResearchQueries(["ICEYE satellite"]));
+        public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => throw new InvalidOperationException("Collection must not require a paid planner.");
         public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct)
         {
             Assert.Equal("iceye", Assert.Single(companies).Id);

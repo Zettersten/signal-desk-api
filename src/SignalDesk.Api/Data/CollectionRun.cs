@@ -21,4 +21,6 @@ public sealed class CollectionRun
     public int? Total { get; set; }
     public int Failed { get; set; }
     public int Skipped { get; set; }
+    public string? DiscoveryMethod { get; set; }
+    public string? DiscoveryError { get; set; }
 }

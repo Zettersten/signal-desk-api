@@ -24,7 +24,7 @@ public sealed class ApproveSourceEndpoint(IDbContextFactory<DeskDb> factory) : E
                 **Before you approve:** confirm you have the rights to collect from this publisher. Record the basis in `rightsAcknowledgement` (at least 20 characters). The API stores it with the source.
 
                 **Settings**
-                - `kind`: `search` (discovery through Perplexity) or `rss` (a verified feed URL).
+                - `kind`: `search` (bounded source/mission queries), `rss` (verified feed) or `newsroom` (approved HTML news index). Direct discovery falls back to domain-scoped search on retrieval/parsing failure.
                 - `approved`: `false` disables collection for this source.
                 - `allowArticleCapture`: when `false`, only discovery metadata is kept. This is the safer default.
 

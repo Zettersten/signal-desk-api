@@ -42,7 +42,9 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
                 }
             });
             var response = await agent.RunAsync(Wire.Encode(state), cancellationToken: token);
-            if (string.IsNullOrWhiteSpace(response.Text)) throw new ApiException(503, "OpenAI returned no usable structured result.");
+            RejectedProviderResponse Rejected(string code) => new(code, response.ResponseId, CatalogStore.Hash(response.Text ?? ""),
+                response.Usage?.InputTokenCount, response.Usage?.OutputTokenCount);
+            if (string.IsNullOrWhiteSpace(response.Text)) throw Rejected("empty-response");
             try
             {
                 var parsed = Wire.Decode<T>(response.Text);
@@ -57,7 +59,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
                 if (!valid || (validate is not null && !validate(parsed)))
                 {
                     logger.LogWarning("OpenAI {Operation} response {RequestId} failed structured validation", operation, response.ResponseId);
-                    throw new ApiException(503, "OpenAI returned an invalid structured result; review the execution before retry.");
+                    throw Rejected(valid ? "operation-validation" : "structured-validation");
                 }
                 return new ModelResult<T>(parsed, model, response.ResponseId,
                     response.Usage?.InputTokenCount, response.Usage?.OutputTokenCount);
@@ -65,8 +67,9 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
             catch (System.Text.Json.JsonException)
             {
                 logger.LogWarning("OpenAI {Operation} response {RequestId} was not valid JSON", operation, response.ResponseId);
-                throw new ApiException(503, "OpenAI returned an invalid structured result.");
+                throw Rejected("invalid-json");
             }
+            catch (InvalidDataException) { throw Rejected("null-result"); }
         }, ct, cache: cache);
         return result.Data;
     }

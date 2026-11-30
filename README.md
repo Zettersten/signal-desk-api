@@ -48,7 +48,7 @@ A second worker checks the durable analysis queue every minute when live collect
 
 Sector signals require the same high relevance/domain thresholds, explicit publication dates, valid paragraph citations and support checks as company news. They use `scope: "sector"` and an empty `competitorId`, and are available through `/v1/intelligence/sectors`. The company catalog retains its linked-company contract. Both kinds can be submitted to `/v1/briefs` using stored IDs. The worker rechecks a bounded batch of recent pending relevance/association reviews to recover supported sector reporting.
 
-1. Verified feeds or Perplexity Search discover candidates. OpenAI plans bounded source/mission-specific queries.
+1. Verified feeds, approved newsroom links or Perplexity Search discover candidates. Search uses bounded, rotating source/topic and mission queries defined in code; routine collection makes no OpenAI planning calls. A failed feed/newsroom fetch falls back to domain-scoped search.
 2. All discoveries are persisted before article processing. Tracking parameters are removed from canonical URLs.
 3. HTTPS capture checks publisher host, public DNS, redirects, time and size bounds. Dates come from explicit metadata/JSON-LD or the publisher's feed publication field.
 4. TypeSafe judges mission relevance, market domain, commercial significance and company association.
@@ -56,6 +56,10 @@ Sector signals require the same high relevance/domain thresholds, explicit publi
 6. Supported news is published. Uncertain evidence goes to review. Company-profile facts are reviewed separately so they do not block useful news.
 
 Article failures are isolated, retried with backoff, and quarantined after bounded attempts. Source failures back off independently. Future retries and budget deferrals remain durable across restarts. Paid calls with uncertain outcomes are never automatically replayed.
+
+Discovery failures do not strand already persisted candidates: the collector processes its stored backlog before recording a discovery failure for retry. Run history exposes `discoveryMethod` and `discoveryError`, including successful search fallback. Known OpenAI responses rejected by local validation are `response-rejected`, with request ID, validation code, usage and response hash retained. They keep their reservations and block identical paid replays, separately from truly uncertain transport outcomes.
+
+The November 30 discovery audit covers all 98 publishers in `data/research/publisher-discovery-audit.json`: 30 feed candidates, 32 sites with newsroom candidates and 13 restricted/unavailable sites at audit time. Candidates need production-parser verification before activation. Social platforms, aggregators and release distributors retain original-issuer attribution; blocked publishers can be covered through accessible government, company and independent reporting.
 
 Configure a source through `PATCH /v1/sources/{id}`, then enqueue it with `POST /v1/ingestion/runs` (`{"sourceId":"iceye"}`). To apply the curated set and queue one run per source:
 

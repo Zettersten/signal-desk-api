@@ -123,6 +123,18 @@ Recurring source configuration is in `data/collection-sources.json`. Apply it wi
 
 Spire uses source-scoped search: its public feed contains malformed XML in extension fields. Publisher-owned subdomains (including investor relations) are accepted, with the same HTTPS, DNS and redirect checks. Syndicated reporting remains attributed to its publisher.
 
+### Discovery resilience and November 30 reconciliation
+
+Routine search now uses two bounded deterministic queries (publisher/topic and rotating mission focus); OpenAI is reserved for evidence transformation and analysis rather than discovery planning. `newsroom` sources extract same-publisher article links from an approved index; `rss` and `newsroom` fall back to bounded domain-scoped search on fetch/parser failure. Valid empty RSS feeds are successful empty results. If discovery still fails, stored candidates are processed before the source run fails or defers. Inspect `discoveryMethod`/`discoveryError` as well as article failure counts.
+
+The 98-publisher route audit is recorded in `data/research/publisher-discovery-audit.json` and can be repeated with `bun scripts/audit-publisher-discovery.ts`. Homepage discovery produces candidates, not an assurance of valid feeds. The actual SafeFetcher/ParseFeed/NewsroomDiscovery pipeline verified the selected routes locally. The curated set now includes 17 sources: ICEYE newsroom; Breaking Defense, SpaceNews and DefenseScoop feeds; and additional Payload, European Spaceflight and Intelligence Community News feeds. Restricted sources retain search/discovery-only coverage rather than access bypass.
+
+Two historical planner executions were reconciled using Azure logs:
+- ICEYE `3ef46da4e6db4c0f9de62fbf43c03903`: HTTP 200 at `2026-11-30T03:23:20.328Z`; response `chatcmpl-EpmH3PjMycUvDkU1z3cbEYOe2oqEm` failed local validation at `03:23:22.283Z`.
+- Breaking Defense `4012d3d4a976456691d6bf09ff31f065`: HTTP 200 at `2026-11-30T09:33:14.129Z`; response `chatcmpl-Eps30EvTQj4KDncnwrM4PaLkLrMhu` failed local validation at `09:33:15.494Z`.
+
+Both $0.25 reservations remain counted. Raw answers were not retained, so the exact historical validation clause cannot be reconstructed. Their reconciliation notes record this limitation. New rejected responses retain `errorCode`, `requestId`, token usage and `responseSha256` as `response-rejected`; they do not masquerade as transport uncertainty. Identical rejected inputs are blocked with 422 until corrected; unknown outcomes still return 409 and require explicit reconciliation. Neither status is retried three times as a transient source error.
+
 BAE Systems is also discovery-only after its site rejected direct retrieval; BAE signals can still come from accessible government and industry reporting. The 2026-11-29 rollout enabled 14 recurring sources and a 17-company watchlist. The full corrected source sweep completed, including bounded article quarantine; verified live reporting includes Spire GNSS interference, Unseenlabs RF payloads, Airbus military space systems, BlackSky acquisitions, ICEYE Gen5 and Vyoma/LeoLabs space-domain developments. Inspect current endpoint counts rather than treating this rollout snapshot as current coverage.
 
 Set `WEBSITE_RUN_FROM_PACKAGE=1` so deployments mount a complete read-only application package. Live verification identified transient `BadImageFormatException: Bad IL range` errors while in-place deployment replaced loaded assemblies. Package deployment avoids mixed application binaries during rollout; runtime data remains in PostgreSQL.
