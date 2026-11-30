@@ -9,19 +9,20 @@ using SignalDesk.Api.Data;
 namespace SignalDesk.Api.Ingestion;
 
 public sealed class CollectionScheduler(
-    IDbContextFactory<DeskDb> factory, RunQueue queue, IOptions<DeskOptions> options, ILogger<CollectionScheduler> logger)
+    IDbContextFactory<DeskDb> factory, RunQueue queue, IOptions<DeskOptions> options, ILogger<CollectionScheduler> logger, TimeProvider clock)
     : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!options.Value.EnableCollectors) return;
-        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1), clock);
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             try
             {
                 await using var db = await factory.CreateDbContextAsync(stoppingToken);
-                var due = await db.Sources.Where(x => x.Approved && x.NextDueUtc <= DateTime.UtcNow)
+                var now = clock.GetUtcNow().UtcDateTime;
+                var due = await db.Sources.Where(x => x.Approved && x.NextDueUtc <= now)
                     .OrderBy(x => x.NextDueUtc).Take(3).Select(x => x.Id).ToArrayAsync(stoppingToken);
                 foreach (var id in due)
                 {

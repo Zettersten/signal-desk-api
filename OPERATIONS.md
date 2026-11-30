@@ -28,6 +28,25 @@ Run `bun scripts/verify-scheduled-intelligence.ts` after a scheduled cycle to ch
 
 ## Verification
 
+### Proving automatic background execution
+
+Run the real hosted schedulers against an isolated PostgreSQL database with offline providers:
+
+```sh
+SIGNAL_DESK_TEST_POSTGRES='Host=127.0.0.1;Port=15432;Database=signal_desk_tests;Username=postgres;Password=signal-desk-test;SSL Mode=Disable' \
+  dotnet test SignalDesk.slnx --filter FullyQualifiedName~BackgroundSchedulerTests --logger 'console;verbosity=normal'
+```
+
+These tests boot the Production-configured host and advance the `TimeProvider` backing the actual `PeriodicTimer` loops. They do not call enqueue APIs or queue methods. They verify due-source dispatch through the FastEndpoints worker, publication, recurring analysis, exclusion of future/disabled sources, unchanged-input skipping, recovery of a persisted collection job and an expired analysis lease, saved-draft reuse, and isolation/backoff of a failing source. Only the clock and external providers are replaced; persistence, scheduler loops and job dispatch are real. CI supplies the PostgreSQL connection and runs these tests in the full suite.
+
+Evaluate live scheduling without changing any production state or spending on provider calls:
+
+```sh
+bun scripts/verify-background-jobs.ts
+```
+
+The read-only command checks server time, missing current six-hour analysis slots, overdue sources lacking active runs, stale collection/analysis work, and collection starts aligned with prior success plus the configured interval. It exits nonzero for detected failures. `skipped` with unchanged evidence and `deferred` until the budget reset are distinct from a worker failure. Collection rows currently lack an explicit trigger field, so timing alignment is evidence consistent with automatic dispatch, not independent proof of who enqueued each run. Hosted tests establish the automatic path; analysis rows explicitly record `trigger: scheduled`.
+
 ### Audited profile enrichment
 
 The local research tools fetch public pages with bounded concurrency, retain raw captures under Git-ignored `artifacts/profile-research/`, and produce reviewed manifests under `data/research/`. Brand images are decoded/rasterized locally and stored with source URLs and SHA-256 hashes. Captcha/access-denied pages are recorded as restrictions rather than evidence. Manually reviewed overrides in `scripts/profile-assets.ts` exclude sponsor logos and article illustrations.

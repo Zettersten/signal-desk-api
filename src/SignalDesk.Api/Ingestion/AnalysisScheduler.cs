@@ -4,12 +4,12 @@ using SignalDesk.Api.Configuration;
 namespace SignalDesk.Api.Ingestion;
 
 public sealed class AnalysisScheduler(AnalysisQueue queue, AnalysisProcessor processor, SectorReviewRecovery recovery,
-    IOptions<DeskOptions> options, ILogger<AnalysisScheduler> logger) : BackgroundService
+    IOptions<DeskOptions> options, ILogger<AnalysisScheduler> logger, TimeProvider clock) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!options.Value.EnableCollectors || !options.Value.EnableLiveAi || !string.Equals(options.Value.Mode, "live", StringComparison.Ordinal)) return;
-        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1), clock);
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             try
