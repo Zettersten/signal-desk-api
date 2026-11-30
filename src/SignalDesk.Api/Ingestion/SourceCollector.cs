@@ -97,6 +97,7 @@ public sealed class SourceCollector(
     private async Task StoreDiscoveriesAsync(SearchResult results, CollectionRun run, SourceRow source, DeskDb db, CancellationToken ct)
     {
         var now = clock.GetUtcNow().UtcDateTime;
+        var position = 0;
         foreach (var hit in results.Results.Take(50))
         {
             Uri uri;
@@ -115,7 +116,7 @@ public sealed class SourceCollector(
                 Title = hit.Title,
                 Snippet = hit.Snippet,
                 Date = hit.Date,
-                DiscoveredUtc = now,
+                DiscoveredUtc = now.AddTicks(-position++),
                 State = SourceSchedule.IsListing(uri) ? "indexed-listing" : date < now.AddDays(-source.LookbackDays)
                     ? "outside-lookback" : source.AllowArticleCapture ? "discovered" : "indexed-only"
             });

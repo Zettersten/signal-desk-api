@@ -129,6 +129,8 @@ public sealed class SafeFetcher : ISourceFetcher
             ?.QuerySelectorAll("p").Select(p => p.TextContent.Trim()).Where(p => p.Length > 25)
             .Distinct(StringComparer.Ordinal).Take(80).Select((text, i) => new Paragraph($"p-{i}-{CatalogStore.Hash(text)[..12]}", text)).ToArray() ?? [];
         var content = Wire.Encode(paragraphs);
+        if (publication.Date is null && PressReleaseDate.Read(url, paragraphs.Select(x => x.Text)) is { } dateline)
+            publication = (dateline, "day");
         return new()
         {
             Id = $"doc-{CatalogStore.Hash(url + content)}",

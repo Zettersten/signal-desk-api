@@ -40,6 +40,19 @@ public sealed class DiscoveryFallbackTests
         Assert.All(first, q => Assert.InRange(q.Length, 1, 500));
     }
 
+    [Theory]
+    [InlineData("https://iceye.com/newsroom/press-releases/announcement", "Helsinki, Finland – November 16, 2026 – ICEYE announced a new satellite.", true)]
+    [InlineData("https://iceye.com/blog/event", "Helsinki, Finland – November 16, 2026 – ICEYE announced a new satellite.", false)]
+    [InlineData("https://iceye.com/newsroom/press-releases/announcement", "The satellites will launch on November 16, 2026 – weather permitting.", false)]
+    [InlineData("https://iceye.com/newsroom/press-releases/announcement", "Helsinki, Finland – November 31, 2026 – ICEYE announced a new satellite.", false)]
+    public void Press_release_dateline_is_explicit_scoped_and_calendar_validated(string url, string text, bool valid)
+    {
+        var document = SafeFetcher.ParseArticle($"<main><p>{text}</p></main>", "iceye", url, "Announcement", DateTime.UtcNow);
+        Assert.Equal(valid, document.PublishedUtc is not null);
+        Assert.Equal(valid ? "day" : "unknown", document.DatePrecision);
+        if (valid) Assert.Equal(new DateTime(2026, 11, 16, 0, 0, 0, DateTimeKind.Utc), document.PublishedUtc);
+    }
+
     [Fact]
     public async Task Received_invalid_response_retains_metadata_cost_and_blocks_identical_paid_replay_without_uncertainty()
     {
