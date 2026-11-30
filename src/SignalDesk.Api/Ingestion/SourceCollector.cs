@@ -167,7 +167,7 @@ public sealed class SourceCollector(
         var content = await fetcher.FetchAsync(hit.Url, source.Publisher.Website, ct);
         if (!content.MediaType.Contains("html", StringComparison.OrdinalIgnoreCase)) { hit.State = "unsupported-content"; return; }
         var document = SafeFetcher.ParseArticle(content.Text, source.Id, hit.Url, hit.Title, clock.GetUtcNow().UtcDateTime);
-        if (document.PublishedUtc is null && string.Equals(source.Kind, "rss", StringComparison.Ordinal))
+        if (document.PublishedUtc is null && (hit.RequestId.StartsWith("rss-", StringComparison.Ordinal) || hit.RequestId.StartsWith("feed-", StringComparison.Ordinal)))
         {
             var feedDate = ArticlePublicationDate.Parse(hit.Date);
             document.PublishedUtc = feedDate.Date;

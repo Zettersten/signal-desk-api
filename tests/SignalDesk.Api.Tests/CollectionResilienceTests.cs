@@ -121,6 +121,45 @@ public sealed class CollectionResilienceTests
     }
 
     [Fact]
+    public async Task Search_fallback_does_not_promote_search_metadata_to_publisher_publication_date()
+    {
+        using var host = new DeskFactory("live", customize: services =>
+        {
+            services.RemoveAll<ISourceFetcher>(); services.AddSingleton<ISourceFetcher, UndatedFetcher>();
+            services.RemoveAll<ISearchService>(); services.AddSingleton<ISearchService, DatedSearch>();
+            services.RemoveAll<IIntelligenceModel>(); services.AddSingleton<IIntelligenceModel, FixtureModel>();
+            services.RemoveAll<IDecisionService>(); services.AddSingleton<IDecisionService, FixtureDecisions>();
+        });
+        _ = host.CreateClient();
+        var factory = host.Services.GetRequiredService<IDbContextFactory<DeskDb>>();
+        var run = new CollectionRun { SourceId = "iceye", CreatedUtc = DateTime.UtcNow };
+        await using (var db = await factory.CreateDbContextAsync(Ct))
+        {
+            var source = await db.Sources.SingleAsync(x => x.Id == "iceye", Ct);
+            source.Approved = true; source.AllowArticleCapture = true; source.Kind = "rss";
+            db.Runs.Add(run); await db.SaveChangesAsync(Ct);
+        }
+        await host.Services.GetRequiredService<SourceCollector>().CollectAsync(run.Id, Ct);
+        await using var check = await factory.CreateDbContextAsync(Ct);
+        Assert.Equal("search-fallback", (await check.Runs.SingleAsync(Ct)).DiscoveryMethod);
+        Assert.Null((await check.Documents.SingleAsync(Ct)).PublishedUtc);
+        Assert.Empty(await check.Signals.ToArrayAsync(Ct));
+        Assert.Contains("Publication date", (await check.Reviews.SingleAsync(Ct)).Reason);
+    }
+
+    private sealed class UndatedFetcher : ISourceFetcher
+    {
+        public Task<FetchedPage> FetchAsync(string address, string approvedUrl, CancellationToken ct) => Task.FromResult(
+            new FetchedPage("<main><p>ICEYE launched a new radar satellite for commercial imagery customers.</p></main>", "text/html"));
+    }
+
+    private sealed class DatedSearch : ISearchService
+    {
+        public Task<SearchResult> SearchAsync(string[] queries, string[] domains, DateTime since, CancellationToken ct) => Task.FromResult(
+            new SearchResult("search-fixture", [new("Radar satellite", "https://iceye.com/good", "", DateTime.UtcNow.ToString("O"))]));
+    }
+
+    [Fact]
     public async Task Held_evidence_without_generated_proposal_requires_verified_identity_and_audits_correction()
     {
         using var host = new DeskFactory("live", customize: services =>
