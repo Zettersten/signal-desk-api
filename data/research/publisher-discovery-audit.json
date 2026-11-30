@@ -49,7 +49,9 @@
         "url": "https://www.airandspaceforces.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 9
+        "items": 9,
+        "validatedItemCount": 9,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -189,7 +191,9 @@
         "url": "https://breakingdefense.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 15
+        "items": 15,
+        "validatedItemCount": 15,
+        "parserValidation": "passed"
       },
       {
         "url": "https://breakingdefense.com/comments/feed/",
@@ -325,7 +329,9 @@
         "url": "https://defensescoop.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://defensescoop.com/comments/feed/",
@@ -354,7 +360,9 @@
         "url": "https://www.dropsitenews.com/feed",
         "status": 200,
         "feedRoot": true,
-        "items": 20
+        "items": 20,
+        "validatedItemCount": 20,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -393,7 +401,9 @@
         "url": "https://www.era.aero/cs/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 7
+        "items": 7,
+        "validatedItemCount": 7,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -434,7 +444,9 @@
         "url": "https://europeanspaceflight.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://europeanspaceflight.com/comments/feed/",
@@ -501,7 +513,9 @@
         "url": "https://www.grosswald.org/rss/",
         "status": 200,
         "feedRoot": true,
-        "items": 15
+        "items": 15,
+        "validatedItemCount": 15,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -540,7 +554,9 @@
         "url": "https://investors.he360.com/news-events/press-releases/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -609,7 +625,9 @@
         "url": "https://intelligencecommunitynews.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://intelligencecommunitynews.com/comments/feed/",
@@ -711,7 +729,9 @@
         "url": "https://isruniversity.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 0
+        "items": 0,
+        "validatedItemCount": 0,
+        "parserValidation": "passed"
       },
       {
         "url": "https://isruniversity.com/comments/feed/",
@@ -772,7 +792,9 @@
         "url": "https://lessentieldeleco.fr/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -869,7 +891,9 @@
         "url": "https://loftorbital.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -926,7 +950,9 @@
         "url": "https://www.navalnews.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://www.navalnews.com/comments/feed/",
@@ -955,7 +981,9 @@
         "url": "https://news.am/hy/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 100
+        "items": 100,
+        "validatedItemCount": 50,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -996,7 +1024,9 @@
         "url": "https://next.gazeta.pl/pub/rss/rssnext.xml",
         "status": 200,
         "feedRoot": true,
-        "items": 15
+        "items": 15,
+        "validatedItemCount": 15,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1019,7 +1049,9 @@
         "url": "https://nordicdefencesector.com/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 40
+        "items": 40,
+        "validatedItemCount": 40,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1074,7 +1106,9 @@
         "url": "https://opexnews.fr/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://opexnews.fr/comments/feed/",
@@ -1135,7 +1169,9 @@
         "url": "https://payloadspace.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 13
+        "items": 13,
+        "validatedItemCount": 13,
+        "parserValidation": "passed"
       },
       {
         "url": "https://payloadspace.com/comments/feed/",
@@ -1199,7 +1235,9 @@
         "url": "https://www.politico.eu/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1395,7 +1433,9 @@
         "url": "https://www.scmp.com/rss/feed",
         "status": 200,
         "feedRoot": true,
-        "items": 50
+        "items": 50,
+        "validatedItemCount": 50,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1418,7 +1458,9 @@
         "url": "https://spacenews.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 13
+        "items": 13,
+        "validatedItemCount": 13,
+        "parserValidation": "passed"
       },
       {
         "url": "https://spacenews.com/comments/feed/",
@@ -1447,7 +1489,9 @@
         "url": "https://spacetech-gulf.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://spacetech-gulf.com/comments/feed/",
@@ -1479,7 +1523,9 @@
         "url": "https://spacewatch.global/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 20
+        "items": 20,
+        "validatedItemCount": 20,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -1522,7 +1568,9 @@
         "url": "https://www.stocktitan.net/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 99
+        "items": 99,
+        "validatedItemCount": 50,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -1564,7 +1612,8 @@
         "url": "https://synmax.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 0
+        "items": 0,
+        "parserValidation": "HttpRequestException"
       },
       {
         "url": "https://synmax.com/comments/feed/",
@@ -1595,7 +1644,9 @@
         "url": "https://www.techtimes.com/rss/archives/archives.xml",
         "status": 200,
         "feedRoot": true,
-        "items": 20
+        "items": 20,
+        "validatedItemCount": 20,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1618,7 +1669,9 @@
         "url": "https://techcrunch.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 20
+        "items": 20,
+        "validatedItemCount": 20,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1641,7 +1694,9 @@
         "url": "https://tfxcap.com/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 15
+        "items": 15,
+        "validatedItemCount": 15,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [
@@ -1666,7 +1721,9 @@
         "url": "https://www.theguardian.com/us/rss",
         "status": 200,
         "feedRoot": true,
-        "items": 127
+        "items": 127,
+        "validatedItemCount": 50,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1721,7 +1778,9 @@
         "url": "https://tropheesdesfutureslicornes.fr/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 10
+        "items": 10,
+        "validatedItemCount": 10,
+        "parserValidation": "passed"
       },
       {
         "url": "https://tropheesdesfutureslicornes.fr/comments/feed/",
@@ -1835,7 +1894,9 @@
         "url": "https://vantor.com/blog/rss.xml",
         "status": 200,
         "feedRoot": true,
-        "items": 111
+        "items": 111,
+        "validatedItemCount": 50,
+        "parserValidation": "passed"
       }
     ],
     "newsrooms": [],
@@ -1890,7 +1951,9 @@
         "url": "https://windward.ai/feed/",
         "status": 200,
         "feedRoot": true,
-        "items": 12
+        "items": 12,
+        "validatedItemCount": 12,
+        "parserValidation": "passed"
       },
       {
         "url": "https://windward.ai/comments/feed/",
