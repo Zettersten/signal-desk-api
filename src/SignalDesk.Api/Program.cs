@@ -60,6 +60,8 @@ builder.Services.AddHttpClient<IDecisionService, TypeSafeDecisionService>(c => c
     });
 builder.Services.AddSingleton<IIntelligenceModel, OpenAiServices>();
 builder.Services.AddSingleton<SafeFetcher>();
+builder.Services.AddSingleton<ArticleImages>();
+builder.Services.AddSingleton<IArticleImageFetcher>(services => services.GetRequiredService<SafeFetcher>());
 builder.Services.AddSingleton<ISourceFetcher>(services => services.GetRequiredService<SafeFetcher>());
 builder.Services.AddSingleton<PublicationService>();
 builder.Services.AddTransient<IntelligenceOrchestrator>();
@@ -120,6 +122,11 @@ if (initializeOnly)
     return;
 }
 var enrichmentIndex = Array.IndexOf(args, "--enrich-profiles");
+if (args.Contains("--backfill-article-images", StringComparer.Ordinal))
+{
+    await app.Services.GetRequiredService<ArticleImages>().BackfillAsync(CancellationToken.None);
+    return;
+}
 if (enrichmentIndex >= 0)
 {
     if (enrichmentIndex + 1 >= args.Length) throw new InvalidOperationException("Supply an enrichment manifest path.");
@@ -155,6 +162,13 @@ app.Use(async (context, next) =>
 });
 app.UseStaticFiles();
 app.UseCors();
+app.MapGet("/media/articles/{id}.jpg", async (string id, IDbContextFactory<DeskDb> factory, CancellationToken ct) =>
+{
+    await using var db = await factory.CreateDbContextAsync(ct);
+    var jpeg = await db.ArticleImages.Where(x => x.DocumentId == id &&
+        (db.Signals.Any(s => s.DocumentId == id) || db.SectorSignals.Any(s => s.DocumentId == id))).Select(x => x.Jpeg).SingleOrDefaultAsync(ct);
+    return jpeg is null ? Results.NotFound() : Results.File(jpeg, "image/jpeg");
+}).AllowAnonymous();
 app.UseFastEndpoints(o =>
 {
     o.Serializer.Options.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;

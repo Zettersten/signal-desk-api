@@ -15,7 +15,7 @@ partial class DeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201120000_SignalSummaries";
+    public override string LastMigrationId => "20261201220033_ArticleHeroImages";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -170,6 +170,28 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                 b.HasIndex("State", "NextAttemptUtc");
 
                 b.ToTable("AnalysisRuns");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.ArticleImageRow", b =>
+            {
+                b.Property<string>("DocumentId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ImageJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<byte[]>("Jpeg")
+                    .IsRequired()
+                    .HasColumnType("BLOB");
+
+                b.Property<string>("SourceUrl")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("DocumentId");
+
+                b.ToTable("ArticleImages");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.CollectionRun", b =>
@@ -661,10 +683,10 @@ partial class DeskDbModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("SignalDesk.Api.Data.SignalSummaryRow", b =>
             {
-                b.Property<DateTime>("CreatedUtc")
+                b.Property<string>("SignalId")
                     .HasColumnType("TEXT");
 
-                b.Property<string>("SignalId")
+                b.Property<DateTime>("CreatedUtc")
                     .HasColumnType("TEXT");
 
                 b.Property<string>("Summary")
@@ -755,6 +777,17 @@ partial class DeskDbModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Competitor");
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.ArticleImageRow", b =>
+            {
+                b.HasOne("SignalDesk.Api.Data.DocumentRow", "Document")
+                    .WithOne()
+                    .HasForeignKey("SignalDesk.Api.Data.ArticleImageRow", "DocumentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Document");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.DocumentRow", b =>

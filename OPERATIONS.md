@@ -28,6 +28,12 @@ Run `bun scripts/verify-scheduled-intelligence.ts` after a scheduled cycle to ch
 
 ## Verification
 
+### Record hero images
+
+The capture worker considers NewsArticle/Article JSON-LD images first, then Open Graph article images, then figures and featured images in the story. It skips logo, tracking, navigation, and related-card candidates. On a successful bounded download it decodes a JPEG, PNG, or WebP, resizes it to at most 1280 pixels and stores a JPEG, source URL and display metadata in `ArticleImages` in the database. The `/media/articles/{documentId}.jpg` route serves stored bytes for published signals. The URL is absolute, using `Desk__PublicOrigin` or Azure's `WEBSITE_HOSTNAME`. Set the public HTTPS origin explicitly when running outside App Service. Missing/unusable images remain null.
+
+After schema migration, run `dotnet SignalDesk.Api.dll --backfill-article-images` with the live database connection, database TLS configuration and `Desk__PublicOrigin` set to the deployed API origin. This operator command downloads public source pages/images only for published documents with article capture still approved. It makes no model calls. It skips existing images, takes the publication lock for the metadata/payload update, and leaves original evidence and review decisions intact. Repeating the command can pick up formerly unavailable images; already attached images are not replaced.
+
 ### Proving automatic background execution
 
 Run the real hosted schedulers against an isolated PostgreSQL database with offline providers:

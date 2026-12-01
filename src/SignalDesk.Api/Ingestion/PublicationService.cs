@@ -71,7 +71,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
             }
             var company = companies.Single(c => string.Equals(c.Id, draft.CompetitorId));
             var date = DateTime.SpecifyKind(document.PublishedUtc.Value, DateTimeKind.Utc);
-            var signal = CreateSignal(document, company, proposal, paragraphs, date);
+            var signal = CreateSignal(document, company, proposal, paragraphs, date) with { Image = await ArticleImages.StoredAsync(db, documentId, ct) };
             db.Signals.Add(new()
             {
                 Id = signal.Id,

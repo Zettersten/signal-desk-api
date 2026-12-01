@@ -36,7 +36,7 @@ public sealed class SectorPublication(IDbContextFactory<DeskDb> factory, TimePro
                 day ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : date.ToString("O", CultureInfo.InvariantCulture),
                 proposal.Assessment.Category, Math.Clamp(25 + proposal.Assessment.Significance * 20, 0, 100),
                 day ? "Date only" : date.ToString("HH:mm", CultureInfo.InvariantCulture), "S", "blue",
-                document.CanonicalUrl, document.DatePrecision, document.Availability, "sector");
+                document.CanonicalUrl, document.DatePrecision, document.Availability, "sector", await ArticleImages.StoredAsync(db, documentId, token));
             db.SectorSignals.Add(new()
             {
                 Id = signal.Id,

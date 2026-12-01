@@ -11,4 +11,4 @@ using SignalDesk.Api.Data;
 
 namespace SignalDesk.Api.Ingestion;
 
-public sealed record FetchedPage(string Text, string MediaType);
+public sealed record FetchedPage(string Text, string MediaType, Uri? FinalUri = null);

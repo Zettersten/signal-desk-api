@@ -8,7 +8,7 @@ namespace SignalDesk.Api.Ingestion;
 
 public sealed class SourceCollector(
     IDbContextFactory<DeskDb> factory, ISearchService search,
-    ISourceFetcher fetcher, IntelligenceOrchestrator orchestrator, PublicationService publication, TimeProvider clock)
+    ISourceFetcher fetcher, IntelligenceOrchestrator orchestrator, PublicationService publication, TimeProvider clock, ArticleImages images)
 {
     public async Task CollectAsync(Guid runId, CancellationToken ct)
     {
@@ -181,7 +181,11 @@ public sealed class SourceCollector(
         await db.SaveChangesAsync(ct);
         if (saved.PublishedUtc < clock.GetUtcNow().UtcDateTime.AddDays(-source.LookbackDays))
         { saved.State = "outside-lookback"; hit.State = "outside-lookback"; return; }
-        if (string.Equals(saved.State, "captured", StringComparison.Ordinal)) await EvaluateAsync(saved, ct);
+        if (string.Equals(saved.State, "captured", StringComparison.Ordinal))
+        {
+            await images.CaptureAsync(saved, content, source.Publisher.Website, ct);
+            await EvaluateAsync(saved, ct);
+        }
         hit.Error = null;
         hit.State = "processed";
     }

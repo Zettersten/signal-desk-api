@@ -9,6 +9,7 @@ public class DeskDb(DbContextOptions options) : DbContext(options)
     public DbSet<PublisherRow> Publishers => Set<PublisherRow>();
     public DbSet<SourceRow> Sources => Set<SourceRow>();
     public DbSet<DocumentRow> Documents => Set<DocumentRow>();
+    public DbSet<ArticleImageRow> ArticleImages => Set<ArticleImageRow>();
     public DbSet<SignalRow> Signals => Set<SignalRow>();
     public DbSet<ProfileFact> Facts => Set<ProfileFact>();
     public DbSet<ActivityRow> Activities => Set<ActivityRow>();
@@ -37,6 +38,7 @@ public class DeskDb(DbContextOptions options) : DbContext(options)
         model.Entity<SectorSignalRow>().HasIndex(x => x.PublishedUtc);
         model.Entity<AnalysisRun>().HasIndex(x => new { x.State, x.NextAttemptUtc });
         model.Entity<SignalSummaryRow>().HasKey(x => x.SignalId);
+        model.Entity<ArticleImageRow>().HasOne(x => x.Document).WithOne().HasForeignKey<ArticleImageRow>(x => x.DocumentId);
         foreach (var relation in model.Model.GetEntityTypes().SelectMany(x => x.GetForeignKeys()))
             relation.DeleteBehavior = DeleteBehavior.Restrict;
     }

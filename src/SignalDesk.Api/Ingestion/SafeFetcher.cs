@@ -11,7 +11,7 @@ using SignalDesk.Api.Data;
 
 namespace SignalDesk.Api.Ingestion;
 
-public sealed class SafeFetcher : ISourceFetcher
+public sealed class SafeFetcher : ISourceFetcher, IArticleImageFetcher
 {
     public static string Host(string value) => new Uri(value).IdnHost.ToLowerInvariant().Removeprefix();
 
@@ -48,10 +48,14 @@ public sealed class SafeFetcher : ISourceFetcher
     {
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(25));
-        return await FetchBoundedAsync(address, approvedUrl, deadline.Token);
+        var asset = await FetchBoundedAsync(address, uri => Validate(uri, approvedUrl), deadline.Token);
+        return new(System.Text.Encoding.UTF8.GetString(asset.Bytes), asset.MediaType, asset.FinalUri);
     }
 
-    private static async Task<FetchedPage> FetchBoundedAsync(string address, string approvedUrl, CancellationToken ct)
+    public Task<FetchedAsset> FetchImageAsync(string address, string publisher, CancellationToken ct) =>
+        FetchBoundedAsync(address, uri => ArticleImages.ValidateAsset(uri, publisher), ct);
+
+    private static async Task<FetchedAsset> FetchBoundedAsync(string address, Func<string, Uri> validate, CancellationToken ct)
     {
         using var handler = new SocketsHttpHandler
         {
@@ -78,7 +82,7 @@ public sealed class SafeFetcher : ISourceFetcher
         http.DefaultRequestHeaders.UserAgent.ParseAdd("SignalDesk/1.0 (+source-approved-collection)");
         for (var redirects = 0; redirects <= 3; redirects++)
         {
-            var uri = Validate(address, approvedUrl);
+            var uri = validate(address);
             using var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct);
             if ((int)response.StatusCode is >= 300 and < 400)
             {
@@ -98,7 +102,7 @@ public sealed class SafeFetcher : ISourceFetcher
                 if (buffer.Length + read > 4_000_000) throw new ApiException(422, "Source exceeds the retrieval size limit.");
                 buffer.Write(bytes, 0, read);
             }
-            return new(System.Text.Encoding.UTF8.GetString(buffer.ToArray()), response.Content.Headers.ContentType?.MediaType ?? "");
+            return new(buffer.ToArray(), response.Content.Headers.ContentType?.MediaType ?? "", uri);
         }
         throw new ApiException(503, "Too many source redirects.");
     }
