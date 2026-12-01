@@ -64,7 +64,7 @@ public sealed class ProfileEnrichmentTests
     public async Task Postgres_import_commits_all_revisions_and_preserves_research_on_restart()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         using var host = new HostedDeskFactory(database, "live");
         _ = host.CreateClient();
         var catalog = await host.Services.GetRequiredService<CatalogStore>().LoadAsync(Ct);
@@ -72,7 +72,7 @@ public sealed class ProfileEnrichmentTests
         var service = new ProfileEnrichment(database, TimeProvider.System);
         await service.ImportAsync(Wire.Encode(batch), true, Ct);
         await using var check = database.CreateDbContext();
-        await SeedData.InitializeAsync(check, "live", Ct);
+        await SeedData.InitializeAsync(check, Ct);
         Assert.Equal(115, await check.ProfileRevisions.CountAsync(Ct));
         Assert.All(await check.Competitors.ToArrayAsync(Ct), x =>
             Assert.Equal("fixture", Wire.Decode<Competitor>(x.ProfileJson).Research!.BatchId));

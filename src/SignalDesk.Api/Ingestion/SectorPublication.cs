@@ -35,7 +35,7 @@ public sealed class SectorPublication(IDbContextFactory<DeskDb> factory, TimePro
                 proposal.Draft.Title, proposal.Draft.Summary, paragraphs,
                 day ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : date.ToString("O", CultureInfo.InvariantCulture),
                 proposal.Assessment.Category, Math.Clamp(25 + proposal.Assessment.Significance * 20, 0, 100),
-                day ? "Date only" : date.ToString("HH:mm", CultureInfo.InvariantCulture), "S", "blue", false,
+                day ? "Date only" : date.ToString("HH:mm", CultureInfo.InvariantCulture), "S", "blue",
                 document.CanonicalUrl, document.DatePrecision, document.Availability, "sector");
             db.SectorSignals.Add(new()
             {

@@ -11,7 +11,7 @@ public sealed class PostgresFixture : IDbContextFactory<DeskDb>, IAsyncDisposabl
     private NpgsqlDataSource source = null!;
     public string ConnectionString { get; private set; } = "";
 
-    public async Task InitializeAsync(string mode, CancellationToken ct)
+    public async Task InitializeAsync(CancellationToken ct)
     {
         await using var connection = new NpgsqlConnection(admin);
         await connection.OpenAsync(ct);
@@ -21,7 +21,7 @@ public sealed class PostgresFixture : IDbContextFactory<DeskDb>, IAsyncDisposabl
         ConnectionString = new NpgsqlConnectionStringBuilder(admin) { Database = name }.ConnectionString;
         source = NpgsqlDataSource.Create(ConnectionString);
         await using var db = CreateDbContext();
-        await SeedData.InitializeAsync(db, mode, ct);
+        await SeedData.InitializeAsync(db, ct);
     }
 
     public DeskDb CreateDbContext() => new PostgresDeskDb(new DbContextOptionsBuilder<PostgresDeskDb>()

@@ -14,10 +14,10 @@ public static class DatabaseInitialization
             await using var source = PostgresConnection.CreateDataSource(migrationConnection, desk, local);
             await using var db = new PostgresDeskDb(new DbContextOptionsBuilder<PostgresDeskDb>()
                 .UseNpgsql(source, pg => pg.EnableRetryOnFailure(3)).Options);
-            await SeedData.InitializeAsync(db, desk.Mode, ct);
+            await SeedData.InitializeAsync(db, ct);
             return;
         }
         await using var context = await services.GetRequiredService<IDbContextFactory<DeskDb>>().CreateDbContextAsync(ct);
-        await SeedData.InitializeAsync(context, desk.Mode, ct);
+        await SeedData.InitializeAsync(context, ct);
     }
 }

@@ -16,7 +16,7 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130191959_DiscoveryResilience";
+    public override string LastMigrationId => "20261201120001_SignalSummaries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -680,6 +680,23 @@ partial class PostgresDeskDbModelSnapshot : ModelSnapshot
                     {
                         t.HasCheckConstraint("CK_Importance", "\"Importance\" BETWEEN 0 AND 100");
                     });
+            });
+
+        modelBuilder.Entity("SignalDesk.Api.Data.SignalSummaryRow", b =>
+            {
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("SignalId")
+                    .HasColumnType("text");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("SignalId");
+
+                b.ToTable("SignalSummaries");
             });
 
         modelBuilder.Entity("SignalDesk.Api.Data.SourceRow", b =>

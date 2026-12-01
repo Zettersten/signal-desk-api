@@ -10,7 +10,7 @@ using SignalDesk.Api.Data;
 
 namespace SignalDesk.Api.Tests;
 
-public sealed class DeskFactory(string mode = "sample", string environment = "Testing",
+public sealed class DeskFactory(string mode = "live", string environment = "Testing",
     bool collectors = false, Action<IServiceCollection>? customize = null) : WebApplicationFactory<Program>
 {
     private readonly string directory = Path.Combine(Path.GetTempPath(), $"signal-desk-test-{Guid.NewGuid():N}");

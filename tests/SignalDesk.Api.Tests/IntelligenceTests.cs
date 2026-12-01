@@ -112,7 +112,8 @@ public sealed class IntelligenceTests
         using var factory = new DeskFactory();
         _ = factory.CreateClient();
         await using var db = await factory.Services.GetRequiredService<IDbContextFactory<DeskDb>>().CreateDbContextAsync(Ct);
-        await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, "live", Ct));
+        await db.Dataset.ExecuteUpdateAsync(s => s.SetProperty(x => x.Mode, "retired"), Ct);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, Ct));
     }
 
     [Fact]
@@ -224,7 +225,6 @@ public sealed class IntelligenceTests
         await orchestrator.ProcessAsync(document, Ct);
         var result = await catalog.LoadAsync(Ct);
         Assert.Single(result.Records);
-        Assert.False(result.Records[0].Sample);
         Assert.Equal("iceye", result.Records[0].CompetitorId);
         Assert.Single(result.Competitors.Single(x => string.Equals(x.Id, "iceye")).Activity);
         await using var check = await dbFactory.CreateDbContextAsync(Ct);
@@ -268,6 +268,7 @@ public sealed class IntelligenceTests
                 profileFacts ? [new("capability", "Imagery", "Commercial imagery product", null, null, "p1", "commercial imagery product")] : []));
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
             Task.FromResult(new BriefDraft("Test", $"Evidence [{input.Records[0].Id}]", [input.Records[0].Id]));
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) => throw new NotSupportedException();
     }
 
     private sealed class FailingModel : IIntelligenceModel
@@ -275,5 +276,6 @@ public sealed class IntelligenceTests
         public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => throw new TimeoutException();
         public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct) => throw new TimeoutException();
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new TimeoutException();
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) => throw new TimeoutException();
     }
 }

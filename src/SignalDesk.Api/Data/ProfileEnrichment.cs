@@ -122,6 +122,6 @@ public sealed class ProfileEnrichment(IDbContextFactory<DeskDb> factory, TimePro
             if (path is null || !path.StartsWith("/media/brands/", StringComparison.Ordinal) || path.Contains("..", StringComparison.Ordinal) ||
                 !(path.EndsWith(".png", StringComparison.Ordinal) || path.EndsWith(".svg", StringComparison.Ordinal)))
                 throw new InvalidDataException("Profile assets must be local verified images or explicit generated placeholders.");
-        if (kind is not ("official" or "sample")) throw new InvalidDataException("Unknown logo attribution.");
+        if (kind is not "official") throw new InvalidDataException("Unknown logo attribution.");
     }
 }

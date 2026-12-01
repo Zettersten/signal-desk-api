@@ -23,7 +23,7 @@ public static class ContractSchemas
         var type = context.JsonTypeInfo.Type;
         if (type == typeof(Signal) || type == typeof(Capability)) Enum("category", Wire.Categories);
         if (type == typeof(Capability)) Enum("status", ["Core offering", "Adjacent offering", "Watch"]);
-        if (type == typeof(Catalog)) Enum("mode", ["sample", "live"]);
+        if (type == typeof(Catalog)) Enum("mode", ["live"]);
         if (type == typeof(BriefInput)) { Enum("mode", BriefEndpoint.Modes); Enum("audience", BriefEndpoint.Audiences); }
         if (type == typeof(Competitor) || type == typeof(Publisher)) Enum("tone", Wire.Tones);
         return Task.CompletedTask;

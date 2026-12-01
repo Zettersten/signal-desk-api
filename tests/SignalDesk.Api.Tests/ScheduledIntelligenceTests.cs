@@ -136,7 +136,7 @@ public sealed class ScheduledIntelligenceTests
     public async Task Concurrent_schedulers_deduplicate_and_expired_leases_are_reclaimable()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var queues = Enumerable.Range(0, 6).Select(_ => new AnalysisQueue(database, TimeProvider.System)).ToArray();
         var ids = await Task.WhenAll(queues.Select(x => x.EnqueueDueAsync(Ct)));
         Assert.Single(ids.Distinct(StringComparer.Ordinal));
@@ -168,7 +168,7 @@ public sealed class ScheduledIntelligenceTests
 
     private static Signal Signal() => new("sector-fixture", "", "uk-government", "Sector intelligence", "UK Government",
         "Satellite programme", "The government announced a satellite surveillance programme.", [], DateTime.UtcNow.ToString("O"),
-        "Space Domain Awareness", 80, "12:00", "S", "blue", false, Scope: "sector");
+        "Space Domain Awareness", 80, "12:00", "S", "blue", Scope: "sector");
 
     private static AnalysisRun Run() => new()
     {
@@ -195,6 +195,7 @@ public sealed class ScheduledIntelligenceTests
     {
         public int Briefs { get; private set; }
         public Task<ResearchQueries> PlanAsync(string publisher, string[] topics, string[] companies, CancellationToken ct) => throw new NotSupportedException();
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) => throw new NotSupportedException();
         public Task<SignalDraft> TransformAsync(DocumentRow document, Competitor[] companies, CancellationToken ct)
         {
             Assert.Empty(companies);

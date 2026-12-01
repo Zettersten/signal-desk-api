@@ -14,27 +14,17 @@ public sealed class ApiTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
     [Fact]
-    public async Task Catalog_preserves_frontend_links_and_required_profile_fields()
+    public async Task Catalog_is_live_and_preserves_profile_fields()
     {
         using var factory = new DeskFactory();
         using var client = factory.CreateClient();
         var response = await client.GetAsync("/v1/catalog", Ct);
         response.EnsureSuccessStatusCode();
         var catalog = (await response.Content.ReadFromJsonAsync<Catalog>(Wire.Json, Ct))!;
-        Assert.Equal("sample", catalog.Mode);
-        Assert.Equal(14, catalog.Records.Length);
-        Assert.Equal(12, catalog.Competitors.Length);
-        Assert.Equal(7, catalog.Publishers.Length);
-        Assert.Equal(14, catalog.Records.Select(x => x.Id).Distinct(StringComparer.Ordinal).Count());
-        foreach (var record in catalog.Records)
-        {
-            Assert.True(record.Sample);
-            Assert.Equal(record.Company, catalog.Competitors.Single(c => string.Equals(c.Id, record.CompetitorId)).Name);
-            Assert.Equal(record.Publisher, catalog.Publishers.Single(p => string.Equals(p.Id, record.PublisherId)).Name);
-            Assert.Contains(record.Category, Wire.Categories, StringComparer.Ordinal);
-            Assert.InRange(record.Importance, 0, 100);
-            Assert.NotEmpty(record.Paragraphs);
-        }
+        Assert.Equal("live", catalog.Mode);
+        Assert.Empty(catalog.Records);
+        Assert.Equal(17, catalog.Competitors.Length);
+        Assert.Equal(98, catalog.Publishers.Length);
         foreach (var competitor in catalog.Competitors)
         {
             Assert.False(string.IsNullOrEmpty(competitor.Image.Src));
@@ -47,20 +37,15 @@ public sealed class ApiTests
     }
 
     [Fact]
-    public async Task Single_record_brief_uses_authoritative_evidence_not_client_text()
+    public async Task Brief_rejects_records_outside_the_live_catalog()
     {
         using var factory = new DeskFactory();
         using var client = factory.CreateClient();
-        var catalog = (await client.GetFromJsonAsync<Catalog>("/v1/catalog", Wire.Json, Ct))!;
-        var record = catalog.Records[0];
-        var request = new BriefInput([record with { Title = "CLIENT INJECTION" }], "Compare market position",
-            "Strategy leadership", "Summarize");
-        var response = await client.PostAsJsonAsync("/v1/briefs", request, Wire.Json, Ct);
-        response.EnsureSuccessStatusCode();
-        var brief = (await response.Content.ReadFromJsonAsync<Brief>(Wire.Json, Ct))!;
-        Assert.Contains("Sample analysis", brief.Text);
-        Assert.Contains(record.Title, brief.Text);
-        Assert.DoesNotContain("CLIENT INJECTION", brief.Text);
+        var record = new Signal("missing-record", "blacksky", "spacenews", "BlackSky", "SpaceNews", "Unknown", "Unknown summary.",
+            [new Paragraph("p1", "Unknown evidence.")], "2026-11-24T14:16:47Z", "Earth Observation", 50, "14:16", "B", "blue");
+        var response = await client.PostAsJsonAsync("/v1/briefs",
+            new BriefInput([record], "Compare market position", "Strategy leadership", "Summarize"), Wire.Json, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     [Theory]
@@ -149,8 +134,8 @@ public sealed class ApiTests
         using var factory = new DeskFactory();
         using var client = factory.CreateClient();
         var page = (await client.GetFromJsonAsync<SignalPageProxy>("/v1/signals?limit=2", Wire.Json, Ct))!;
-        Assert.Equal(2, page.Records.Length);
-        Assert.NotNull(page.NextCursor);
+        Assert.Empty(page.Records);
+        Assert.Null(page.NextCursor);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/v1/signals/missing", Ct)).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/v1/signals?limit=1000", Ct)).StatusCode);
         using var request = new HttpRequestMessage(HttpMethod.Options, "/v1/briefs");
@@ -160,7 +145,25 @@ public sealed class ApiTests
         Assert.False(cors.Headers.Contains("Access-Control-Allow-Origin"));
     }
 
-    public sealed record SignalPageProxy(Signal[] Records, string? NextCursor);
+    [Fact]
+    public async Task Summary_route_validates_ids_and_reports_missing_signals()
+    {
+        using var factory = new DeskFactory();
+        using var client = factory.CreateClient();
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/v1/signals/missing/summary", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync($"/v1/signals/{new string('a', 81)}/summary", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/v1/signals/bad.id/summary", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public void Signal_serializes_image_as_null_when_absent_and_has_no_sample_flag()
+    {
+        var signal = new Signal("signal-1", "blacksky", "spacenews", "BlackSky", "SpaceNews", "Title", "Summary.",
+            [new Paragraph("p1", "Evidence.")], "2026-11-24T14:16:47Z", "Earth Observation", 50, "14:16", "B", "blue");
+        var json = Wire.Encode(signal);
+        Assert.Contains("\"image\":null", json);
+        Assert.DoesNotContain("sample", json, StringComparison.OrdinalIgnoreCase);
+    }
 
     [Theory]
     [InlineData("rebound.attacker.example", null)]
@@ -176,4 +179,6 @@ public sealed class ApiTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Empty(response.Headers.WwwAuthenticate);
     }
+
+    public sealed record SignalPageProxy(Signal[] Records, string? NextCursor);
 }

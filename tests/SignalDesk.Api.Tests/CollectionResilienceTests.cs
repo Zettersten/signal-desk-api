@@ -226,5 +226,6 @@ public sealed class CollectionResilienceTests
             return Task.FromResult(new SignalDraft("ICEYE radar satellite", "ICEYE launched a new radar satellite for commercial imagery customers.", "iceye", [Wire.Decode<Paragraph[]>(document.ParagraphsJson)[0].Id], []));
         }
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) => throw new InvalidOperationException();
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) => throw new InvalidOperationException();
     }
 }

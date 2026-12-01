@@ -3,5 +3,17 @@
   { "id": "anduril", "name": "Anduril", "mark": "A", "tone": "blue", "website": "https://www.anduril.com" },
   { "id": "vyoma", "name": "Vyoma", "mark": "V", "tone": "blue", "website": "https://www.vyoma.space" },
   { "id": "viasat", "name": "Viasat", "mark": "V", "tone": "blue", "website": "https://www.viasat.com" },
-  { "id": "ast-spacemobile", "name": "AST SpaceMobile", "mark": "AS", "tone": "blue", "website": "https://ast-science.com" }
+  { "id": "ast-spacemobile", "name": "AST SpaceMobile", "mark": "AS", "tone": "blue", "website": "https://ast-science.com" },
+  { "id": "unseenlabs", "name": "Unseenlabs", "mark": "U", "tone": "mint", "website": "https://unseenlabs.space/" },
+  { "id": "kleos", "name": "Kleos Space", "mark": "K", "tone": "plum", "website": "https://www.kleos.space/" },
+  { "id": "spire", "name": "Spire Global", "mark": "S", "tone": "blue", "website": "https://spire.com/" },
+  { "id": "bae", "name": "BAE Systems", "mark": "BAE", "tone": "gold", "website": "https://www.baesystems.com/" },
+  { "id": "iceye", "name": "ICEYE", "mark": "I", "tone": "sky", "website": "https://www.iceye.com/" },
+  { "id": "aurora", "name": "Aurora Insight", "mark": "A", "tone": "plum", "website": "https://www.maxar.com/" },
+  { "id": "planet", "name": "Planet Labs", "mark": "P", "tone": "mint", "website": "https://www.planet.com/" },
+  { "id": "umbra", "name": "Umbra", "mark": "U", "tone": "sky", "website": "https://umbra.space/" },
+  { "id": "airbus", "name": "Airbus", "mark": "A", "tone": "gold", "website": "https://www.airbus.com/" },
+  { "id": "rocket-lab", "name": "Rocket Lab", "mark": "R", "tone": "plum", "website": "https://www.rocketlabcorp.com/" },
+  { "id": "blacksky", "name": "BlackSky", "mark": "B", "tone": "blue", "website": "https://www.blacksky.com/" },
+  { "id": "ghgsat", "name": "GHGSat", "mark": "G", "tone": "mint", "website": "https://www.ghgsat.com/" }
 ]

@@ -110,7 +110,7 @@ public sealed class PublicationService(IDbContextFactory<DeskDb> factory, TimePr
             proposal.Draft.Title, proposal.Draft.Summary, paragraphs,
             day ? date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : date.ToString("O"),
             proposal.Assessment.Category, importance, day ? "Date only" : date.ToString("HH:mm", CultureInfo.InvariantCulture),
-            company.Mark, company.Tone, false, document.CanonicalUrl, document.DatePrecision, document.Availability);
+            company.Mark, company.Tone, document.CanonicalUrl, document.DatePrecision, document.Availability);
     }
 
     private async Task ApplyFactsToPublishedAsync(DeskDb db, DocumentRow document, Competitor[] companies, PublicationProposal proposal, CancellationToken ct)

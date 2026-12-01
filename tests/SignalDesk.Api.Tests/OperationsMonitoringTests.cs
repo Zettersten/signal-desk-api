@@ -15,7 +15,7 @@ public sealed class OperationsMonitoringTests
     public async Task Snapshot_distinguishes_failures_stale_leases_deferrals_and_superseded_runs()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         await using var db = database.CreateDbContext();
         db.Runs.AddRange(
             new() { SourceId = "failed", State = "failed", CreatedUtc = Now.AddHours(-1) },
@@ -42,7 +42,7 @@ public sealed class OperationsMonitoringTests
     public async Task Budget_counts_utc_reservations_including_failed_and_authorized_retries()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         await using var db = database.CreateDbContext();
         db.AiExecutions.AddRange(
             new() { Provider = "openai", Operation = "transform", Status = "complete", CreatedUtc = Now, ReservedUsd = 1 },

@@ -17,7 +17,7 @@ public sealed class CatalogEndpoint(CatalogStore store) : EndpointWithoutRequest
         {
             s.Summary = "Get the full catalog";
             s.Description = """
-                Returns every record, competitor, and publisher in one response, plus the current `mode` (`sample` or `live`).
+                Returns every record, competitor, and publisher in one response, plus the dataset `mode` (always `live`).
 
                 This endpoint only reads stored data. It never starts collection and never makes paid AI calls.
 
@@ -25,7 +25,7 @@ public sealed class CatalogEndpoint(CatalogStore store) : EndpointWithoutRequest
 
                 **Typical use:** load this when the app starts, then re-request with `If-None-Match` on refresh.
                 """;
-            s.ResponseExamples[200] = new Catalog([], [], [new Publisher("blacksky", "BlackSky", "B", "blue", "https://blacksky.com")], "sample");
+            s.ResponseExamples[200] = new Catalog([], [], [new Publisher("blacksky", "BlackSky", "B", "blue", "https://blacksky.com")], "live");
         });
     }
 

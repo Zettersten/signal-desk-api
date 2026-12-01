@@ -33,7 +33,7 @@ public sealed class SignalsEndpoint(CatalogStore store) : Endpoint<SignalQuery, 
                     "BlackSky", "SpaceNews", "BlackSky Expands with EpochGeo Acquisition",
                     "BlackSky acquired geospatial data firm EpochGeo to expand its real-time intelligence tools.",
                     [new Paragraph("p-0-87b135dd1c4d", "BlackSky Technology announced it acquired geospatial data firm EpochGeo.")],
-                    "2026-11-24T14:16:47Z", "Earth Observation", 100, "14:16", "B", "blue", false,
+                    "2026-11-24T14:16:47Z", "Earth Observation", 100, "14:16", "B", "blue",
                     "https://spacenews.com/blacksky-acquires-data-firm-epochgeo/")
             ], null);
         });

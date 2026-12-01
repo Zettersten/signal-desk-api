@@ -60,5 +60,7 @@ public sealed class QueueTests
             throw new InvalidOperationException("No document should reach a provider in this test.");
         public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
             throw new InvalidOperationException("No brief should reach a provider in this test.");
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) =>
+            throw new InvalidOperationException("No summary should reach a provider in this test.");
     }
 }

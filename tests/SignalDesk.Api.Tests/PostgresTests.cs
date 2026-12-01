@@ -23,7 +23,7 @@ public sealed class PostgresTests
     public async Task Reviewed_correction_preserves_original_and_commits_only_supported_publication()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var original = new PublicationProposal(new("Incorrect proposal", "Unsupported claim", "spire", ["missing"], []),
             new(.9, .9, "Earth Observation", 2, new Dictionary<string, double>(StringComparer.Ordinal) { ["iceye"] = .99 }));
         var publication = new PublicationService(database, TimeProvider.System);
@@ -60,7 +60,7 @@ public sealed class PostgresTests
     public async Task Hosted_queue_persists_run_and_job_together_and_deduplicates_competing_schedulers()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var search = new BlockingSearch();
         using var host = new HostedDeskFactory(database, "live", collectors: true, customize: services =>
         {
@@ -92,28 +92,27 @@ public sealed class PostgresTests
     }
 
     [PostgresFact]
-    public async Task Production_serves_persisted_sample_catalog_and_brief_after_restart()
+    public async Task Production_serves_persisted_live_catalog_after_restart()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("sample", Ct);
-        using (var first = new HostedDeskFactory(database, "sample"))
+        await database.InitializeAsync(Ct);
+        using (var first = new HostedDeskFactory(database, "live"))
         using (var client = first.CreateClient())
         {
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/ready", Ct)).StatusCode);
             var response = await client.GetAsync("/v1/catalog", Ct);
             response.EnsureSuccessStatusCode();
             var catalog = (await response.Content.ReadFromJsonAsync<Catalog>(Wire.Json, Ct))!;
-            Assert.Equal(14, catalog.Records.Length);
+            Assert.Equal("live", catalog.Mode);
+            Assert.Equal(17, catalog.Competitors.Length);
             using var conditional = new HttpRequestMessage(HttpMethod.Get, "/v1/catalog");
             conditional.Headers.IfNoneMatch.Add(response.Headers.ETag!);
             Assert.Equal(HttpStatusCode.NotModified, (await client.SendAsync(conditional, Ct)).StatusCode);
-            var brief = await client.PostAsJsonAsync("/v1/briefs", new BriefInput([catalog.Records[0]], "Summarize evidence", "Strategy leadership", "Summarize"), Wire.Json, Ct);
-            brief.EnsureSuccessStatusCode();
         }
-        using var restarted = new HostedDeskFactory(database, "sample");
+        using var restarted = new HostedDeskFactory(database, "live");
         using var next = restarted.CreateClient();
         var persisted = (await next.GetFromJsonAsync<Catalog>("/v1/catalog", Wire.Json, Ct))!;
-        Assert.Equal(14, persisted.Records.Length);
+        Assert.Equal(17, persisted.Competitors.Length);
         Assert.Equal(HttpStatusCode.OK, (await next.GetAsync("/health/ready", Ct)).StatusCode);
     }
 
@@ -121,14 +120,16 @@ public sealed class PostgresTests
     public async Task Migrations_seed_repeatably_and_enforce_dataset_and_unique_evidence()
     {
         await using var factory = new PostgresFixture();
-        await factory.InitializeAsync("live", Ct);
+        await factory.InitializeAsync(Ct);
         await using var db = factory.CreateDbContext();
-        await SeedData.InitializeAsync(db, "live", Ct);
+        await SeedData.InitializeAsync(db, Ct);
         Assert.Empty(await db.Database.GetPendingMigrationsAsync(Ct));
         Assert.Equal(17, await db.Competitors.CountAsync(Ct));
         Assert.Equal(98, await db.Sources.CountAsync(Ct));
         Assert.Empty(await db.Signals.ToArrayAsync(Ct));
-        await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, "sample", Ct));
+        await db.Dataset.ExecuteUpdateAsync(s => s.SetProperty(x => x.Mode, "retired"), Ct);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, Ct));
+        await db.Dataset.ExecuteUpdateAsync(s => s.SetProperty(x => x.Mode, "live"), Ct);
         db.ChangeTracker.Clear();
         db.Documents.Add(Document("one"));
         await db.SaveChangesAsync(Ct);
@@ -140,7 +141,7 @@ public sealed class PostgresTests
     public async Task Independent_ledgers_cannot_overreserve_or_repeat_an_ambiguous_call()
     {
         await using var factory = new PostgresFixture();
-        await factory.InitializeAsync("live", Ct);
+        await factory.InitializeAsync(Ct);
         var options = Options.Create(new DeskOptions { Mode = "live", EnableLiveAi = true, DailyBudgetUsd = .15m });
         var calls = 0;
         async Task<int> Attempt(int input)
@@ -170,7 +171,7 @@ public sealed class PostgresTests
     public async Task Competing_job_claims_are_exclusive_and_expired_leases_are_recoverable()
     {
         await using var factory = new PostgresFixture();
-        await factory.InitializeAsync("live", Ct);
+        await factory.InitializeAsync(Ct);
         await using var db = factory.CreateDbContext();
         db.Jobs.Add(new()
         {
@@ -195,7 +196,7 @@ public sealed class PostgresTests
     public async Task Concurrent_publication_is_atomic_and_idempotent()
     {
         await using var factory = new PostgresFixture();
-        await factory.InitializeAsync("live", Ct);
+        await factory.InitializeAsync(Ct);
         await using (var db = factory.CreateDbContext())
         {
             db.Documents.Add(Document("publish"));
@@ -216,10 +217,10 @@ public sealed class PostgresTests
     public async Task Readiness_checks_migrations_and_dataset_mode()
     {
         await using var factory = new PostgresFixture();
-        await factory.InitializeAsync("live", Ct);
+        await factory.InitializeAsync(Ct);
         var ready = new DatabaseReadiness(factory, new(true, false, null), Options.Create(new DeskOptions { Mode = "live" }), NullLogger<DatabaseReadiness>.Instance);
         Assert.True(await ready.CheckAsync(Ct));
-        var wrong = new DatabaseReadiness(factory, new(true, false, null), Options.Create(new DeskOptions { Mode = "sample" }), NullLogger<DatabaseReadiness>.Instance);
+        var wrong = new DatabaseReadiness(factory, new(true, false, null), Options.Create(new DeskOptions { Mode = "retired" }), NullLogger<DatabaseReadiness>.Instance);
         Assert.False(await wrong.CheckAsync(Ct));
         await using var db = factory.CreateDbContext();
         await db.Dataset.ExecuteDeleteAsync(Ct);

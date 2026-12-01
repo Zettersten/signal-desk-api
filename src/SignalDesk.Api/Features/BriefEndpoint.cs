@@ -30,15 +30,13 @@ public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, 
 
                 **Output format:** `text` uses Markdown. Facts are one sentence each and end with a `[record-id]` citation. Commentary is labelled `Interpretation:`, `Evidence gap:`, `Next verification:`, or `Next step:`, so you can tell fact from judgment.
 
-                **Limits:** objective 1-3000 characters. Records must come from the same mode (all sample or all live). The request can take up to 60 seconds.
+                **Limits:** objective 1-3000 characters. Records must be stored live records. The request can take up to 60 seconds.
 
                 **Failures**
-                - `400`: invalid input, unknown record, or mixed sample and live records.
+                - `400`: invalid input or unknown record.
                 - `429`: two briefs are already running. Retry shortly.
                 - `503`: the draft could not be grounded in the selected evidence. Select different records, or narrow the objective.
                 - `504`: the model took longer than the time limit.
-
-                **Sample mode** returns a clearly labelled fictional analysis with no provider calls.
                 """;
             s.ExampleRequest = new BriefInput(
             [
@@ -46,7 +44,7 @@ public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, 
                     "BlackSky", "SpaceNews", "BlackSky Expands with EpochGeo Acquisition",
                     "BlackSky acquired geospatial data firm EpochGeo to expand its real-time intelligence tools.",
                     [new Paragraph("p-0-87b135dd1c4d", "BlackSky Technology announced it acquired geospatial data firm EpochGeo.")],
-                    "2026-11-24T14:16:47Z", "Earth Observation", 100, "14:16", "B", "blue", false,
+                    "2026-11-24T14:16:47Z", "Earth Observation", 100, "14:16", "B", "blue",
                     "https://spacenews.com/blacksky-acquires-data-firm-epochgeo/")
             ],
             "Summarize the BlackSky acquisition of EpochGeo and what it means for competing suppliers. Label interpretation and evidence gaps.",
@@ -67,15 +65,6 @@ public sealed class BriefEndpoint(CatalogStore store, IIntelligenceModel model, 
         var available = catalog.Records.Concat(sectors).ToArray();
         var records = req.Records.Select(r => available.FirstOrDefault(x => string.Equals(x.Id, r.Id))
             ?? throw new ApiException(400, "A selected record is not in the current catalog.")).ToArray();
-        if (records.Select(r => r.Sample).Distinct().Count() != 1) ThrowError("Mixed sample/live evidence is not allowed.");
-        if (string.Equals(catalog.Mode, "sample"))
-        {
-            await Send.OkAsync(new("Sample evidence analysis",
-                $"Sample analysis — fictional evaluation data, not verified reporting.\n\n## Objective\n{req.Objective}\n\n## Evidence\n" +
-                string.Join("\n\n", records.Select(r => $"[{r.Id}] {r.Title} — {r.Publisher}\n{r.Summary}")) +
-                "\n\n## Limitations\nVerify each claim at its original source before making a decision."), ct);
-            return;
-        }
         if (!await Slots.WaitAsync(0, ct)) throw new ApiException(429, "Analysis is busy; try again shortly.");
         try
         {

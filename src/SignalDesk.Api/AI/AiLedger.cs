@@ -16,8 +16,8 @@ public sealed class AiLedger(IDbContextFactory<DeskDb> factory, IOptions<DeskOpt
         string provider, string operation, string model, object input, decimal reserve,
         Func<CancellationToken, Task<T>> call, CancellationToken ct, int units = 1, bool cache = true)
     {
-        if (!options.Value.EnableLiveAi || !string.Equals(options.Value.Mode, "live"))
-            throw new ApiException(503, "Live AI is disabled. Sample mode makes no provider calls.");
+        if (!options.Value.EnableLiveAi)
+            throw new ApiException(503, "Live AI is disabled.");
         if (reserve <= 0 || options.Value.DailyBudgetUsd <= 0)
             throw new ApiException(503, "Configure an approved daily budget and conservative per-call reservations first.");
         var hash = CatalogStore.Hash(Wire.Encode(new { input, model, version = "v1" }));

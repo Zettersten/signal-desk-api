@@ -54,6 +54,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
                     SignalDraft d => !string.IsNullOrWhiteSpace(d.Title) && !string.IsNullOrWhiteSpace(d.Summary) &&
                         d.ParagraphIds is { Length: > 0 } && d.Facts is not null,
                     BriefDraft b => !string.IsNullOrWhiteSpace(b.Title) && !string.IsNullOrWhiteSpace(b.Text) && b.RecordIds is { Length: > 0 },
+                    SignalSummaryDraft s => s.Summary is { Length: > 0 and <= 1000 } && !s.Summary.Contains('\n') && !s.Summary.Contains('<'),
                     _ => false
                 };
                 if (!valid || (validate is not null && !validate(parsed)))
@@ -101,6 +102,12 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
                 companies = companies.Select(c => new { c.Id, c.Name })
             }, ct);
 
+    public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) =>
+        GenerateAsync<SignalSummaryDraft>("summarize", options.Value.BriefModel,
+            "Write one factual paragraph of at most 80 words summarizing the supplied signal for business analysts. " +
+            "Use only the supplied title, summary and evidence paragraphs. Do not add figures, dates, names or causes. Use no line breaks, lists or markup.",
+            new { signal.Title, signal.Summary, evidence = signal.Paragraphs, mission = MissionScope.Description }, ct);
+
     public Task<BriefDraft> BriefAsync(BriefInput input, CancellationToken ct) =>
         WriteBriefAsync(input, false, ct);
 
@@ -113,7 +120,7 @@ public sealed class OpenAiServices(IConfiguration configuration, IOptions<AiOpti
             "Use plain text or Markdown headings/lists; no HTML or images. Write each factual statement as one short sentence that closely follows the wording of a single cited record, and end it with that record's [recordId]. Never combine two facts in one sentence. Do not add figures, dates, names or causes that the cited record does not state. " +
             "Clearly label interpretation, evidence gaps, and next verification steps: start each such paragraph with 'Interpretation:', 'Evidence gap:', or 'Next verification:'. Every other paragraph must be a factual statement supported by the cited records. Do not browse or add sources. " +
             "Commentary may express implications or questions but cannot introduce new factual claims. Distinguish launched hardware from completed commissioning and operational service. " +
-            "Return recordIds listing all cited IDs. If any input is sample, label the entire analysis fictional.",
+            "Return recordIds listing all cited IDs.",
             input, ct, cache: cache, validate: draft => draft.Text.Length <= 16000 &&
                 !draft.Text.Contains('<') && draft.RecordIds.All(id => input.Records.Any(r => string.Equals(r.Id, id))));
 }

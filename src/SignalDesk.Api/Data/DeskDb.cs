@@ -20,6 +20,7 @@ public class DeskDb(DbContextOptions options) : DbContext(options)
     public DbSet<ProfileRevision> ProfileRevisions => Set<ProfileRevision>();
     public DbSet<SectorSignalRow> SectorSignals => Set<SectorSignalRow>();
     public DbSet<AnalysisRun> AnalysisRuns => Set<AnalysisRun>();
+    public DbSet<SignalSummaryRow> SignalSummaries => Set<SignalSummaryRow>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -35,6 +36,7 @@ public class DeskDb(DbContextOptions options) : DbContext(options)
         model.Entity<SectorSignalRow>().HasIndex(x => x.DocumentId).IsUnique();
         model.Entity<SectorSignalRow>().HasIndex(x => x.PublishedUtc);
         model.Entity<AnalysisRun>().HasIndex(x => new { x.State, x.NextAttemptUtc });
+        model.Entity<SignalSummaryRow>().HasKey(x => x.SignalId);
         foreach (var relation in model.Model.GetEntityTypes().SelectMany(x => x.GetForeignKeys()))
             relation.DeleteBehavior = DeleteBehavior.Restrict;
     }

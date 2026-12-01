@@ -22,7 +22,7 @@ public sealed class BackgroundSchedulerTests
     public async Task Hosted_timers_collect_publish_and_analyse_without_enqueue_calls()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var clock = new SchedulerTestClock(Start);
         var providers = new OfflineProviders(clock);
         await ConfigureSourcesAsync(database, clock);
@@ -67,7 +67,7 @@ public sealed class BackgroundSchedulerTests
     public async Task Disabled_hosted_workers_do_not_create_timers_or_execute_due_work()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var clock = new SchedulerTestClock(Start);
         var providers = new OfflineProviders(clock);
         await ConfigureSourcesAsync(database, clock);
@@ -89,7 +89,7 @@ public sealed class BackgroundSchedulerTests
     public async Task Restarted_worker_recovers_expired_analysis_lease_and_reuses_persisted_draft()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var clock = new SchedulerTestClock(Start);
         var providers = new OfflineProviders(clock);
         var evidence = Signal(clock);
@@ -132,7 +132,7 @@ public sealed class BackgroundSchedulerTests
     public async Task Persisted_collection_job_is_discovered_on_startup_without_a_new_enqueue_signal()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var clock = new SchedulerTestClock(Start);
         var providers = new OfflineProviders(clock);
         await ConfigureSourcesAsync(database, clock);
@@ -162,7 +162,7 @@ public sealed class BackgroundSchedulerTests
     public async Task Failing_source_is_backed_off_while_other_automatically_queued_sources_complete()
     {
         await using var database = new PostgresFixture();
-        await database.InitializeAsync("live", Ct);
+        await database.InitializeAsync(Ct);
         var clock = new SchedulerTestClock(Start);
         var providers = new OfflineProviders(clock) { FailIceye = true };
         await ConfigureSourcesAsync(database, clock);
@@ -227,7 +227,7 @@ public sealed class BackgroundSchedulerTests
 
     private static Signal Signal(TimeProvider clock) => new("fixture", "iceye", "iceye", "ICEYE", "ICEYE",
         "ICEYE radar satellite", "ICEYE launched a radar satellite for commercial imagery customers.", [],
-        clock.GetUtcNow().ToString("O"), "Earth Observation", 80, "00:00", "I", "blue", false);
+        clock.GetUtcNow().ToString("O"), "Earth Observation", 80, "00:00", "I", "blue");
 
     private sealed class OfflineProviders(TimeProvider clock) : IIntelligenceModel, ISearchService, IDecisionService, ISourceFetcher
     {
@@ -259,6 +259,7 @@ public sealed class BackgroundSchedulerTests
         public Task<EvidenceAssessment> AssessAsync(Paragraph[] evidence, Competitor[] companies, CancellationToken ct) =>
             Task.FromResult(new EvidenceAssessment(.99, .99, "Earth Observation", 2,
                 companies.ToDictionary(x => x.Id, x => string.Equals(x.Id, "iceye", StringComparison.Ordinal) ? .99 : .02, StringComparer.Ordinal)));
+        public Task<SignalSummaryDraft> SummarizeAsync(Signal signal, CancellationToken ct) => throw new NotSupportedException("Summary fixture must not run.");
         public Task<bool> SupportsAsync(object evidence, object claims, CancellationToken ct) => Task.FromResult(true);
     }
 }

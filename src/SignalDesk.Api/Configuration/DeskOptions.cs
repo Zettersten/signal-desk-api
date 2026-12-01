@@ -2,7 +2,7 @@ namespace SignalDesk.Api.Configuration;
 
 public sealed class DeskOptions
 {
-    public string Mode { get; set; } = "sample";
+    public string Mode { get; set; } = "live";
     public string DatabasePath { get; set; } = "../../data/runtime/signal-desk.db";
     public string DatabaseProvider { get; set; } = "Auto";
     public string DatabaseHost { get; set; } = "";

@@ -17,7 +17,7 @@ builder.Configuration.AddEnvironmentVariables();
 builder.Services.Configure<DeskOptions>(builder.Configuration.GetSection("Desk"));
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("AiServices"));
 var desk = builder.Configuration.GetSection("Desk").Get<DeskOptions>() ?? new();
-if (desk.Mode is not ("sample" or "live")) throw new InvalidOperationException("Desk:Mode must be sample or live.");
+if (desk.Mode is not "live") throw new InvalidOperationException("Desk:Mode must be live.");
 var database = DatabaseConfiguration.Register(builder, desk);
 builder.Services.AddSingleton(database);
 builder.Services.AddSingleton<DatabaseReadiness>();
@@ -84,7 +84,7 @@ builder.Services.AddFastEndpoints().AddJobQueues<JobRecord, JobStorage>().OpenAp
             document.Info.Description = """
                 Signal Desk turns public satellite-industry news into attributed, reviewed signals about competitors.
 
-                **Modes:** `sample` serves fictional evaluation data with no provider calls. `live` serves stored records and enables paid AI calls when configured.
+                **Data:** the API serves stored live records only. Paid AI calls run only when they are explicitly enabled and configured.
 
                 **Typical workflow**
                 1. Read the catalog: `GET /v1/catalog`, or search with `GET /v1/signals`.

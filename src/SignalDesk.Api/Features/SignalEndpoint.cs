@@ -23,9 +23,8 @@ public sealed class SignalEndpoint(IDbContextFactory<DeskDb> factory) : Endpoint
     public override async Task HandleAsync(IdRequest req, CancellationToken ct)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var json = await db.Signals.AsNoTracking().Where(x => x.Id == req.Id).Select(x => x.PayloadJson).FirstOrDefaultAsync(ct)
-            ?? await db.SectorSignals.AsNoTracking().Where(x => x.Id == req.Id).Select(x => x.PayloadJson).FirstOrDefaultAsync(ct);
-        if (json is null) { await Send.NotFoundAsync(ct); return; }
-        await Send.OkAsync(Wire.Decode<Signal>(json), ct);
+        var signal = await SignalLookup.FindAsync(db, req.Id, ct);
+        if (signal is null) { await Send.NotFoundAsync(ct); return; }
+        await Send.OkAsync(signal, ct);
     }
 }
