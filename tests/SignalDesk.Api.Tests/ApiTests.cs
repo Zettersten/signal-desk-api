@@ -24,7 +24,7 @@ public sealed class ApiTests
         Assert.Equal("live", catalog.Mode);
         Assert.Empty(catalog.Records);
         Assert.Equal(17, catalog.Competitors.Length);
-        Assert.Equal(98, catalog.Publishers.Length);
+        Assert.Equal(110, catalog.Publishers.Length);
         foreach (var competitor in catalog.Competitors)
         {
             Assert.False(string.IsNullOrEmpty(competitor.Image.Src));
