@@ -19,7 +19,7 @@ public sealed class PerplexitySearchService(
             max_results = 20,
             search_domain_filter = domains,
             search_after_date_filter = since.ToString("MM/dd/yyyy", System.Globalization.CultureInfo.InvariantCulture),
-            search_language_filter = new[] { "en", "fr" }
+            search_language_filter = new[] { "en", "fr", "de", "pt", "pl" }
         };
         return ledger.ExecuteAsync("perplexity", "search", "search", payload, ai.Value.SearchQueryReserveUsd * queries.Length,
             async token =>

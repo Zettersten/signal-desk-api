@@ -34,7 +34,7 @@ The live watchlist includes 17 companies, including adjacent space-domain-awaren
 
 ## Profile research
 
-All 17 competitor and 98 publisher profiles have a dated qualification package in `data/research/profile-enrichment.json`. Competitor capabilities cite source URLs and review dates. `research` records operating status, competitive relationship, analyst assessment, evidence excerpts/hashes, access limitations and brand provenance. Publisher profiles include `kind`, `overview`, `topics` and `collectionNotes`. Logos and icons are served locally under `/media/brands/`; `logoKind: "sample"` explicitly identifies an illustrative fallback.
+The original 17 competitor and 98 publisher profiles have a dated qualification package in `data/research/profile-enrichment.json`. Twelve additional public-source profiles are in `data/seeds/additional-publishers.json`, bringing the publisher registry to 110. Competitor capabilities cite source URLs and review dates. `research` records operating status, competitive relationship, analyst assessment, evidence excerpts/hashes, access limitations and brand provenance. Publisher profiles include `kind`, `overview`, `topics` and `collectionNotes`. Logos and icons are served locally under `/media/brands/`; `logoKind: "sample"` explicitly identifies an illustrative fallback.
 
 The research corrects historical ownership and operating status, including Aurora Insight's transfer to HawkEye 360, Kleos's bankruptcy, and Spire's maritime divestiture. Financial values are period-specific where verified; unknown values remain empty.
 
@@ -60,6 +60,8 @@ Article failures are isolated, retried with backoff, and quarantined after bound
 Discovery failures do not strand already persisted candidates: the collector processes its stored backlog before recording a discovery failure for retry. Run history exposes `discoveryMethod` and `discoveryError`, including successful search fallback. Known OpenAI responses rejected by local validation are `response-rejected`, with request ID, validation code, usage and response hash retained. They keep their reservations and block identical paid replays, separately from truly uncertain transport outcomes.
 
 The November 30 discovery audit covers all 98 publishers in `data/research/publisher-discovery-audit.json`: 30 feed candidates, 32 sites with newsroom candidates and 13 restricted/unavailable sites at audit time. Candidates need production-parser verification before activation. Social platforms, aggregators and release distributors retain original-issuer attribution; blocked publishers can be covered through accessible government, company and independent reporting.
+
+The December 1 expansion adds 12 publicly verified publishers and activates five existing sources identified through an operator-authorized channel link review. Its public-route decisions are recorded in `data/research/source-expansion-2026-12-01.json`; the curated schedule now contains 34 sources. Registry seeding adds new identities idempotently and preserves existing research and operator settings. Static company/data-platform sites use daily discovery-only monitoring, while verified newsrooms and feeds capture dated evidence. Search accepts English, French, German, Portuguese and Polish coverage.
 
 Configure a source through `PATCH /v1/sources/{id}`, then enqueue it with `POST /v1/ingestion/runs` (`{"sourceId":"iceye"}`). To apply the curated set and queue one run per source:
 

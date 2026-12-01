@@ -21,7 +21,7 @@ public static class NewsroomDiscovery
             if (SourceSchedule.IsListing(uri) || string.Equals(uri.AbsolutePath.TrimEnd('/'), new Uri(newsroomUrl).AbsolutePath.TrimEnd('/'), StringComparison.Ordinal)) continue;
             var title = link.QuerySelector("h2,h3,h4")?.TextContent ?? link.GetAttribute("aria-label") ?? link.TextContent;
             title = string.Join(' ', title.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-            if (title.Length < 25 || title.Length > 500 || !uri.AbsolutePath.Split('/').Any(s => s is "news" or "newsroom" or "press-releases" or "press-release" or "updates" or "blog" or "pulse")) continue;
+            if (title.Length < 25 || title.Length > 500 || !uri.AbsolutePath.Split('/').Any(s => s is "news" or "newsroom" or "press-releases" or "press-release" or "updates" or "blog" or "pulse" or "news-insights" or "news-archive")) continue;
             hits.Add(new(title, SourceSchedule.CanonicalUrl(uri), "", null));
         }
         // Discovery dates are deliberately unknown; article publication metadata supplies the date.

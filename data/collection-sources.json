@@ -15,5 +15,22 @@
   { "id": "defensescoop", "url": "https://defensescoop.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 5 },
   { "id": "payload", "url": "https://payloadspace.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 360, "lookbackDays": 30, "maxDocumentsPerRun": 4 },
   { "id": "european-spaceflight", "url": "https://europeanspaceflight.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
-  { "id": "intelligence-community-news", "url": "https://intelligencecommunitynews.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 }
+  { "id": "intelligence-community-news", "url": "https://intelligencecommunitynews.com/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "kapta-space", "url": "https://kaptaspace.com", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "kymeta", "url": "https://www.kymetacorp.com/about/news-insights", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "hensec", "url": "https://hensec.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "earthtraq", "url": "https://earthtraq.space", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "smx", "url": "https://smxtech.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "rebel-space", "url": "https://rebelspacetech.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "valence-intelligence", "url": "https://valenceintelsystems.com", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "grvty", "url": "https://www.grvty.com/newsroom/", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "quartermaster", "url": "https://quartermaster.us", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "gpswise", "url": "https://gpswise.aero", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "tekever", "url": "https://www.tekever.com/news/", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "aselsan", "url": "https://aselsan.com", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
+  { "id": "gomspace", "url": "https://gomspace.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "sierra-nevada-corporation", "url": "https://www.sncorp.com/news-archive/", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "skai-data-services", "url": "https://skai-data-services.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "windward", "url": "https://windward.ai/feed/", "kind": "rss", "allowArticleCapture": true, "intervalMinutes": 720, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "xona-space-systems", "url": "https://xonaspace.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 }
 ]

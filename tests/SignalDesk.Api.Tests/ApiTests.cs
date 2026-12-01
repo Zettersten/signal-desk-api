@@ -86,14 +86,14 @@ public sealed class ApiTests
         var catalog = (await client.GetFromJsonAsync<Catalog>("/v1/catalog", Wire.Json, Ct))!;
         Assert.Equal("live", catalog.Mode);
         Assert.Empty(catalog.Records);
-        Assert.Equal(98, catalog.Publishers.Length);
+        Assert.Equal(110, catalog.Publishers.Length);
         Assert.All(catalog.Competitors, c =>
         {
             Assert.Null(c.Incorporated);
             Assert.All(c.Financials, f => Assert.Null(f.Value));
         });
         var sources = await client.GetFromJsonAsync<JsonElement[]>("/v1/sources", Ct);
-        Assert.Equal(98, sources!.Length);
+        Assert.Equal(110, sources!.Length);
         Assert.All(sources, s => Assert.False(s.GetProperty("approved").GetBoolean()));
     }
 

@@ -28,6 +28,7 @@ public static class SeedData
         if (dataset is null) db.Dataset.Add(new() { Mode = "live" });
         if (!await db.Publishers.AnyAsync(ct)) await SeedPublishersAsync(db, ct);
         await MarketCompanyRegistry.ImportAsync(db, ct);
+        await PublisherRegistry.ImportAsync(db, ct);
         await db.SaveChangesAsync(ct);
     }
 

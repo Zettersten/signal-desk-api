@@ -1,0 +1,535 @@
+[
+  {
+    "id": "kapta-space",
+    "name": "Kapta Space",
+    "mark": "KS",
+    "tone": "blue",
+    "website": "https://kaptaspace.com",
+    "overview": "Company describing electronically scanned sensing technology for SAR, InSAR and tactical moving-target missions. Public capability descriptions are vendor claims and include development plans.",
+    "kind": "company",
+    "topics": [
+      "SAR",
+      "Moving target indication",
+      "Space sensing"
+    ],
+    "collectionNotes": "Static company/product source. Discovery-only daily monitoring; verify deployment and performance claims in dated announcements.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Static company/product source. Discovery-only daily monitoring; verify deployment and performance claims in dated announcements.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "kapta-space-public-page",
+          "url": "https://www.kaptaspace.com/",
+          "title": "Kapta Space",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "c5c0f3f9e8b3844b3992b9ed5a71c24448e047038a1c50632784e3594417380d",
+          "excerpts": [
+            "Pioneering Advanced sensing technology",
+            "Making Missions Possible That Weren't Before",
+            "By partnering with existing mission providers and data aggregators, Kapta will rapidly deploy its enabling technology to address latent demand for critical geospatial data products across many commercial markets."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "kymeta",
+    "name": "Kymeta",
+    "mark": "K",
+    "tone": "blue",
+    "website": "https://kymetacorp.com",
+    "overview": "Satellite-connectivity company publishing flat-panel terminal, mobile communications and government contract news. Its public news index covers defence, maritime and multi-orbit connectivity.",
+    "kind": "company",
+    "topics": [
+      "Satellite communications",
+      "Mobile terminals",
+      "Defense contracts"
+    ],
+    "collectionNotes": "Capture dated company announcements from the approved news index; distinguish contract ceilings, product claims and fielded capability.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Capture dated company announcements from the approved news index; distinguish contract ceilings, product claims and fielded capability.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "kymeta-public-page",
+          "url": "https://www.kymetacorp.com/about/news-insights",
+          "title": "News &amp; Insights | Kymeta Corp",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "5d2e285c503bd2ba88239ae84e072df7695049880fd8651c732189c94684f329",
+          "excerpts": [
+            "Read the latest Kymeta news, and explore insights and announcements from our blog.",
+            "We only use essential cookies required for the site to function properly, such as secure sessions and CSRF protection. These cookies don't collect personal information or track your activity.\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\tSee our privacy policy and terms of use for more details.",
+            "The world of satellite connectivity is complex, but your solution doesn’t have to be. See how Kymeta makes it easy to get connected."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "hensec",
+    "name": "Hensec",
+    "mark": "H",
+    "tone": "blue",
+    "website": "https://hensec.com",
+    "overview": "German security-technology supplier describing RF sensing, drone detection, GNSS interference detection and airborne sensor platforms.",
+    "kind": "company",
+    "topics": [
+      "RF sensing",
+      "GNSS interference",
+      "Counter-UAS"
+    ],
+    "collectionNotes": "German-language company source. Domain-scoped search and attributed article capture; technical performance remains vendor-reported.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "German-language company source. Domain-scoped search and attributed article capture; technical performance remains vendor-reported.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "hensec-public-page",
+          "url": "https://www.hensec.com/de?id=11&view=category",
+          "title": "Drohnendetektion – hensec - secure solutions",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "7a136803fdd6d72881de43f2a0a888d5c763dc3b8372f9d42bb11da7586e2b93",
+          "excerpts": [
+            "Geschrieben von admin am 28. Juni 2026.                Veröffentlicht in Drohnendetektion.",
+            "Unsere Starrflügler Drohne Made in Germany dient als Sensorplattform für umfangreiche Funkanalyse Anwendungen.",
+            "Als hybrid eVTOL kann der AISVogel von fast jedem Standort aus starten und bis zu 10h ununterbrochen in der Luft bleiben."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "earthtraq",
+    "name": "EarthTraq",
+    "mark": "E",
+    "tone": "blue",
+    "website": "https://earthtraq.space",
+    "overview": "Company presenting positioning and tracking technology for logistics, GPS-denied operations and space applications. Public landing-page performance statements are not independently validated deployment evidence.",
+    "kind": "company",
+    "topics": [
+      "Resilient positioning",
+      "GPS-denied navigation",
+      "Space tracking"
+    ],
+    "collectionNotes": "Static product source; discovery-only monitoring. Require dated evidence before publishing operational or performance claims.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Static product source; discovery-only monitoring. Require dated evidence before publishing operational or performance claims.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "earthtraq-public-page",
+          "url": "https://www.earthtraq.space/",
+          "title": "EarthTraq",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "afdf038f463b501fe9621bab55f8e61cd2c40e5f94746a34fcf6acf0969b2995",
+          "excerpts": [
+            "No need for GPS, IoT, Wi-Fi, cellular network integration, or manual update",
+            "900x less energy than standard GPS receivers",
+            "Decentralized, resistant to spoofing &amp; jamming, resilient to counterspace attack"
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "smx",
+    "name": "SMX",
+    "mark": "S",
+    "tone": "blue",
+    "website": "https://smxtech.com",
+    "overview": "Technology and mission-services company whose Elevate ISR offering combines public/commercial data, analytics and traditional intelligence workflows, including maritime intelligence.",
+    "kind": "company",
+    "topics": [
+      "ISR data fusion",
+      "Maritime intelligence",
+      "Defense technology"
+    ],
+    "collectionNotes": "Use source-scoped search and the corporate news index. The conventional RSS endpoint returned HTTP 500 in validation.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Use source-scoped search and the corporate news index. The conventional RSS endpoint returned HTTP 500 in validation.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "smx-public-page",
+          "url": "https://www.smxtech.com/solutions/smx-elevate-isr/",
+          "title": "SMX | SMX Elevate ISRElevate ISR — Commercial Data Solutions",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "1de05849688a9dcae4ca2294b31a345cda9333a318e3ba96a780f6e78b7596c6",
+          "excerpts": [
+            "National security programs are under ever-increasing pressure to accelerate decisions. Yet authorities, integration challenges, and analytic burden typically slow down the adoption and analysis of critical public and commercial data, leading to underutilization.",
+            "Elevate ISR changes the equation. By fusing relevant public and commercial data, AI-driven processing, and expert analysis, Elevate ISR delivers clear, actionable outputs aligned with mission needs.",
+            "With Elevate ISR, leaders act with greater speed, clarity and confidence—before adversaries do."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "rebel-space",
+    "name": "Rebel Space",
+    "mark": "RS",
+    "tone": "blue",
+    "website": "https://rebelspacetech.com",
+    "overview": "Spectrum-intelligence company describing RF sensor networks, interference monitoring, anomaly detection, attribution and geolocation for satellite operators and defence users.",
+    "kind": "company",
+    "topics": [
+      "RF intelligence",
+      "Spectrum monitoring",
+      "Electronic warfare"
+    ],
+    "collectionNotes": "First-party capability and announcement source. Distinguish marketed platform functions from independently demonstrated service performance.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "First-party capability and announcement source. Distinguish marketed platform functions from independently demonstrated service performance.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "rebel-space-public-page",
+          "url": "https://rebelspacetech.com/",
+          "title": "Spectrum Intelligence | Modern Electronic Warfare | Rebel Space",
+          "retrievedUtc": "2026-12-01T18:05:00.891Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "887a3e0f2ad755c41c8d1b5efa7ad0c8d2b89d803b3048238c4cdc2f0adecb2e",
+          "excerpts": [
+            "RF resilience for the contested space era. Rebel&#x27;s AI-native platform delivers real-time spectrum awareness, anomaly detection, and attribution.",
+            "And the risks of this chaotic environment aren&#x27;t just physical. While collisions and kinetic attacks grab headlines, the bigger threat is less visible. The electromagnetic spectrum is the mission-critical backbone of space operations. It&#x27;s also poorly monitored, difficult to regulate, and extremely susceptible to adversarial attacks.",
+            "Rebel brings together the capabilities today&#x27;s operators need to operate safely and effectively:"
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "valence-intelligence",
+    "name": "Valence Intelligence Systems",
+    "mark": "VIS",
+    "tone": "blue",
+    "website": "https://valenceintelsystems.com",
+    "overview": "Company landing page states that it is performing US Army SBIR Phase I contract W51701-25-C-A258 and that other activity is unclassified evaluation-only research.",
+    "kind": "company",
+    "topics": [
+      "Defense research",
+      "SBIR",
+      "Intelligence technology"
+    ],
+    "collectionNotes": "Early-stage research watch; discovery-only. A Phase I research contract does not establish an operational product.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Early-stage research watch; discovery-only. A Phase I research contract does not establish an operational product.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "valence-intelligence-public-page",
+          "url": "https://www.valenceintelsystems.com/",
+          "title": "Valence Intelligence Systems LLC",
+          "retrievedUtc": "2026-12-01T18:05:01.100Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "6ad18b29dc50e293291edc3d2e0b2a07c148416cbcab7e7f75b85b983cf19084",
+          "excerpts": [
+            "Official landing page for Valence Intelligence Systems LLC.",
+            "Current status: performing U.S. Army SBIR Phase I contract W51701-25-C-A258.All other activities are limited to unclassified, evaluation-only research."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "grvty",
+    "name": "GRVTY",
+    "mark": "G",
+    "tone": "blue",
+    "website": "https://grvty.com",
+    "overview": "Defence-technology organisation publishing information on space electronic warfare, directed energy, maritime autonomy and cyber effects.",
+    "kind": "company",
+    "topics": [
+      "Space electronic warfare",
+      "Defense technology",
+      "Maritime autonomy"
+    ],
+    "collectionNotes": "Use corporate newsroom discovery and source-scoped search. The former /missions/space/ path redirects to the current capability page; conventional RSS returned 404.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Use corporate newsroom discovery and source-scoped search. The former /missions/space/ path redirects to the current capability page; conventional RSS returned 404.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "grvty-public-page",
+          "url": "https://www.grvty.com/our-capabilities/space-electronic-warfare/",
+          "title": "Space Electronic Warfare | GRVTY",
+          "retrievedUtc": "2026-12-01T18:05:01.300Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "e165d6821b9082202879354dbf1c240f2b6bde57dedf030e83b23ee4a7bbbf0c",
+          "excerpts": [
+            "Global threats are mounting. Turbulence and volatility are the new norm. But as America has proven for centuries, when we embrace daring ideas and resourceful development, we light the way forward. \r\n\r\nGRVTY exists to restore that ethos to American defense. We accelerate our national security and advance our strategic edge with every challenge answered.",
+            "This site uses cookies. By continuing to browse this site, you agree to this use."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "quartermaster",
+    "name": "Quartermaster",
+    "mark": "Q",
+    "tone": "blue",
+    "website": "https://quartermaster.us",
+    "overview": "Maritime-intelligence company describing vessel-mounted sensors, communications and AI analysis for a live picture of ocean activity.",
+    "kind": "company",
+    "topics": [
+      "Maritime intelligence",
+      "Distributed sensors",
+      "AI analytics"
+    ],
+    "collectionNotes": "Static company source; discovery-only monitoring. Validate network scale and operational coverage against dated evidence.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Static company source; discovery-only monitoring. Validate network scale and operational coverage against dated evidence.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "quartermaster-public-page",
+          "url": "https://www.quartermaster.us/about",
+          "title": "About Quartermaster | Global Maritime Intelligence Network",
+          "retrievedUtc": "2026-12-01T18:05:01.404Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "622779ca1598068ecff76a6139793fb6ff8668b72806a13477b4bd9273631b3c",
+          "excerpts": [
+            "Quartermaster builds a live picture of global ocean activity using vessel-mounted sensors and AI — helping operators act with speed, clarity, and confidence.",
+            "Our mission is to connect every vessel on the water to create a comprehensive, real-time picture of our oceans, unlocking critical data insights that underpin a prosperous global maritime ecosystem.",
+            "The world’s oceans - vital arteries of global commerce - remain largely invisible in real time. This creates major challenges for safety, security, and environmental oversight."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "gpswise",
+    "name": "GPSwise",
+    "mark": "G",
+    "tone": "blue",
+    "website": "https://gpswise.aero",
+    "overview": "GPS-interference awareness product presenting aircraft-derived GNSS observations through maps, alerts, analytics and API access. Related SkAI reporting is maintained under its existing publisher identity.",
+    "kind": "data-platform",
+    "topics": [
+      "GNSS interference",
+      "GPS spoofing",
+      "Aviation analytics"
+    ],
+    "collectionNotes": "Product/data-platform discovery only. Do not scrape live map points as news or treat aircraft-derived observations as confirmed emitter attribution.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "data-platform",
+      "analystAssessment": "Product/data-platform discovery only. Do not scrape live map points as news or treat aircraft-derived observations as confirmed emitter attribution.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "gpswise-public-page",
+          "url": "https://gpswise.aero/",
+          "title": "Real-time GPS Interference Awareness | GPSwise",
+          "retrievedUtc": "2026-12-01T18:05:01.431Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "9598a412260da11c847b4d468eebc376482f8038ba18a70c45cf4745bd72a089",
+          "excerpts": [
+            "GPSwise provides real-time GPS interference awareness with a live spoofing and jamming map, alerts, analytics, API access, and private deployments for aviation and mission-critical operations.",
+            "GPSwise turns aircraft-derived GNSS signals into live maps, alerts, analytics, API access, and private deployments for teams that need to understand GPS interference before, during, and after operations."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "tekever",
+    "name": "TEKEVER",
+    "mark": "T",
+    "tone": "blue",
+    "website": "https://tekever.com",
+    "overview": "Autonomous-systems company publishing unmanned aircraft and ISR mission announcements, including integrated shipborne ISR demonstrations with Arkeus.",
+    "kind": "company",
+    "topics": [
+      "Maritime ISR",
+      "Autonomous systems",
+      "Defense technology"
+    ],
+    "collectionNotes": "Capture public dated news. Conventional RSS was valid but empty; use the news index or bounded domain-scoped search.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "website-reviewed",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Capture public dated news. Conventional RSS was valid but empty; use the news index or bounded domain-scoped search.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "tekever-public-page",
+          "url": "https://www.tekever.com/news/arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for-amphibious-operations-at-repmus-2026",
+          "title": "Arkeus and TEKEVER Demonstrate Integrated Shipborne ISR Capability for Amphibious Operations at REPMUS 2026 &#8211; Tekever",
+          "retrievedUtc": "2026-12-01T18:06:00.227Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "f6c2f6e7d0efc6bc118edc42e7b21a4a308e4900e912ee9a4c67a0b2c25845ac",
+          "excerpts": [
+            "Lisbon, Portugal, 24 November 2026 — Arkeus, a defence technology company delivering hyperspectral autonomous perception systems, and TEKEVER, Europe’s leading provider of AI-powered autonomous systems, successfully detected, identified and tracked points of interest during amphibious operations at REPMUS 2026, demonstrating an integrated intelligence, surveillance and reconnaissance (ISR) capability that evolves seamlessly from maritime to littoral and to land environments.",
+            "The demonstration combined Arkeus’ Warden autonomous perception system with TEKEVER’s AR3 EVO uncrewed aerial system aboard a Portuguese Navy vessel. Following land-based training flights, the integrated systems supported an amphibious operation, detecting, identifying and tracking points of interest, including Marines landing ashore.",
+            "Data collected during the mission was successfully imported into ATLAS, TEKEVER’s mission management platform, where it was converted into actionable information and made available to the wider REPMUS operational environment to support faster, better-informed decision-making. The demonstration highlighted how autonomous perception at the edge can contribute to a shared operational picture across maritime, littoral and land environments, extending ISR capabilities from shipborne platforms to support maritime and amphibious operations."
+          ]
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  },
+  {
+    "id": "aselsan",
+    "name": "ASELSAN",
+    "mark": "A",
+    "tone": "blue",
+    "website": "https://aselsan.com",
+    "overview": "Defence-electronics company with an official media portal for corporate and technology announcements. Media-page text extraction was limited in this audit.",
+    "kind": "company",
+    "topics": [
+      "Defense electronics",
+      "Electronic warfare",
+      "Sensors"
+    ],
+    "collectionNotes": "Discovery-only until article text/date extraction is verified. Use the official English media route and source attribution.",
+    "research": {
+      "batchId": "public-source-expansion-2026-12-01",
+      "asOfUtc": "2026-12-01T18:07:53.206Z",
+      "status": "qualified-with-access-limitations",
+      "operatingStatus": "Public source verified",
+      "relationship": "company",
+      "analystAssessment": "Discovery-only until article text/date extraction is verified. Use the official English media route and source attribution.",
+      "limitations": [
+        "First-party or platform claims require dated evidence and publication support checks."
+      ],
+      "sources": [
+        {
+          "id": "aselsan-public-page",
+          "url": "https://www.aselsan.com/en/media",
+          "title": "ASELSAN",
+          "retrievedUtc": "2026-12-01T18:06:00.227Z",
+          "kind": "primary-source",
+          "access": "retrieved",
+          "contentSha256": "10a2f2ed9e2d6329ecf8cf582c650a03f2ec8ce9581209f9cb7b631901829445",
+          "excerpts": []
+        }
+      ],
+      "logoSourceUrl": null,
+      "iconSourceUrl": null,
+      "brandAssetStatus": "Text initials pending brand-asset verification."
+    }
+  }
+]

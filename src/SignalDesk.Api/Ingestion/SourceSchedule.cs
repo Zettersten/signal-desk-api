@@ -12,7 +12,7 @@ public static class SourceSchedule
         var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
         var builder = new UriBuilder(uri) { Fragment = "", Query = "" };
         var retained = query.Where(p => !p.Key.StartsWith("utm_", StringComparison.OrdinalIgnoreCase) &&
-            !new[] { "gclid", "fbclid", "msclkid" }.Contains(p.Key, StringComparer.OrdinalIgnoreCase))
+            !new[] { "gclid", "fbclid", "msclkid", "trk", "_bhlid", "rcm" }.Contains(p.Key, StringComparer.OrdinalIgnoreCase))
             .SelectMany(p => p.Value.Select(value => new KeyValuePair<string, string?>(p.Key, value)));
         return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(builder.Uri.AbsoluteUri, retained);
     }

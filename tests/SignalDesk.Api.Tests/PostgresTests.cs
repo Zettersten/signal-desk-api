@@ -125,7 +125,7 @@ public sealed class PostgresTests
         await SeedData.InitializeAsync(db, Ct);
         Assert.Empty(await db.Database.GetPendingMigrationsAsync(Ct));
         Assert.Equal(17, await db.Competitors.CountAsync(Ct));
-        Assert.Equal(98, await db.Sources.CountAsync(Ct));
+        Assert.Equal(110, await db.Sources.CountAsync(Ct));
         Assert.Empty(await db.Signals.ToArrayAsync(Ct));
         await db.Dataset.ExecuteUpdateAsync(s => s.SetProperty(x => x.Mode, "retired"), Ct);
         await Assert.ThrowsAsync<InvalidOperationException>(() => SeedData.InitializeAsync(db, Ct));

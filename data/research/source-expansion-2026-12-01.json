@@ -1,0 +1,24 @@
+{
+  "reviewedUtc": "2026-12-01",
+  "method": "User-authorized browser review of the channel's Files & links view through its available end; external public destinations then fetched and compared with the production registry.",
+  "distinctVisibleLinks": 317,
+  "scopeLimit": "Available channel link index, not a Slack export or guarantee that unindexed links and every thread were covered.",
+  "newPublishers": ["kapta-space", "kymeta", "hensec", "earthtraq", "smx", "rebel-space", "valence-intelligence", "grvty", "quartermaster", "gpswise", "tekever", "aselsan"],
+  "existingPublishersActivated": ["gomspace", "sierra-nevada-corporation", "skai-data-services", "windward", "xona-space-systems"],
+  "validatedRoutes": [
+    { "publisher": "kymeta", "url": "https://www.kymetacorp.com/about/news-insights", "method": "newsroom", "articleLinks": 9 },
+    { "publisher": "grvty", "url": "https://www.grvty.com/newsroom/", "method": "newsroom", "articleLinks": 22 },
+    { "publisher": "tekever", "url": "https://www.tekever.com/news/", "method": "newsroom", "articleLinks": 50 },
+    { "publisher": "sierra-nevada-corporation", "url": "https://www.sncorp.com/news-archive/", "method": "newsroom", "articleLinks": 9 },
+    { "publisher": "windward", "url": "https://windward.ai/feed/", "method": "rss", "articleLinks": 12 }
+  ],
+  "rejectedOrDeferred": [
+    { "url": "https://pressmediaonline.com/news/155000234", "reason": "Appears to reproduce reporting credited to Expresso. Prefer original publisher; no independent capture route enabled." },
+    { "url": "https://www.nxtbook.com/", "reason": "Hosting platform rather than original publisher; direct document returned 403. Existing Nxtbook identity retained." },
+    { "url": "https://www.gov.pl/web/obrona-narodowa/", "reason": "Useful Polish ministry original-source candidate found through a public LinkedIn link; full route/topic scoping deferred." },
+    { "url": "https://gomspace.com/feed/", "reason": "Feed retrieved in local HTTP probe but production SafeFetcher TLS failed; use domain-scoped search." },
+    { "url": "https://www.smxtech.com/feed/", "reason": "HTTP 500; use domain-scoped search." },
+    { "url": "https://www.tekever.com/feed/", "reason": "Valid but empty feed; use verified news index." }
+  ],
+  "handling": "Only public source URLs and public-site evidence are committed. Private message text, user identities, channel permalinks, internal tickets and personalised tracking links are excluded. Existing source approvals are not overwritten by registry seeding. New sources are approved separately through the source API."
+}

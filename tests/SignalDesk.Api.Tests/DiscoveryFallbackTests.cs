@@ -41,6 +41,15 @@ public sealed class DiscoveryFallbackTests
     }
 
     [Theory]
+    [InlineData("https://kymetacorp.com/about/news-insights", "/about/news-insights/defense-contract")]
+    [InlineData("https://sncorp.com/news-archive/", "/news-archive/rf-constellation")]
+    public void Additional_newsroom_paths_extract_articles_but_not_the_index(string index, string article)
+    {
+        var hits = NewsroomDiscovery.Parse($"<main><a href='{article}'>New satellite communications contract announced</a><a href='{index}?t=all'>Browse all company announcements and articles</a></main>", index, index);
+        Assert.Equal(new Uri(new Uri(index), article).AbsoluteUri, Assert.Single(hits).Url);
+    }
+
+    [Theory]
     [InlineData("https://iceye.com/newsroom/press-releases/announcement", "Helsinki, Finland – November 16, 2026 – ICEYE announced a new satellite.", true)]
     [InlineData("https://iceye.com/blog/event", "Helsinki, Finland – November 16, 2026 – ICEYE announced a new satellite.", false)]
     [InlineData("https://iceye.com/newsroom/press-releases/announcement", "The satellites will launch on November 16, 2026 – weather permitting.", false)]

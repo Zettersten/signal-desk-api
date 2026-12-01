@@ -93,7 +93,7 @@ jobs:
           jq -e '.status == "ready" and .mode == "live"' ready.json
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --max-time 45 "$API_BASE_URL/v1/catalog" -o catalog.json &&
-              jq -e '.mode == "live" and (.competitors | length) >= 17 and (.publishers | length) == 98' catalog.json; then
+              jq -e '.mode == "live" and (.competitors | length) >= 17 and (.publishers | length) >= 110' catalog.json; then
               if curl --fail --silent --show-error --max-time 45 "$API_BASE_URL/v1/intelligence/analysis-runs" -o analysis-runs.json &&
                 jq -e 'type == "array"' analysis-runs.json &&
                 curl --fail --silent --show-error --max-time 45 "$API_BASE_URL/openapi/v1.json" -o openapi.json &&

@@ -31,14 +31,14 @@ public sealed class ProfileEnrichmentTests
         }
         var preview = await service.ImportAsync(Wire.Encode(batch), false, Ct);
         Assert.Equal(17, preview.Competitors);
-        Assert.Equal(98, preview.Publishers);
+        Assert.Equal(110, preview.Publishers);
         await using (var db = await factory.CreateDbContextAsync(Ct)) Assert.Empty(await db.ProfileRevisions.ToArrayAsync(Ct));
         await service.ImportAsync(Wire.Encode(batch), true, Ct);
         var repeated = await service.ImportAsync(Wire.Encode(batch), true, Ct);
-        Assert.Equal(115, repeated.AlreadyApplied);
+        Assert.Equal(127, repeated.AlreadyApplied);
         Assert.Equal(0, repeated.Competitors);
         await using var check = await factory.CreateDbContextAsync(Ct);
-        Assert.Equal(115, await check.ProfileRevisions.CountAsync(Ct));
+        Assert.Equal(127, await check.ProfileRevisions.CountAsync(Ct));
         var stored = Wire.Decode<Competitor>((await check.Competitors.SingleAsync(x => x.Id == "iceye", Ct)).ProfileJson);
         Assert.Single(stored.Activity);
         Assert.Equal("USD 99M", stored.Financials.Single(x => string.Equals(x.Label, "Revenue", StringComparison.Ordinal)).Value);
@@ -73,10 +73,10 @@ public sealed class ProfileEnrichmentTests
         await service.ImportAsync(Wire.Encode(batch), true, Ct);
         await using var check = database.CreateDbContext();
         await SeedData.InitializeAsync(check, Ct);
-        Assert.Equal(115, await check.ProfileRevisions.CountAsync(Ct));
+        Assert.Equal(127, await check.ProfileRevisions.CountAsync(Ct));
         Assert.All(await check.Competitors.ToArrayAsync(Ct), x =>
             Assert.Equal("fixture", Wire.Decode<Competitor>(x.ProfileJson).Research!.BatchId));
-        Assert.Equal(115, (await service.ImportAsync(Wire.Encode(batch), true, Ct)).AlreadyApplied);
+        Assert.Equal(127, (await service.ImportAsync(Wire.Encode(batch), true, Ct)).AlreadyApplied);
     }
 
     private static ProfileEnrichmentBatch Batch(Catalog catalog)
