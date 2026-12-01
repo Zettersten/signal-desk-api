@@ -124,7 +124,7 @@ if (initializeOnly)
 var enrichmentIndex = Array.IndexOf(args, "--enrich-profiles");
 if (args.Contains("--backfill-article-images", StringComparer.Ordinal))
 {
-    await app.Services.GetRequiredService<ArticleImages>().BackfillAsync(CancellationToken.None);
+    await app.Services.GetRequiredService<ArticleImages>().BackfillAsync(CancellationToken.None, args.Contains("--refresh-image-text", StringComparer.Ordinal));
     return;
 }
 if (enrichmentIndex >= 0)

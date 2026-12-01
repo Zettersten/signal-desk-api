@@ -96,11 +96,37 @@ public sealed class ArticleImages(IDbContextFactory<DeskDb> factory, IConfigurat
         return payload.ToJsonString(Wire.Json);
     }
 
-    public async Task BackfillAsync(CancellationToken ct)
+    private async Task<bool> FillMissingTextAsync(DocumentRow doc, FetchedPage page, CancellationToken ct)
+    {
+        var candidates = ArticleImageCandidates.Read(page.Text, page.FinalUri ?? new Uri(doc.CanonicalUrl));
+        return await DatabaseTransaction.RunAsync(factory, "publication", async (db, token) =>
+        {
+            var stored = await db.ArticleImages.Where(x => x.DocumentId == doc.Id).Select(x => new { x.SourceUrl, x.ImageJson }).SingleAsync(token);
+            var candidate = candidates.FirstOrDefault(x => ArticleImageCandidates.SameImage(x.Src, stored.SourceUrl));
+            if (candidate is null) return false;
+            var old = Wire.Decode<SignalImage>(stored.ImageJson);
+            var image = old with
+            {
+                Caption = old.Caption.Length == 0 ? candidate.Caption : old.Caption,
+                Alt = string.Equals(old.Alt, $"Article image: {doc.Title}", StringComparison.Ordinal) && candidate.Alt.Length > 0 ? candidate.Alt : old.Alt
+            };
+            if (image == old) return false;
+            var json = Wire.Encode(image);
+            await db.ArticleImages.Where(x => x.DocumentId == doc.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.ImageJson, json), token);
+            var company = await db.Signals.SingleOrDefaultAsync(x => x.DocumentId == doc.Id, token);
+            var sector = await db.SectorSignals.SingleOrDefaultAsync(x => x.DocumentId == doc.Id, token);
+            if (company is not null) company.PayloadJson = Attach(company.PayloadJson, image);
+            if (sector is not null) sector.PayloadJson = Attach(sector.PayloadJson, image);
+            await db.SaveChangesAsync(token);
+            return true;
+        }, ct);
+    }
+
+    public async Task BackfillAsync(CancellationToken ct, bool refreshText = false)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
         var ids = await db.Documents.AsNoTracking()
-            .Where(x => x.Source.Approved && x.Source.AllowArticleCapture && !db.ArticleImages.Any(i => i.DocumentId == x.Id) &&
+            .Where(x => x.Source.Approved && x.Source.AllowArticleCapture && db.ArticleImages.Any(i => i.DocumentId == x.Id) == refreshText &&
                 (db.Signals.Any(s => s.DocumentId == x.Id) || db.SectorSignals.Any(s => s.DocumentId == x.Id)))
             .OrderBy(x => x.Id).Select(x => x.Id).ToListAsync(ct);
         var added = 0;
@@ -112,11 +138,11 @@ public sealed class ArticleImages(IDbContextFactory<DeskDb> factory, IConfigurat
             try
             {
                 var page = await fetcher.FetchAsync(doc.CanonicalUrl, doc.Source.Publisher.Website, ct);
-                if (await CaptureAsync(doc, page, doc.Source.Publisher.Website, ct)) added++;
+                if (refreshText ? await FillMissingTextAsync(doc, page, ct) : await CaptureAsync(doc, page, doc.Source.Publisher.Website, ct)) added++;
             }
             catch (Exception e) when (!ct.IsCancellationRequested && e is ApiException or HttpRequestException or IOException or OperationCanceledException)
             { logger.LogInformation("Skipped article image for {Document}: {Reason}", doc.Id, e.GetType().Name); }
         }
-        Console.WriteLine($"Hero image backfill: eligible={ids.Count}, added={added}, unchanged={ids.Count - added}");
+        Console.WriteLine($"Hero image {(refreshText ? "text refresh" : "backfill")}: eligible={ids.Count}, updated={added}, unchanged={ids.Count - added}");
     }
 }

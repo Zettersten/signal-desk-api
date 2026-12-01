@@ -43,6 +43,17 @@ public sealed class ArticleImageTests
     }
 
     [Fact]
+    public void Resized_WordPress_figure_credit_follows_the_matching_original_only()
+    {
+        const string html = """<meta property="og:image" content="/wp-content/uploads/2026/launch-scaled.jpg"><article><h1>Mission</h1><figure><img src="https://i0.wp.com/iceye.com/wp-content/uploads/2026/launch-948x632.jpg?fit=948%2C632" alt="Rocket lift-off"><figcaption>Credit: launch provider</figcaption></figure></article>""";
+        var image = ArticleImageCandidates.Read(html, Page)[0];
+        Assert.Equal("Credit: launch provider", image.Caption);
+        Assert.Equal("Rocket lift-off", image.Alt);
+        var unrelated = html.Replace("i0.wp.com/iceye.com", "i0.wp.com/unrelated.com", StringComparison.Ordinal);
+        Assert.Empty(ArticleImageCandidates.Read(unrelated, Page)[0].Caption);
+    }
+
+    [Fact]
     public void Cdn_permission_is_publisher_and_tenant_specific()
     {
         const string cdn = "https://cdn.sanity.io/images/hvd5n54p/blog/photo.jpg";
@@ -96,7 +107,8 @@ public sealed class ArticleImageTests
             db.Documents.Add(doc); await db.SaveChangesAsync(Ct);
         }
         var service = host.Services.GetRequiredService<ArticleImages>();
-        if (capturedBeforePublication) Assert.True(await service.CaptureAsync(doc, new(Html, "text/html", Page), "https://iceye.com", Ct));
+        if (capturedBeforePublication)
+            Assert.True(await service.CaptureAsync(doc, new("""<meta property="og:image" content="/photos/launch.png">""", "text/html", Page), "https://iceye.com", Ct));
         var proposal = new PublicationProposal(new("Launch", "A launch was announced.", sector ? "" : "iceye", ["p1"], []),
             new(.99, .99, "Space Infrastructure", 1, new Dictionary<string, double>(StringComparer.Ordinal) { ["iceye"] = sector ? .01 : .99 }));
         if (sector) await new SectorPublication(factory, TimeProvider.System).PublishAsync(doc.Id, proposal, Ct);
@@ -115,6 +127,29 @@ public sealed class ArticleImageTests
         Assert.Equal("image/jpeg", media.Content.Headers.ContentType!.MediaType);
         using var decoded = SKBitmap.Decode(await media.Content.ReadAsByteArrayAsync(Ct));
         Assert.Equal(256, decoded.Width);
+        if (capturedBeforePublication)
+            await VerifyTextRefreshAsync(host, client, fetch, updated);
+    }
+
+    private static async Task VerifyTextRefreshAsync(DeskFactory host, HttpClient client, FixtureFetcher fetch, Signal updated)
+    {
+        var service = host.Services.GetRequiredService<ArticleImages>();
+        var url = "/v1/signals/" + updated.Id;
+        Assert.Empty(updated.Image!.Caption);
+        var bytes = await client.GetByteArrayAsync(new Uri(updated.Image.Src).AbsolutePath, Ct);
+        var imageFetches = fetch.Images;
+        await service.BackfillAsync(Ct, refreshText: true);
+        var refreshed = await client.GetFromJsonAsync<Signal>(url, Wire.Json, Ct);
+        Assert.Equal("Satellite launch", refreshed!.Image!.Alt);
+        Assert.Equal("The launch · Mission team", refreshed.Image.Caption);
+        Assert.Equal(updated.Image.Src, refreshed.Image.Src);
+        Assert.Equal(Wire.Encode(updated with { Image = null }), Wire.Encode(refreshed with { Image = null }));
+        await service.BackfillAsync(Ct, refreshText: true);
+        Assert.Equal(Wire.Encode(refreshed), Wire.Encode(await client.GetFromJsonAsync<Signal>(url, Wire.Json, Ct)));
+        Assert.Equal(bytes, await client.GetByteArrayAsync(new Uri(refreshed.Image.Src).AbsolutePath, Ct));
+        Assert.Equal(imageFetches, fetch.Images);
+        await using var db = await host.Services.GetRequiredService<IDbContextFactory<DeskDb>>().CreateDbContextAsync(Ct);
+        Assert.Equal(refreshed.Image, await ArticleImages.StoredAsync(db, "doc-img", Ct));
     }
 
     private static byte[] Png(int width, int height)
@@ -129,12 +164,16 @@ public sealed class ArticleImageTests
     private sealed class FixtureFetcher : ISourceFetcher, IArticleImageFetcher
     {
         public int Pages { get; private set; }
+        public int Images { get; private set; }
         public Task<FetchedPage> FetchAsync(string address, string approvedUrl, CancellationToken ct)
         {
             Pages++;
             return Task.FromResult(new FetchedPage(Html, "text/html", Page));
         }
-        public Task<FetchedAsset> FetchImageAsync(string address, string publisher, CancellationToken ct) =>
-            Task.FromResult(new FetchedAsset(Png(256, 144), "image/png", new Uri(address)));
+        public Task<FetchedAsset> FetchImageAsync(string address, string publisher, CancellationToken ct)
+        {
+            Images++;
+            return Task.FromResult(new FetchedAsset(Png(256, 144), "image/png", new Uri(address)));
+        }
     }
 }

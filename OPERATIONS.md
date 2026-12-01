@@ -34,6 +34,8 @@ The capture worker considers NewsArticle/Article JSON-LD images first, then Open
 
 After schema migration, run `dotnet SignalDesk.Api.dll --backfill-article-images` with the live database connection, database TLS configuration and `Desk__PublicOrigin` set to the deployed API origin. This operator command downloads public source pages/images only for published documents with article capture still approved. It makes no model calls. It skips existing images, takes the publication lock for the metadata/payload update, and leaves original evidence and review decisions intact. Repeating the command can pick up formerly unavailable images; already attached images are not replaced.
 
+Append `--refresh-image-text` to revisit already attached images and fill missing captions or fallback alt text from the matching publisher figure. This mode does not fetch or replace image bytes.
+
 ### Proving automatic background execution
 
 Run the real hosted schedulers against an isolated PostgreSQL database with offline providers:

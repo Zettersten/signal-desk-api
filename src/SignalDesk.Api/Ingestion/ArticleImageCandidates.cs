@@ -1,11 +1,12 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using SignalDesk.Api.Contracts;
 
 namespace SignalDesk.Api.Ingestion;
 
-public static class ArticleImageCandidates
+public static partial class ArticleImageCandidates
 {
     private static readonly string[] Generic = ["logo", "favicon", "placeholder", "default-image", "default-social", "pixel.gif", "tracking", "avatar", "advertisement", "sponsor-banner", "social-default", "default-og", "og-default"];
     private static readonly string[] Unrelated = ["related", "recommended", "sponsor", "advert", "promo", "newsletter", "sidebar", "author-bio"];
@@ -31,11 +32,25 @@ public static class ArticleImageCandidates
         candidates.AddRange(figures);
         return candidates.DistinctBy(x => x.Src, StringComparer.Ordinal).Take(3).Select(x =>
         {
-            var figure = figures.FirstOrDefault(f => string.Equals(f.Src, x.Src, StringComparison.Ordinal));
+            var figure = figures.FirstOrDefault(f => SameImage(f.Src, x.Src));
             var captions = new[] { figure?.Caption, x.Caption }.Where(s => !string.IsNullOrWhiteSpace(s)).Distinct(StringComparer.Ordinal);
             return x with { Alt = x.Alt.Length > 0 ? x.Alt : figure?.Alt ?? "", Caption = Clean(string.Join(" · ", captions)) };
         }).ToArray();
     }
+
+    internal static bool SameImage(string left, string right) => string.Equals(left, right, StringComparison.Ordinal) ||
+        WordPressOriginal(left) is { } original && string.Equals(original, WordPressOriginal(right), StringComparison.Ordinal);
+
+    private static string? WordPressOriginal(string address)
+    {
+        var uri = new Uri(address);
+        // WordPress Photon embeds the original host in the path; transformation queries resize the same upload.
+        var path = string.Equals(uri.Host, "i0.wp.com", StringComparison.Ordinal) ? uri.AbsolutePath.TrimStart('/') : uri.Host + uri.AbsolutePath;
+        return path.Contains("/wp-content/uploads/", StringComparison.Ordinal) ? ThumbnailSuffix().Replace(path, "") : null;
+    }
+
+    [GeneratedRegex(@"-(?:scaled|\d{1,5}x\d{1,5})(?=\.(?:jpe?g|png|webp)$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, 100)]
+    private static partial Regex ThumbnailSuffix();
 
     private static IEnumerable<SignalImage> Figures(IDocument page, Uri article)
     {
