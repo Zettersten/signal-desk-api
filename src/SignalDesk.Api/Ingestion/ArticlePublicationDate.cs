@@ -9,7 +9,7 @@ public static class ArticlePublicationDate
     public static (DateTime? Date, string Precision) Parse(string? value)
     {
         if (string.IsNullOrWhiteSpace(value)) return (null, "unknown");
-        if (DateOnly.TryParseExact(value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+        if (DateOnly.TryParseExact(value.Trim(), ["yyyy-MM-dd", "MMM d, yyyy", "MMM dd, yyyy", "MMMM d, yyyy", "MMMM dd, yyyy"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
             return (day.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc), "day");
         // A time without a timezone is ambiguous. Retain its explicit calendar date instead.
         var timezone = value.EndsWith('Z') || value.EndsWith("GMT", StringComparison.OrdinalIgnoreCase) ||

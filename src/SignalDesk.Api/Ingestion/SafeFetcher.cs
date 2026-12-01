@@ -125,7 +125,9 @@ public sealed class SafeFetcher : ISourceFetcher
         var page = new HtmlParser().ParseDocument(html);
         var publication = ArticlePublicationDate.Read(page);
         foreach (var node in page.QuerySelectorAll("script,style,nav,footer,header,form,aside")) node.Remove();
-        var paragraphs = (page.QuerySelector("article") ?? page.QuerySelector("[itemprop='articleBody']") ?? page.QuerySelector("main"))
+        var paragraphs = (page.QuerySelector("[itemprop='articleBody']") ?? page.QuerySelector("main .entry-content, main .nested-content") ??
+            page.QuerySelectorAll("article").FirstOrDefault(a => a.QuerySelector("h1") is not null) ??
+            page.QuerySelector("main") ?? page.QuerySelector("article"))
             ?.QuerySelectorAll("p").Select(p => p.TextContent.Trim()).Where(p => p.Length > 25)
             .Distinct(StringComparer.Ordinal).Take(80).Select((text, i) => new Paragraph($"p-{i}-{CatalogStore.Hash(text)[..12]}", text)).ToArray() ?? [];
         var content = Wire.Encode(paragraphs);

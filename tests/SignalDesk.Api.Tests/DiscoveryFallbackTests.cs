@@ -54,12 +54,32 @@ public sealed class DiscoveryFallbackTests
     [InlineData("https://iceye.com/blog/event", "Helsinki, Finland – November 16, 2026 – ICEYE announced a new satellite.", false)]
     [InlineData("https://iceye.com/newsroom/press-releases/announcement", "The satellites will launch on November 16, 2026 – weather permitting.", false)]
     [InlineData("https://iceye.com/newsroom/press-releases/announcement", "Helsinki, Finland – November 31, 2026 – ICEYE announced a new satellite.", false)]
+    [InlineData("https://tekever.com/news/announcement", "Lisbon, 16 November 2026 – TEKEVER announced a new satellite instrument.", true)]
+    [InlineData("https://tekever.com/news/announcement", "The launch is planned for 16 November 2026 – subject to conditions.", false)]
     public void Press_release_dateline_is_explicit_scoped_and_calendar_validated(string url, string text, bool valid)
     {
         var document = SafeFetcher.ParseArticle($"<main><p>{text}</p></main>", "iceye", url, "Announcement", DateTime.UtcNow);
         Assert.Equal(valid, document.PublishedUtc is not null);
         Assert.Equal(valid ? "day" : "unknown", document.DatePrecision);
         if (valid) Assert.Equal(new DateTime(2026, 11, 16, 0, 0, 0, DateTimeKind.Utc), document.PublishedUtc);
+    }
+
+    [Fact]
+    public void Structured_day_only_publication_date_is_parsed_without_inventing_a_time()
+    {
+        var doc = SafeFetcher.ParseArticle("""<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"Jun 25, 2026"}</script><main><p>SNC announced a defence technology partnership.</p></main>""",
+            "sierra-nevada-corporation", "https://sncorp.com/news-archive/partnership", "Partnership", DateTime.UtcNow);
+        Assert.Equal(new DateTime(2026, 6, 25, 0, 0, 0, DateTimeKind.Utc), doc.PublishedUtc);
+        Assert.Equal("day", doc.DatePrecision);
+    }
+
+    [Fact]
+    public void Article_capture_prefers_main_story_over_related_article_cards()
+    {
+        var doc = SafeFetcher.ParseArticle("""<main><h1>Contract</h1><div class="nested-content"><p>Kymeta announced a defence communications contract.</p></div><article><h2>Related story</h2><p>An unrelated partner announced a different product.</p></article></main>""",
+            "kymeta", "https://kymetacorp.com/about/news-insights/contract", "Contract", DateTime.UtcNow);
+        var paragraph = Assert.Single(Wire.Decode<Paragraph[]>(doc.ParagraphsJson));
+        Assert.StartsWith("Kymeta", paragraph.Text);
     }
 
     [Fact]

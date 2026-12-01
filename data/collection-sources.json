@@ -23,7 +23,7 @@
   { "id": "smx", "url": "https://smxtech.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
   { "id": "rebel-space", "url": "https://rebelspacetech.com", "kind": "search", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
   { "id": "valence-intelligence", "url": "https://valenceintelsystems.com", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
-  { "id": "grvty", "url": "https://www.grvty.com/newsroom/", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
+  { "id": "grvty", "url": "https://www.grvty.com/newsroom/", "kind": "newsroom", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
   { "id": "quartermaster", "url": "https://quartermaster.us", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
   { "id": "gpswise", "url": "https://gpswise.aero", "kind": "search", "allowArticleCapture": false, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 2 },
   { "id": "tekever", "url": "https://www.tekever.com/news/", "kind": "newsroom", "allowArticleCapture": true, "intervalMinutes": 1440, "lookbackDays": 30, "maxDocumentsPerRun": 3 },
