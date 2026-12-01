@@ -9,7 +9,7 @@ namespace SignalDesk.Api.Ingestion;
 public static partial class ArticleImageCandidates
 {
     private static readonly string[] Generic = ["logo", "favicon", "placeholder", "default-image", "default-social", "pixel.gif", "tracking", "avatar", "advertisement", "sponsor-banner", "social-default", "default-og", "og-default"];
-    private static readonly string[] Unrelated = ["related", "recommended", "sponsor", "advert", "promo", "newsletter", "sidebar", "author-bio"];
+    private static readonly string[] Unrelated = ["related", "recommended", "sponsor", "advert", "promo", "newsletter", "sidebar", "author-bio", "more-stories", "curated-content", "post-card"];
 
     public static SignalImage[] Read(string html, Uri article)
     {
@@ -55,12 +55,14 @@ public static partial class ArticleImageCandidates
     private static IEnumerable<SignalImage> Figures(IDocument page, Uri article)
     {
         var heading = page.QuerySelector("main h1,article h1,h1");
-        var root = heading?.Closest("article") ?? page.QuerySelector("main") ?? page.QuerySelector("article");
+        var root = heading?.Closest("article") ?? page.QuerySelector("main article[itemprop='articleBody'],main article.post-single__article") ?? page.QuerySelector("main") ?? page.QuerySelector("article");
         if (root is null) yield break;
         foreach (var img in root.QuerySelectorAll("figure img, img[itemprop='image'], .post-thumbnail img, .hero img, .featured-image img"))
         {
             if (img.Closest("aside,nav,footer,[role='complementary']") is not null || img.Closest("article") is { } enclosing && enclosing != root) continue;
-            if (img.Ancestors().OfType<IElement>().Any(a => Unrelated.Any(word => (a.ClassName + " " + a.Id).Contains(word, StringComparison.OrdinalIgnoreCase)))) continue;
+            if (img.Ancestors().OfType<IElement>().TakeWhile(a => a != root).Any(a =>
+                (a.ClassName + " " + a.Id).Split(' ', StringSplitOptions.RemoveEmptyEntries).Any(token =>
+                    Unrelated.Any(word => string.Equals(token, word, StringComparison.OrdinalIgnoreCase) || token.StartsWith(word + "-", StringComparison.OrdinalIgnoreCase))))) continue;
             var figure = img.Closest("figure");
             var caption = figure?.QuerySelector("figcaption")?.TextContent;
             if (Candidate(article, img.GetAttribute("data-src") ?? img.GetAttribute("src"), img.GetAttribute("alt"), caption) is { } image)

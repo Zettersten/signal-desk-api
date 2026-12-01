@@ -53,6 +53,18 @@ public sealed class ArticleImageTests
         Assert.Empty(ArticleImageCandidates.Read(unrelated, Page)[0].Caption);
     }
 
+    [Theory]
+    [InlineData("<main><h1>Launch</h1>", "</main>")]
+    [InlineData("<main><h1>Launch</h1><article class='post-single__article'>", "</article></main>")]
+    [InlineData("<main><div class='with-sidebar'><article><h1>Launch</h1>", "</article></div></main>")]
+    public void Story_figures_survive_layout_classes_and_exclude_more_stories(string open, string close)
+    {
+        var html = $"""<body class="has-sidebar"><meta property="og:image" content="/wp-content/uploads/launch.jpg">{open}<figure class="size-newsletter"><img src="/wp-content/uploads/launch-948x632.jpg" alt="Launch"><figcaption>Credit: mission team</figcaption></figure><div class="more-stories"><figure><img src="/wrong.jpg"></figure></div>{close}</body>""";
+        var candidates = ArticleImageCandidates.Read(html, Page);
+        Assert.Equal("Credit: mission team", candidates[0].Caption);
+        Assert.DoesNotContain(candidates, x => x.Src.EndsWith("/wrong.jpg", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Cdn_permission_is_publisher_and_tenant_specific()
     {
